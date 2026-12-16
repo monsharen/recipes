@@ -1,0 +1,43 @@
+metadata:
+  name: Oven fried parmesan chicken tenders
+  images:
+    - empty.png
+  description:
+  types: [Main]
+  estimatedPrepTime: 35 min
+
+ingredients:
+ - 1 cups panko breadcrumbs
+ - 1 st olive oil spray
+ - 0.5 cups grated parmesan cheese, store bought
+ - 1 st egg
+ - 1 tbsp mayonnaise, for the batter (I use whole egg mayonnaise)
+ - 1.5 tbsp dijon mustard (or any other mustard of choice)
+ - 1 clove garlic, minced
+ - 2 tbsp plain flour
+ - 1 st salt & pepper
+ - 500 g chicken tenderloins (or chicken breast cut into 1.5cm thick slices, lengthwise)
+ - 0.25 cups mayonnaise, for the ranch dipping sauce (preferably whole egg)
+ - 0.25 cups sour cream
+ - 2 tbsp milk
+ - 1 tsp lemon juice or white vinegar (or any other light coloured vinegar)
+ - 0.25 tsp dried parsley
+ - 0.25 tsp dried dill
+ - 0.25 tsp dried chives
+ - 0.5 tsp garlic powder
+ - 0.125 tsp salt + black pepper
+
+actions:
+ - divider Breadcrumb
+ - free_text Preheat oven to 200C/390F.
+ - free_text Spread 1 cup panko breadcrumbs on a baking tray. Spray lightly with oil. Bake for 3 to 5 minutes or until LIGHT golden.
+ - free_text Scrape into a bowl. Add 0.5 cups parmesan and mix.
+ - divider Chicken
+ - free_text In a separate bowl, whisk together Batter ingredients with a fork (1 egg, 1 tbsp mayonnaise, 1.5 tbsp dijon mustard, 1 minced garlic clove, 2 tbsp flour, salt & pepper).
+ - free_text Add 500 g chicken and mix to coat.
+ - free_text Optional - place a rack on the baking tray.
+ - free_text Pick up chicken with left hand and place in breadcrumbs. Use right hand to sprinkle with breadcrumbs, press to adhere. Use right hand to transfer to baking tray. Repeat with remaining chicken. Spray lightly with oil.
+ - free_text Bake for 15 minutes for small tenders, 18 minutes for large ones. No longer than 20 minutes, otherwise they will begin to lose juiciness.
+ - divider Ranch dipping sauce
+ - free_text Mix 0.25 cups each mayonnaise and sour cream with 2 tbsp milk, 1 tsp lemon juice, 0.25 tsp each dried parsley, dill and chives, 0.5 tsp garlic powder, salt and black pepper.
+ - free_text Serve immediately with Ranch or Honey Mustard Dip.

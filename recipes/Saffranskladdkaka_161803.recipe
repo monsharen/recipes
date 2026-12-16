@@ -1,0 +1,37 @@
+metadata:
+  name: Saffranskladdkaka
+  images:
+    - empty.png
+  description:
+  types: [Dessert]
+  servings: 12 bitar
+
+ingredients:
+ - 100 g smör + smör till formen
+ - 0.5 g saffran
+ - 100 g vit choklad
+ - 2 st ägg
+ - 2 dl strösocker
+ - 2 dl vetemjöl (2 dl motsvarar 120 g)
+ - 1 st påse mandelspån
+ - 1 st citron
+ - 1 msk florsocker
+ - 1 st Philadelphia eller crème fraiche
+ - 1 st hallon alt. rårörda lingon
+
+actions:
+ - divider Tillagning
+ - free_text Sätt ugnen på <b>175°C</b>.
+ - free_text Smörj en form med löstagbar kant, ca <b>24 cm</b> i diameter (för 12 bitar).
+ - free_text Smält 100 g smör i en kastrull, ta kastrullen från plattan.
+ - free_text Rör ner 0.5 g saffran.
+ - free_text Bryt 100 g vit choklad i mindre bitar och lägg ner dem i smöret, rör om så att chokladen smälter.
+ - free_text Blanda 2 ägg och 2 dl strösocker i en skål.
+ - free_text Rör ner smörblandningen, ½ påse mandelspån och vänd ner 2 dl vetemjöl.
+ - free_text Häll smeten i formen. Häll ½ påse mandelspån ovanpå.
+ - free_text Grädda kakan mitt i ugnen ca <b>20 minuter</b>.
+ - free_text Låt svalna i formen på galler. Låt kakan bli ordentligt kall innan den serveras.
+ - divider Tillagning citronkräm
+ - free_text Riv citronskal och blanda med philadelphia och en matsked florsocker.
+ - divider Till servering
+ - free_text Servera gärna med hallon eller rårörda lingon och citronkräm.

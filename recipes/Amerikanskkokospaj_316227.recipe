@@ -1,0 +1,31 @@
+metadata:
+  name: Amerikansk kokospaj
+  images:
+    - empty.png
+  description:
+  types: [Dessert, Pie]
+  servings: 6 portioner
+
+ingredients:
+ - 2.5 dl vetemjöl, till pajdegen
+ - 100 g smör, till pajdegen
+ - 1 st äggula + 1 msk vatten
+ - 3 st ägg
+ - 3 dl socker
+ - 150 g smält avsvalnat smör (1,5 dl), till fyllningen
+ - 1.5 dl vetemjöl, till fyllningen
+ - 3.75 dl kokosflingor
+ - 2 dl vispgrädde (2-3 dl), till servering
+
+actions:
+ - divider Pajdeg
+ - free_text Lägg 2.5 dl mjöl och 100 g smör i en vid skål. Finfördela smöret med en gaffel tills det har blivit en grynig massa.
+ - free_text Tillsätt 1 äggula och 1 msk vatten och arbeta samman till en deg. Låt degen stå i kylskåp i en timme.
+ - free_text Kavla ut degen på mjölat bakbord med lätta rörelser.
+ - free_text Smöra en pajform med låga kanter och lägg i och forma degen så att den täcker hela formen.
+ - divider Fyllning
+ - free_text Vispa 3 ägg och 3 dl socker vitt och pösigt. Tillsätt växelvis 150 g smält smör, 1.5 dl mjöl och 3.75 dl kokosflingor.
+ - free_text Häll smeten i pajformen.
+ - free_text Grädda pajen i 175 C ca 25 min (Pajen ska ha ungefär samma konsistens som en mazarin).
+ - free_text Strö ev över 1 msk kokosflingor efter halva gräddningstiden.
+ - free_text Vispa grädde!
