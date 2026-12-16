@@ -1,0 +1,34 @@
+metadata:
+  name: Fisksoppa med saffran
+  images:
+    - empty.png
+  description:
+  types: [Main, Soup]
+
+ingredients:
+ - 1 st purjolök
+ - 1 st gul lök
+ - 1 msk smör
+ - 1 st vitlöksklyfta
+ - 1 tsk tomatpuré
+ - 1 tsk salt eller efter behag
+ - 1 tsk timjan
+ - 1 tsk torkad basilika
+ - 2 dl torrt vitt vin
+ - 2 st fiskbuljongstärningar
+ - 3 dl matlagningsgrädde
+ - 1 dl crème fraiche
+ - 2 dl vatten
+ - 1 paket saffran
+ - 400 g torskfilé
+ - 300 g laxfilé
+ - 300 g färska räkor med skal
+
+actions:
+ - free_text Skölj och strimla 1 purjolök. Skala och hacka 1 gul lök.
+ - free_text Fräs purjo och lök i 1 msk smör i en stekpanna tills den har blivit mjuk. Pressa 1 vitlöksklyfta i pannan.
+ - free_text Blanda i 1 tsk tomatpuré, 1 tsk salt, 1 tsk timjan och 1 tsk basilika. Fräs en kort stund.
+ - free_text Tillsätt 2 dl vin och 2 buljongtärningar och koka ett par minuter.
+ - free_text Häll i 3 dl grädde, 1 dl crème fraiche, 2 dl vatten och 1 paket saffran. Sjud i 15 minuter.
+ - free_text Skär 400 g torskfilé och 300 g laxfilé i mindre bitar, ca 5 cm. Sjud i ca 7 min till fisken blivit fast.
+ - free_text Tillsätt 300 g räkor, hetta upp snabbt och servera genast.

@@ -1,0 +1,30 @@
+metadata:
+  name: Flygande Jakob
+  images:
+    - empty.png
+  description:
+  types: [Main]
+
+ingredients:
+ - 400 g kyckling
+ - 2 msk smör
+ - 200 g champinjoner
+ - 200 g tärnad bacon
+ - 1 st salt och peppar
+ - 1 st banan
+ - 4 dl vispgrädde
+ - 3 msk osötad chilisås, ketchup eller tomatpuré (3 – 4 msk)
+ - 1 tsk gul curry
+ - 0.5 dl saltade jordnötter
+
+actions:
+ - free_text Sätt ugnen på 200 grader.
+ - free_text Stek 400 g kyckling i 2 msk smör.
+ - free_text Skär 200 g champinjoner i mindre bitar och bryn tillsammans med 200 g bacontärningar och kycklingen.
+ - free_text Salta och peppra efter smak.
+ - free_text Skala och skiva 1 banan tunt.
+ - free_text Lägg allt i en smord ugnsform.
+ - free_text Vispa 4 dl grädde ganska löst och rör i 3 – 4 msk chilisås, 1 tsk curry samt eventuellt lite salt och peppar.
+ - free_text Bred över kycklingen.
+ - free_text Grädda i ugnen i 15–20 minuter tills rätten fått fin färg.
+ - free_text Strö över en näve hackade jordnötter (0.5 dl) vid servering.

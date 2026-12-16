@@ -1,0 +1,20 @@
+metadata:
+  name: Picklad gurka
+  images:
+    - empty.png
+  description:
+  types: [Side]
+
+ingredients:
+ - 1 dl vatten
+ - 4 msk vinäger
+ - 2 msk socker
+ - 1 tsk salt
+ - 1 st några pepparkorn
+ - 0.5 st rödlök
+ - 0.5 st gurka
+
+actions:
+ - free_text Blanda 1 dl vatten, 4 msk vinäger, 2 msk socker, 1 tsk salt och några pepparkorn så att sockret löser sig.
+ - free_text Tillsätt grovt hackad rödlök (en halv).
+ - free_text Riv i en halv gurka med osthyvel.

@@ -1,0 +1,31 @@
+metadata:
+  name: Easy Apple Sausage Stuffing
+  images:
+    - empty.png
+  description: Thanksgiving
+  types: [Side]
+  estimatedPrepTime: 1 h
+
+ingredients:
+ - 6 cups cubed french bread, left out for 2 days to dry
+ - 450 g pork breakfast sausage links (1 pound)
+ - 1 st yellow onion
+ - 0.5 cups celery, chopped
+ - 2 st fuji or granny smith apples, chopped
+ - 2 tsp dried sage
+ - 1 tsp dried thyme
+ - 0.25 cups minced fresh parsley
+ - 2 cups chicken stock
+ - 1 st egg
+ - 4 tbsp unsalted butter, melted
+
+actions:
+ - free_text Preheat the oven to 190 degrees.
+ - free_text If you haven't let the bread dry out, cook the 6 cups bread cubes on cookie sheets for 10-12 minutes.
+ - free_text In a skillet cook the breakfast sausage until browned then remove from the pan.
+ - free_text Let cool and slice into 1/2 inch slices.
+ - free_text Add in the onion, 0.5 cups celery and 2 apples and cook for 3-4 minutes.
+ - free_text In a large bowl add all the bread, sausage, apple, onions, celery, 2 tsp sage, 1 tsp thyme and 0.25 cups parsley.
+ - free_text In a large measuring cup add the 2 cups broth, 1 egg and 4 tbsp butter and whisk together before adding to the bowl and tossing.
+ - free_text Put into 9x13 pan, press down slightly.
+ - free_text Bake for 40-45 minutes or until crispy on top.

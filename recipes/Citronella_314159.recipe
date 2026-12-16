@@ -1,0 +1,18 @@
+metadata:
+  name: Citronella
+  images:
+    - empty.png
+  description:
+  types: [Drink]
+
+ingredients:
+ - 1 dl vatten
+ - 2 msk socker
+ - 1 nypa salt
+ - 1 st citron, skalet
+ - 10 cl vodka
+
+actions:
+ - free_text Koka 1 dl vatten, 2 msk socker, 1 nypa salt och skal från 1 citron.
+ - free_text Kyl sockerlagen.
+ - free_text Häll på 10 cl vodka.

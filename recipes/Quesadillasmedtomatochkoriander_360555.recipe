@@ -1,0 +1,49 @@
+metadata:
+  name: Quesadillas med tomat och koriander
+  images:
+    - empty.png
+  description:
+  types: [Main]
+
+ingredients:
+ - 280 g köttfärs
+ - 1 st gul lök
+ - 125 g körsbärstomater
+ - 1 st kruka koriander
+ - 380 g kidneybönor
+ - 2 krm svartpeppar
+ - 0.5 tsk salt
+ - 230 g tacosås, 1 burk
+ - 320 g tortillabröd, 8 st
+ - 150 g ost, riven
+ - 1 msk rapsolja
+ - 2 st avokado
+ - 1 st tomat
+ - 1 klyfta vitlök
+ - 0.5 st citron, saften
+ - 1 krm salt, efter smak
+ - 1 krm svartpeppar, efter smak
+ - 1 msk tomatpuré
+ - 3 st kvistar koriander
+ - 1 dl gräddfil, till guacamolen
+ - 70 g salladsmix
+ - 0.5 msk olivolja
+ - 1 tsk balsamvinäger
+ - 2 dl gräddfil, till servering
+
+actions:
+ - divider Quesadillas
+ - free_text Stek 280 g köttfärs med 1 gul lök.
+ - free_text Skölj och grovhacka 125 g tomater och 1 kruka koriander.
+ - free_text Sila av 380 g bönor och skölj dem i kallt vatten.
+ - free_text Blanda tomater, koriander, bönor, 2 krm peppar och 0.5 tsk salt i en skål. Mosa samman lite lätt med en gaffel så att lite av bönorna mosas.
+ - free_text Tillsätt köttfärs och blanda om.
+ - free_text Fördela tacosalsa på 4 tortillabröd. Strö över 150 g ost och fördela köttfärs- och tomatröran jämt.
+ - free_text Lägg de andra 4 tortillabröden över som ett lock och tryck ihop ordentligt.
+ - free_text Hetta upp 1 msk olja i en stekpanna och stek varje tortilla ca 2 min på varje sida på medelvärme så att de får en fin gyllenbrun stekyta.
+ - divider Guacamole
+ - free_text Mixa samman avokadokött från 2 avokado, 1 klyfta vitlök och saften från 0.5 citron till en röra med hjälp av en stavmixer.
+ - free_text Smaka av med salt och peppar.
+ - divider Tillbehör
+ - free_text Skölj 70 g sallad och ringla över 0.5 msk olja och 1 tsk vinäger.
+ - free_text Skär varje quesadilla i 4 delar och servera tillsammans med guacamole och sallad.
