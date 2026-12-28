@@ -38,8 +38,22 @@
                             <h1 th:text="${data.recipe.metadata.name}">
                                 Chicken Ragout Soup
                             </h1>
-                            <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
-                                    aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
+                            <div class="recipe-title-actions">
+                                <button type="button" class="share-btn" id="shareRecipe"
+                                        aria-label="Dela receptet" title="Dela receptet">
+                                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M12 15V3.5"/>
+                                        <path d="M7.5 7.5 12 3l4.5 4.5"/>
+                                        <path d="M7 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H17"/>
+                                    </svg>
+                                    <svg class="share-done-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="m5 12.5 4.5 4.5L19 7.5"/>
+                                    </svg>
+                                </button>
+                                <span class="visually-hidden" role="status" id="shareRecipeStatus"></span>
+                                <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
+                                        aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
+                            </div>
                         </div>
                     </nav>
                 </div>
@@ -110,21 +124,19 @@
                 <div class="col">
                     <div>
                         <h1>Instruktioner</h1>
-                        <p class="step-hint">Klicka på ett steg för att bocka av det medan du lagar. Klicka igen för att ångra.</p>
+                        <p class="step-hint">Tryck på stegets nummer för att bocka av det medan du lagar. Tryck igen för att ångra.</p>
                         <div class="description-divider"></div>
                     </div>
                     <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
                         <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-11 instruction" th:if="${data.isNumberedAction(action)}">
-                                        <b><span th:text="${data.nextActionCount()}">1.</span></b>&nbsp;&nbsp;&nbsp;<span th:utext="${data.getActionDescription(action)}">Chop the onions</span>
-                                    </div>
-                                    <div class="col-11" th:unless="${data.isNumberedAction(action)}">
-                                        <span th:utext="${data.getActionDescription(action)}">Image or Video...</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <th:block th:if="${data.isNumberedAction(action)}">
+                                <button type="button" class="step-number" aria-pressed="false">
+                                    <span class="step-number-value" th:text="${data.nextActionCount()}">1</span>
+                                </button>
+                                <div class="instruction" th:utext="${data.getActionDescription(action)}">Chop the onions</div>
+                            </th:block>
+                            <div class="step-extra" th:unless="${data.isNumberedAction(action)}"
+                                 th:utext="${data.getActionDescription(action)}">Image or Video...</div>
                         </div>
                     </div>
                 </div>
@@ -154,32 +166,31 @@
                 } catch (e) { /* storage unavailable, ignore */ }
             }
 
-            function toggle(step, index) {
-                var pos = completed.indexOf(index);
-                if (pos === -1) {
-                    step.classList.add('completed');
-                    completed.push(index);
-                } else {
-                    step.classList.remove('completed');
-                    completed.splice(pos, 1);
-                }
-                save();
+            // Only the number in the left column toggles a step, so the text itself can be
+            // scrolled, selected and tapped without marking the step done by accident.
+            function paint(step, button, done) {
+                var number = button.textContent.replace(/\s+/g, '');
+                step.classList.toggle('completed', done);
+                button.setAttribute('aria-pressed', done ? 'true' : 'false');
+                button.setAttribute('aria-label', 'Steg ' + number + (done ? ', klart. Tryck för att ångra' : '. Tryck för att markera som klart'));
+                button.setAttribute('title', done ? 'Ångra' : 'Markera som klart');
             }
 
             steps.forEach(function (step, index) {
-                if (completed.indexOf(index) !== -1) {
-                    step.classList.add('completed');
-                }
-                step.setAttribute('role', 'button');
-                step.setAttribute('tabindex', '0');
-                step.addEventListener('click', function () {
-                    toggle(step, index);
-                });
-                step.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggle(step, index);
+                var button = step.querySelector('.step-number');
+                if (!button) return;
+
+                paint(step, button, completed.indexOf(index) !== -1);
+
+                button.addEventListener('click', function () {
+                    var pos = completed.indexOf(index);
+                    if (pos === -1) {
+                        completed.push(index);
+                    } else {
+                        completed.splice(pos, 1);
                     }
+                    save();
+                    paint(step, button, pos === -1);
                 });
             });
         })();
@@ -254,6 +265,91 @@
             });
 
             paint();
+        })();
+
+        // Share the link to this recipe. Phones and most desktops open the system share
+        // sheet; where that does not exist the link is copied to the clipboard instead.
+        (function () {
+            var button = document.getElementById('shareRecipe');
+            var status = document.getElementById('shareRecipeStatus');
+            if (!button) return;
+
+            var LABEL = 'Dela receptet';
+            var resetTimer = null;
+
+            function recipeUrl() {
+                // Without the query string and fragment, so the link is the recipe itself.
+                return location.origin + location.pathname;
+            }
+
+            function copyByTextarea(text) {
+                var previousFocus = document.activeElement;
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.top = '0';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                area.setSelectionRange(0, text.length);
+
+                var copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (e) {
+                    copied = false;
+                }
+
+                document.body.removeChild(area);
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+                return copied;
+            }
+
+            function feedback(copied) {
+                var message = copied ? 'Länken kopierad' : 'Kunde inte kopiera länken';
+                button.classList.toggle('copied', copied);
+                button.classList.toggle('failed', !copied);
+                button.setAttribute('title', message);
+                button.setAttribute('aria-label', message);
+                if (status) status.textContent = message;
+
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(function () {
+                    button.classList.remove('copied', 'failed');
+                    button.setAttribute('title', LABEL);
+                    button.setAttribute('aria-label', LABEL);
+                    if (status) status.textContent = '';
+                }, 2000);
+            }
+
+            function copyLink(url) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        feedback(true);
+                    }, function () {
+                        feedback(copyByTextarea(url));
+                    });
+                    return;
+                }
+                feedback(copyByTextarea(url));
+            }
+
+            button.addEventListener('click', function () {
+                var url = recipeUrl();
+
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url: url }).catch(function (error) {
+                        // Closing the share sheet is not a failure; anything else falls
+                        // back to copying the link.
+                        if (error && error.name === 'AbortError') return;
+                        copyLink(url);
+                    });
+                    return;
+                }
+
+                copyLink(url);
+            });
         })();
 
         // Copy the ingredient list as plain text, one ingredient per line. The text is

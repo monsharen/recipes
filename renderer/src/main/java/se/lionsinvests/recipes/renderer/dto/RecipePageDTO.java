@@ -45,6 +45,10 @@ public class RecipePageDTO {
 
     public String getActionClass(Action action) {
 
+        if (ActionIdentifier.DIVIDER.equals(action.getActionIdentifier())) {
+            return "empty_action step-divider";
+        }
+
         if (
                 ActionIdentifier.IMAGE.equals(action.getActionIdentifier()) ||
                         ActionIdentifier.YOUTUBE.equals(action.getActionIdentifier()) ||
