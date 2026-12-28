@@ -110,21 +110,19 @@
                 <div class="col">
                     <div>
                         <h1>Instruktioner</h1>
-                        <p class="step-hint">Klicka på ett steg för att bocka av det medan du lagar. Klicka igen för att ångra.</p>
+                        <p class="step-hint">Tryck på stegets nummer för att bocka av det medan du lagar. Tryck igen för att ångra.</p>
                         <div class="description-divider"></div>
                     </div>
                     <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
                         <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-11 instruction" th:if="${data.isNumberedAction(action)}">
-                                        <b><span th:text="${data.nextActionCount()}">1.</span></b>&nbsp;&nbsp;&nbsp;<span th:utext="${data.getActionDescription(action)}">Chop the onions</span>
-                                    </div>
-                                    <div class="col-11" th:unless="${data.isNumberedAction(action)}">
-                                        <span th:utext="${data.getActionDescription(action)}">Image or Video...</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <th:block th:if="${data.isNumberedAction(action)}">
+                                <button type="button" class="step-number" aria-pressed="false">
+                                    <span class="step-number-value" th:text="${data.nextActionCount()}">1</span>
+                                </button>
+                                <div class="instruction" th:utext="${data.getActionDescription(action)}">Chop the onions</div>
+                            </th:block>
+                            <div class="step-extra" th:unless="${data.isNumberedAction(action)}"
+                                 th:utext="${data.getActionDescription(action)}">Image or Video...</div>
                         </div>
                     </div>
                 </div>
@@ -154,32 +152,31 @@
                 } catch (e) { /* storage unavailable, ignore */ }
             }
 
-            function toggle(step, index) {
-                var pos = completed.indexOf(index);
-                if (pos === -1) {
-                    step.classList.add('completed');
-                    completed.push(index);
-                } else {
-                    step.classList.remove('completed');
-                    completed.splice(pos, 1);
-                }
-                save();
+            // Only the number in the left column toggles a step, so the text itself can be
+            // scrolled, selected and tapped without marking the step done by accident.
+            function paint(step, button, done) {
+                var number = button.textContent.replace(/\s+/g, '');
+                step.classList.toggle('completed', done);
+                button.setAttribute('aria-pressed', done ? 'true' : 'false');
+                button.setAttribute('aria-label', 'Steg ' + number + (done ? ', klart. Tryck för att ångra' : '. Tryck för att markera som klart'));
+                button.setAttribute('title', done ? 'Ångra' : 'Markera som klart');
             }
 
             steps.forEach(function (step, index) {
-                if (completed.indexOf(index) !== -1) {
-                    step.classList.add('completed');
-                }
-                step.setAttribute('role', 'button');
-                step.setAttribute('tabindex', '0');
-                step.addEventListener('click', function () {
-                    toggle(step, index);
-                });
-                step.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggle(step, index);
+                var button = step.querySelector('.step-number');
+                if (!button) return;
+
+                paint(step, button, completed.indexOf(index) !== -1);
+
+                button.addEventListener('click', function () {
+                    var pos = completed.indexOf(index);
+                    if (pos === -1) {
+                        completed.push(index);
+                    } else {
+                        completed.splice(pos, 1);
                     }
+                    save();
+                    paint(step, button, pos === -1);
                 });
             });
         })();
