@@ -64,7 +64,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col" th:if="${data.hasPresentationImage()}">
                     <img class="recipe-header-img rounded mx-auto d-block" alt="Recipe image" th:src="@{${data.getPresentationImage()}}" src="https://i.imgur.com/8WGBArE.png">
                 </div>
             </div>

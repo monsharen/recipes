@@ -63,6 +63,19 @@ public class RecipePageDTO {
         }
     }
 
+    /**
+     * True when the recipe has a real photo. Recipes without one use the bundled
+     * empty.png placeholder (or list nothing), and should not reserve space for it.
+     */
+    public boolean hasPresentationImage() {
+        if (recipe.getMetadata().getImages() == null || recipe.getMetadata().getImages().isEmpty()) {
+            return false;
+        }
+
+        String image = recipe.getMetadata().getImages().get(0);
+        return image != null && !image.isBlank() && !image.trim().equals("empty.png");
+    }
+
     public String getPresentationImage() {
         if (recipe.getMetadata().getImages() == null || recipe.getMetadata().getImages().size() == 0) {
             return "https://i.imgur.com/u37OTv1.png";
