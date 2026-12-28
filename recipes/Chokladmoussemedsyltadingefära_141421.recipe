@@ -1,0 +1,25 @@
+metadata:
+  name: Chokladmousse med syltad ingefära
+  images:
+    - empty.png
+  description:
+  types: [Dessert]
+
+ingredients:
+ - 125 g mörk blockchoklad
+ - 2 dl grädde
+ - 2 st ägg
+ - 1 msk socker
+ - 1 msk mjölk
+ - 1 dl riven syltad ingefära
+
+actions:
+ - free_text Smält 125 g choklad i vattenbad.
+ - free_text Vispa 2 dl grädde & äggvitorna från 2 ägg var för sig.
+ - free_text Rör ner 1 msk socker och 1 msk mjölk i chokladen.
+ - free_text Riv ingefäran grovt (1 dl) & ha i chokladsmeten.
+ - free_text Rör ner äggulorna, en i taget.
+ - free_text Rör ner grädden, lite i taget.
+ - free_text Vänd sist i äggvitorna.
+ - free_text Låt stelna på svalt ställe.
+ - free_text Garnera med klick vispad grädde & bär el. spån.

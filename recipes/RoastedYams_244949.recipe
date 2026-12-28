@@ -1,0 +1,20 @@
+metadata:
+  name: Roasted Yams
+  images:
+    - empty.png
+  description: Thanksgiving
+  types: [Side]
+  estimatedPrepTime: 1 h
+
+ingredients:
+ - 2 cups cubed yams (or sweet potatoes)
+ - 1 tbsp olive oil
+ - 6 st fresh rosemary sprigs, leaves removed and finely chopped, stems discarded
+ - 1 st sea salt (or Himalayan salt) and ground black pepper (to taste; optional)
+
+actions:
+ - free_text Preheat oven to 190° C.
+ - free_text Combine 2 cups yams, 1 tbsp oil, and the rosemary in a large bowl; toss gently to coat.
+ - free_text Place yams on aluminum foil in tray.
+ - free_text Bake for 45 to 50 minutes, or until tender.
+ - free_text Season with salt and pepper if desired.

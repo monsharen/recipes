@@ -1,0 +1,25 @@
+metadata:
+  name: Marinated coriander chicken
+  images:
+    - empty.png
+  description:
+  types: [Main]
+  estimatedPrepTime: 30 min + 1 h marinating
+
+ingredients:
+ - 1 st bunch coriander (cilantro) (roots, stalks and leaves), chopped
+ - 3 cloves garlic, minced
+ - 0.25 cups lime juice
+ - 1 st lime, finely grated zest
+ - 1.5 tbsp fish sauce or soy sauce (GF if required)
+ - 1 tbsp brown sugar
+ - 2 tsp ginger, finely grated
+ - 1 tbsp sesame oil
+ - 8 st chicken thighs, boneless and skinless
+
+actions:
+ - free_text To make the marinade, blend all ingredients except the chicken together in a food processor or blender until a paste. Alternatively, if you don’t have a food processor or blender, chop the coriander very finely and mix with all other ingredients, or crush all ingredients (except lime juice) in a mortar and pestle until a paste, then stir in lime juice.
+ - free_text Combine 8 chicken thighs with marinade and leave to marinate in the fridge for at least 1 hour, or up to 8 hours.
+ - free_text When ready to cook, remove chicken from fridge and stand at room temperature for 20-30 minutes (your meat will cook much more evenly if it is at room temperature before cooking).
+ - free_text Cook on a preheated BBQ grill (medium to high heat) for 3-5 minutes on each side or until cooked through.
+ - free_text Allow to rest for a few minutes before serving.

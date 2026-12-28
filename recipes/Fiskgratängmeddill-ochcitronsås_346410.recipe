@@ -1,0 +1,36 @@
+metadata:
+  name: Fiskgratäng med dill- och citronsås
+  images:
+    - empty.png
+  description:
+  types: [Main]
+  servings: 4 portioner
+
+ingredients:
+ - 1 kg mjölig potatis
+ - 2 msk smör
+ - 2 dl mjölk
+ - 1 tsk salt, till potatismoset
+ - 2 dl crème fraiche
+ - 1 dl vatten
+ - 1 st fiskbuljongtärning
+ - 1 st citron, finrivet skal och pressad saft
+ - 1 dl finhackad dill
+ - 400 g torskfilé, tinad (el kolja eller sej)
+ - 0.5 tsk salt, till fisken
+ - 0.5 tsk vitpeppar
+ - 50 g sockerärter, strimlade
+ - 1 dl fint skuren purjolök
+
+actions:
+ - free_text Sätt ugnen på <b>200°</b>.
+ - divider Potatismos
+ - free_text Skala och koka 1 kg potatis i saltat vatten. Mosa med en kross eller ballongvisp.
+ - free_text Tillsätt 2 msk smör, 2 dl mjölk och 1 tsk salt. Rör kraftigt till ett fluffigt mos.
+ - divider Dill- och citronsås
+ - free_text Koka upp 2 dl crème fraiche, 1 dl vatten och 1 buljongtärning.
+ - free_text Smaka av med citron och rör ner 1 dl dill.
+ - divider Gratinera
+ - free_text Lägg 400 g fisk i mitten av en ugnsform. Salta, peppra och skeda moset runt fisken.
+ - free_text Häll såsen över fisken och gratinera mitt i ugnen ca <b>20 min</b>.
+ - free_text Toppa med 50 g krispiga sockerärter och 1 dl purjolök vid servering.

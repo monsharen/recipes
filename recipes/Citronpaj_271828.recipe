@@ -1,0 +1,28 @@
+metadata:
+  name: Citronpaj
+  images:
+    - empty.png
+  description:
+  types: [Dessert, Pie]
+
+ingredients:
+ - 1.5 dl vetemjöl, till botten
+ - 1.5 msk socker, till botten
+ - 50 g smör eller margarin, kylskåpskallt, till botten (jag använder margarin)
+ - 1.5 msk kallt vatten
+ - 2 st ägg
+ - 2 dl socker, till fyllningen
+ - 1 st stor citron eller 2 små
+ - 75 g smält margarin (eller smör), till fyllningen
+ - 1 st vispgrädde, till servering
+
+actions:
+ - divider Botten
+ - free_text Blanda 1.5 dl mjöl och 1.5 msk socker och 50 g kylskåpskallt margarin först, t ex med en gaffel (margarinet blir kladdigt när det blir varmt, t ex av fingrarna).
+ - free_text Häll sedan i 1.5 msk kallt vatten och blanda litet.
+ - free_text Forma en boll och lägg den i pajformen. Där plattar man ut den med fingrar och hand, så att den täcker botten + går upp ca 1 - 1,5 cm på kanterna.
+ - free_text Gräddas i 200 grader i 15 minuter.
+ - divider Fyllning
+ - free_text 2 ägg som vispas lätt, blandas med 2 dl socker och saften av en stor citron (eller 2 små) och 75 g smält margarin (eller smör).
+ - free_text Häll fyllningen på botten och fortsätt grädda i 12-15 minuter i samma temperatur.
+ - free_text Servera med vispgrädde.

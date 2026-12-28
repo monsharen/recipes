@@ -1,0 +1,23 @@
+metadata:
+  name: Semmelkladdkaka
+  images:
+    - empty.png
+  description:
+  types: [Dessert]
+
+ingredients:
+ - 2.5 dl mjöl
+ - 2.75 dl socker
+ - 0.5 msk vaniljsocker
+ - 0.5 tsk salt
+ - 0.5 msk nystött kardemumma
+ - 150 g smält smör
+ - 3 st ägg
+ - 100 g mandelmassa, grovriven
+
+actions:
+ - free_text Blanda de torra ingredienserna ordentligt (2.5 dl mjöl, 2.75 dl socker, 0.5 msk vaniljsocker, 0.5 tsk salt och 0.5 msk kardemumma).
+ - free_text Tillsätt 150 g smält smör och 3 ägg och 100 g mandelmassa och rör ihop till en smet.
+ - free_text Häll över i en form med avtagbar kant (smörad och mandelspån alt. klädd med bakpapper i botten).
+ - free_text In i ugnen 180 C ca 20-22 minuter.
+ - free_text Låt kallna. Serveras kylskåpskall med vispad grädde.

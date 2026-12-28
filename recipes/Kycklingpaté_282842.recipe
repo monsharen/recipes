@@ -1,0 +1,28 @@
+metadata:
+  name: Kycklingpaté
+  images:
+    - empty.png
+  description:
+  types: [Starter]
+
+ingredients:
+ - 0.5 kg kycklinglever
+ - 1 st olivolja
+ - 1 burk ansjovis
+ - 1 burk småkapris, liten burk
+ - 3 klyftor vitlök (3-4 st)
+ - 1 st pinjenötter
+ - 1 st salt och peppar
+ - 1 st rostat bröd, till servering
+ - 1 st rödlök, till servering
+ - 1 st crème fraiche, till servering
+ - 1 st pinjenötter, till servering
+ - 1 st basilika, till servering
+
+actions:
+ - divider Tillagning
+ - free_text Stek 0.5 kg kycklinglever i olivolja.
+ - free_text Mixa allt i mixer och tillsätt lite olivolja tills bra konsistens.
+ - free_text Salt o peppar efter smak.
+ - divider Servering
+ - free_text Servera med rostat bröd, rödlök, crème fraiche, pinjenötter och basilika.

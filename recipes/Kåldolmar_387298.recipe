@@ -1,0 +1,43 @@
+metadata:
+  name: Kåldolmar
+  images:
+    - empty.png
+  description:
+  types: [Main]
+
+ingredients:
+ - 1 st huvud vitkål
+ - 1 st vatten
+ - 1 tsk salt, per liter kokvatten
+ - 3 dl ris, långkornigt, kokt, kallt
+ - 350 g fläskfärs
+ - 1.5 dl mjölk
+ - 2 tsk salt, till färsen
+ - 2 krm peppar
+ - 2 msk margarin, till stekning
+ - 3 msk sirap
+ - 4 dl sky
+ - 2 msk vetemjöl
+ - 0.5 dl vatten, till redning
+ - 1 st soja
+ - 1 st grädde
+ - 1 st buljong
+ - 900 g potatis, kokt
+ - 1 st lingonsylt
+
+actions:
+ - divider Kål
+ - free_text Koka upp ganska mycket vatten och salta, en tesked per liter.
+ - free_text Skär runt kålhuvudets rot så att bladen går att få loss. Koka kålhuvudet med roten uppåt. Lossa och ta ur bladen efter hand som de mjuknar.
+ - free_text Lägg bladen att rinna av och skär bort den grova ”bladnerven” – det blir lättare att rulla bladen då.
+ - divider Färs
+ - free_text Blanda 3 dl kokt ris med 350 g fläskfärs, 1.5 dl mjölk, 2 tsk salt och 2 krm peppar.
+ - free_text Lägg en rågad matsked av den ganska lösa färsen på ett kålblad, vik in sidorna och rulla ihop till ett paket. Upprepa med nästa blad och fortsätt tills du har fått ihop önskat antal.
+ - divider Stekning
+ - free_text Nu är det dags att steka. Hetta upp lite fett (2 msk margarin) i en panna. Lägg i några dolmar när fettet börjar bli brunt, de ska ligga med skarven neråt till en början.
+ - free_text Ringla över lite sirap (3 msk) och stek dolmarna snyggt gyllenbruna runt om. Lägg över dem i en kastrull eller gryta med lock.
+ - free_text Rör ut skyn i pannan med lite vatten och häll detta över dolmarna. Efterstek i kastrullen på svag värme i en halvtimme.
+ - divider Sås
+ - free_text Lägg upp dolmarna på varma tallrikar och red av 4 dl sky med 2 msk mjöl och 0.5 dl vatten.
+ - free_text Koka upp och smaka av med soja och grädde. Du har gjort en brunsås, bravo!
+ - free_text Servera med 900 g kokt potatis och lingonsylt.
