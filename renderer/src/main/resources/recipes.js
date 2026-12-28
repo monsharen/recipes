@@ -98,6 +98,12 @@ Promise.all([
             localStorage.setItem('recipeSort', mode);
           } catch (e) { /* storage unavailable, ignore */ }
         },
+        // Recipes without a photo use the bundled empty.png placeholder; the card
+        // then skips the image column instead of reserving space for it.
+        hasImage(recipe) {
+          const image = (recipe.image || '').trim();
+          return image !== '' && image !== 'empty.png';
+        },
         isFavorite(recipe) {
           return this.favorites.indexOf(recipe.url) !== -1;
         },

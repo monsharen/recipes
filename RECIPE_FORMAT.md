@@ -34,7 +34,9 @@ metadata:
 - **`images`** — must contain **at least one entry**. The front-page renderer calls
   `images.get(0)` unconditionally (`Main.map()`), so a missing `images:` key or an empty list
   throws a `NullPointerException` and fails the pipeline. If you have no photo yet, use a
-  placeholder: `- empty.png` (a bundled fallback image). An empty list item (`- ` with no
+  placeholder: `- empty.png` (a bundled fallback image). A recipe whose first image is
+  `empty.png` is shown without an image: the recipe page and the front-page card leave out
+  the image area instead of reserving space for it. An empty list item (`- ` with no
   value) counts as one entry but renders as a broken card — prefer `empty.png`.
 
 Everything else is optional. Other supported but rarely-used field: `language`. Every value is
