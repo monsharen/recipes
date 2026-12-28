@@ -38,8 +38,22 @@
                             <h1 th:text="${data.recipe.metadata.name}">
                                 Chicken Ragout Soup
                             </h1>
-                            <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
-                                    aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
+                            <div class="recipe-title-actions">
+                                <button type="button" class="share-btn" id="shareRecipe"
+                                        aria-label="Dela receptet" title="Dela receptet">
+                                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M12 15V3.5"/>
+                                        <path d="M7.5 7.5 12 3l4.5 4.5"/>
+                                        <path d="M7 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H17"/>
+                                    </svg>
+                                    <svg class="share-done-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="m5 12.5 4.5 4.5L19 7.5"/>
+                                    </svg>
+                                </button>
+                                <span class="visually-hidden" role="status" id="shareRecipeStatus"></span>
+                                <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
+                                        aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
+                            </div>
                         </div>
                     </nav>
                 </div>
@@ -251,6 +265,91 @@
             });
 
             paint();
+        })();
+
+        // Share the link to this recipe. Phones and most desktops open the system share
+        // sheet; where that does not exist the link is copied to the clipboard instead.
+        (function () {
+            var button = document.getElementById('shareRecipe');
+            var status = document.getElementById('shareRecipeStatus');
+            if (!button) return;
+
+            var LABEL = 'Dela receptet';
+            var resetTimer = null;
+
+            function recipeUrl() {
+                // Without the query string and fragment, so the link is the recipe itself.
+                return location.origin + location.pathname;
+            }
+
+            function copyByTextarea(text) {
+                var previousFocus = document.activeElement;
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.top = '0';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                area.setSelectionRange(0, text.length);
+
+                var copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (e) {
+                    copied = false;
+                }
+
+                document.body.removeChild(area);
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+                return copied;
+            }
+
+            function feedback(copied) {
+                var message = copied ? 'Länken kopierad' : 'Kunde inte kopiera länken';
+                button.classList.toggle('copied', copied);
+                button.classList.toggle('failed', !copied);
+                button.setAttribute('title', message);
+                button.setAttribute('aria-label', message);
+                if (status) status.textContent = message;
+
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(function () {
+                    button.classList.remove('copied', 'failed');
+                    button.setAttribute('title', LABEL);
+                    button.setAttribute('aria-label', LABEL);
+                    if (status) status.textContent = '';
+                }, 2000);
+            }
+
+            function copyLink(url) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        feedback(true);
+                    }, function () {
+                        feedback(copyByTextarea(url));
+                    });
+                    return;
+                }
+                feedback(copyByTextarea(url));
+            }
+
+            button.addEventListener('click', function () {
+                var url = recipeUrl();
+
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url: url }).catch(function (error) {
+                        // Closing the share sheet is not a failure; anything else falls
+                        // back to copying the link.
+                        if (error && error.name === 'AbortError') return;
+                        copyLink(url);
+                    });
+                    return;
+                }
+
+                copyLink(url);
+            });
         })();
 
         // Copy the ingredient list as plain text, one ingredient per line. The text is

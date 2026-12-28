@@ -370,6 +370,66 @@ body {
     color: #f0ad00;
 }
 
+/* Share and favorite, side by side to the right of the recipe title. */
+.recipe-title-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    flex: 0 0 auto;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    padding: 0.2em;
+    line-height: 1;
+    color: #b9b1b1;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.share-btn svg {
+    width: 1.75em;
+    height: 1.75em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.share-btn:hover {
+    color: #a6472f;
+    transform: scale(1.1);
+}
+
+.share-btn:focus-visible {
+    outline: 3px solid rgb(166 71 47 / 35%);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+}
+
+.share-btn .share-done-icon,
+.share-btn.copied .share-icon {
+    display: none;
+}
+
+.share-btn.copied .share-done-icon {
+    display: block;
+}
+
+.share-btn.copied {
+    color: #3f7d3f;
+}
+
+.share-btn.failed {
+    color: #b3261e;
+}
+
 .favorite-btn-lg {
     font-size: 2em;
 }
