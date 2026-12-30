@@ -6,6 +6,7 @@ metadata:
   types: [Main]
 
 ingredients:
+ - divider Quesadillas
  - 280 g köttfärs
  - 1 st gul lök
  - 125 g körsbärstomater
@@ -17,6 +18,7 @@ ingredients:
  - 320 g tortillabröd, 8 st
  - 150 g ost, riven
  - 1 msk rapsolja
+ - divider Guacamole
  - 2 st avokado
  - 1 st tomat
  - 1 klyfta vitlök
@@ -25,11 +27,12 @@ ingredients:
  - 1 krm svartpeppar, efter smak
  - 1 msk tomatpuré
  - 3 st kvistar koriander
- - 1 dl gräddfil, till guacamolen
+ - 1 dl gräddfil
+ - divider Tillbehör
  - 70 g salladsmix
  - 0.5 msk olivolja
  - 1 tsk balsamvinäger
- - 2 dl gräddfil, till servering
+ - 2 dl gräddfil
 
 actions:
  - divider Quesadillas

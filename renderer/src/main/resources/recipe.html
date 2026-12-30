@@ -1,4 +1,4 @@
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,184 +15,240 @@
     <title th:text="${data.recipe.metadata.name}">Sample recipe</title>
 </head>
 <body>
-    <div class="content">
-        <div class="container">
-            <div class="row">
-                <div class="col">
-                    <nav>
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item">
-                                <a href="index.html">Hem</a>
-                            </li>
-                            <li class="breadcrumb-item active" th:text="${data.recipe.metadata.name}">
-                                Chicken Ragout Soup
-                            </li>
-                        </ol>
-                    </nav>
+    <div class="content recipe-page">
+        <nav aria-label="Brödsmulor">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="index.html">Hem</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" th:text="${data.recipe.metadata.name}">
+                    Chicken Ragout Soup
+                </li>
+            </ol>
+        </nav>
+
+        <header class="recipe-header" th:classappend="${data.hasPresentationImage()} ? 'has-image'">
+            <div class="recipe-title-row">
+                <h1 th:text="${data.recipe.metadata.name}">
+                    Chicken Ragout Soup
+                </h1>
+                <div class="recipe-title-actions">
+                    <button type="button" class="share-btn" id="shareRecipe"
+                            aria-label="Dela receptet" title="Dela receptet">
+                        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 15V3.5"/>
+                            <path d="M7.5 7.5 12 3l4.5 4.5"/>
+                            <path d="M7 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H17"/>
+                        </svg>
+                        <svg class="share-done-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m5 12.5 4.5 4.5L19 7.5"/>
+                        </svg>
+                    </button>
+                    <span class="visually-hidden" role="status" id="shareRecipeStatus"></span>
+                    <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
+                            aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
                 </div>
             </div>
-            <div class="row">
-                <div class="col">
-                    <nav>
-                        <div class="recipe-title-row">
-                            <h1 th:text="${data.recipe.metadata.name}">
-                                Chicken Ragout Soup
-                            </h1>
-                            <div class="recipe-title-actions">
-                                <button type="button" class="share-btn" id="shareRecipe"
-                                        aria-label="Dela receptet" title="Dela receptet">
-                                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <path d="M12 15V3.5"/>
-                                        <path d="M7.5 7.5 12 3l4.5 4.5"/>
-                                        <path d="M7 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H17"/>
-                                    </svg>
-                                    <svg class="share-done-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <path d="m5 12.5 4.5 4.5L19 7.5"/>
-                                    </svg>
-                                </button>
-                                <span class="visually-hidden" role="status" id="shareRecipeStatus"></span>
-                                <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
-                                        aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
-                            </div>
-                        </div>
-                    </nav>
-                </div>
+
+            <p class="recipe-meta" th:if="${data.recipe.metadata.getEstimatedPrepTime()}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="8.5"/>
+                    <path d="M12 7.5V12l3 2"/>
+                </svg>
+                <span class="visually-hidden">Tillagningstid:</span>
+                <span th:text="${data.recipe.metadata.getEstimatedPrepTime()}">30 min</span>
+            </p>
+
+            <img class="recipe-header-img" th:if="${data.hasPresentationImage()}"
+                 th:alt="${data.recipe.metadata.name}" alt="Chicken Ragout Soup"
+                 th:src="@{${data.getPresentationImage()}}" src="https://i.imgur.com/8WGBArE.png">
+
+            <div class="recipe-intro" th:if="${data.hasDescription() or data.recipe.metadata.notes != null}">
+                <p class="recipe-description" th:if="${data.hasDescription()}" th:utext="${data.getDescriptionHtml()}">
+                    A fragrant creamy chicken soup with tarragon and fresh vegetables.
+                </p>
+                <p class="recipe-notes" th:if="${data.recipe.metadata.notes}">
+                    <b>Tips:</b> <span th:text="${data.recipe.metadata.notes}">Kolla undersidan, den ska vara gyllenbrun.</span>
+                </p>
             </div>
-            <div class="row">
-                <div class="col">
-                    <div th:if="${data.recipe.metadata.getServings()}">
-                        <b>Portioner:</b> <p th:text="${data.recipe.metadata.getServings()}">10-12 st</p>
+        </header>
+
+        <div class="recipe-columns">
+            <section class="recipe-ingredients" aria-labelledby="ingredientsTitle">
+                <div class="section-title-row">
+                    <h2 id="ingredientsTitle">Ingredienser</h2>
+                    <button type="button" class="icon-btn" id="copyIngredients"
+                            aria-label="Kopiera ingredienslistan" title="Kopiera ingredienslistan">
+                        <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="8.5" y="8.5" width="11" height="12" rx="2"/>
+                            <path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                        </svg>
+                        <svg class="copy-done-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m5 12.5 4.5 4.5L19 7.5"/>
+                        </svg>
+                        <svg class="copy-failed-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>
+                        </svg>
+                    </button>
+                    <span class="visually-hidden" role="status" id="copyIngredientsStatus"></span>
+                </div>
+
+                <div class="recipe-controls">
+                    <div class="control portions-control" th:if="${data.recipe.metadata.getServings()}"
+                         th:attr="data-servings=${data.recipe.metadata.getServings()}">
+                        <span class="control-label">Portioner</span>
+                        <button type="button" class="stepper-btn" data-step="-1" aria-label="Färre portioner">−</button>
+                        <span class="portions-value" aria-live="polite">1</span>
+                        <button type="button" class="stepper-btn" data-step="1" aria-label="Fler portioner">+</button>
+                        <button type="button" class="reset-btn" data-reset aria-label="Återställ portioner" title="Återställ portioner">↺</button>
                     </div>
-                    <div th:if="${data.recipe.metadata.getEstimatedPrepTime()}">
-                        <b>Tillagningstid:</b> <p th:text="${data.recipe.metadata.getEstimatedPrepTime()}">30 min</p>
-                    </div>
-                    <div class="description-divider"></div>
-                    <p th:text="${data.recipe.metadata.description}">
-                        A fragrant creamy chicken soup with tarragon and fresh vegetables. It’s light yet rich with an earthy depth just when the subtle tang of the lemon and mustard surprises you. The somewhat poetic description is fitting, this sophisticated little dish won’t hang around for long, guaranteed!
-                    </p>
-                    <div th:if="${data.recipe.metadata.notes}">
-                        <div class="description-divider"></div>
-                        <p><b>Information:</b></p>
-                        <p th:text="${data.recipe.metadata.notes}">
-                            Tips för att se om de är klara: kolla undersidan, den ska vara gyllenbrun.
-                        </p>
+                    <div class="control unit-control">
+                        <label class="control-label" for="unitSelect">Visa mängd i</label>
+                        <select id="unitSelect">
+                            <option value="original">Som receptet</option>
+                            <option value="gram">Gram (våg)</option>
+                            <option value="ml">Milliliter</option>
+                        </select>
                     </div>
                 </div>
-                <div class="col" th:if="${data.hasPresentationImage()}">
-                    <img class="recipe-header-img rounded mx-auto d-block" alt="Recipe image" th:src="@{${data.getPresentationImage()}}" src="https://i.imgur.com/8WGBArE.png">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <div>
-                        <div class="section-title-row">
-                            <h1>Ingredienser</h1>
-                            <button type="button" class="icon-btn" id="copyIngredients"
-                                    aria-label="Kopiera ingredienslistan" title="Kopiera ingredienslistan">📋</button>
-                            <span class="visually-hidden" role="status" id="copyIngredientsStatus"></span>
-                        </div>
-                        <div class="description-divider"></div>
-                    </div>
-                    <div class="recipe-controls">
-                        <div class="control portions-control" th:if="${data.recipe.metadata.getServings()}"
-                             th:attr="data-servings=${data.recipe.metadata.getServings()}">
-                            <span class="control-label">Portioner</span>
-                            <button type="button" class="stepper-btn" data-step="-1" aria-label="Färre portioner">−</button>
-                            <span class="portions-value">1</span>
-                            <button type="button" class="stepper-btn" data-step="1" aria-label="Fler portioner">+</button>
-                            <button type="button" class="reset-btn" data-reset aria-label="Återställ portioner" title="Återställ portioner">↺</button>
-                        </div>
-                        <div class="control unit-control">
-                            <label class="control-label" for="unitSelect">Visa mängd i</label>
-                            <select id="unitSelect">
-                                <option value="original">Som receptet</option>
-                                <option value="gram">Gram (våg)</option>
-                                <option value="ml">Milliliter</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div>
-                        <ul class="ingredients">
-                            <li class="ingredient" th:each="ingredient : ${data.recipe.ingredients}"
-                                th:attr="data-qty=${ingredient.quantity},data-unit=${ingredient.unit},data-desc=${ingredient.description}">
+
+                <ul class="ingredients">
+                    <th:block th:each="ingredient : ${data.recipe.ingredients}">
+                        <li class="ingredient-heading" th:if="${data.isIngredientHeading(ingredient)}"
+                            th:text="${ingredient.description}">Botten</li>
+                        <li class="ingredient" th:unless="${data.isIngredientHeading(ingredient)}"
+                            th:attr="data-qty=${ingredient.quantity},data-unit=${ingredient.unit},data-desc=${ingredient.description}">
+                            <button type="button" class="ingredient-check" aria-pressed="false"></button>
+                            <span class="ingredient-text">
                                 <span class="quantity" th:text="${data.getIngredientListAmountAndUnit(ingredient)}">400.0 grams</span>
                                 <span th:text="${ingredient.description}">chicken-breast</span>
-                            </li>
-                        </ul>
+                            </span>
+                        </li>
+                    </th:block>
+                </ul>
+            </section>
+
+            <section class="recipe-instructions" aria-labelledby="instructionsTitle">
+                <div class="section-title-row">
+                    <h2 id="instructionsTitle">Instruktioner</h2>
+                    <button type="button" class="text-btn" id="resetProgress" hidden>Börja om</button>
+                </div>
+                <p class="step-hint">Tryck på numret för att bocka av ett steg, och på ringen för att bocka av en ingrediens.</p>
+
+                <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
+                    <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">
+                        <th:block th:if="${data.isNumberedAction(action)}">
+                            <button type="button" class="step-number" aria-pressed="false">
+                                <span class="step-number-value" th:text="${data.nextActionCount()}">1</span>
+                            </button>
+                            <div class="instruction" th:utext="${data.getActionDescription(action)}">Chop the onions</div>
+                        </th:block>
+                        <div class="step-extra" th:unless="${data.isNumberedAction(action)}"
+                             th:utext="${data.getActionDescription(action)}">Image or Video...</div>
                     </div>
                 </div>
-                <div class="col">
-                    <div>
-                        <h1>Instruktioner</h1>
-                        <p class="step-hint">Tryck på stegets nummer för att bocka av det medan du lagar. Tryck igen för att ångra.</p>
-                        <div class="description-divider"></div>
-                    </div>
-                    <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
-                        <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">
-                            <th:block th:if="${data.isNumberedAction(action)}">
-                                <button type="button" class="step-number" aria-pressed="false">
-                                    <span class="step-number-value" th:text="${data.nextActionCount()}">1</span>
-                                </button>
-                                <div class="instruction" th:utext="${data.getActionDescription(action)}">Chop the onions</div>
-                            </th:block>
-                            <div class="step-extra" th:unless="${data.isNumberedAction(action)}"
-                                 th:utext="${data.getActionDescription(action)}">Image or Video...</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </section>
         </div>
     </div>
     <script th:inline="none">
-        // Mark instruction steps as completed while cooking (persisted per recipe).
+        // Tick off steps and ingredients while cooking (persisted per recipe). Only the
+        // number / ring on the left toggles, so the text itself can be scrolled, selected
+        // and tapped without marking anything by accident.
         (function () {
             var actionsEl = document.querySelector('.actions');
             if (!actionsEl) return;
 
-            var recipeKey = 'recipe-progress:' + (actionsEl.getAttribute('data-recipe') || document.title);
-            var steps = Array.prototype.slice.call(actionsEl.querySelectorAll('.action'));
+            var recipeName = actionsEl.getAttribute('data-recipe') || document.title;
+            var resetButton = document.getElementById('resetProgress');
+            var groups = [];
 
-            var completed;
-            try {
-                completed = JSON.parse(localStorage.getItem(recipeKey)) || [];
-            } catch (e) {
-                completed = [];
-            }
-            if (!Array.isArray(completed)) completed = [];
-
-            function save() {
+            function read(key) {
+                var stored;
                 try {
-                    localStorage.setItem(recipeKey, JSON.stringify(completed));
+                    stored = JSON.parse(localStorage.getItem(key)) || [];
+                } catch (e) {
+                    stored = [];
+                }
+                return Array.isArray(stored) ? stored : [];
+            }
+
+            function write(key, value) {
+                try {
+                    if (value.length) {
+                        localStorage.setItem(key, JSON.stringify(value));
+                    } else {
+                        localStorage.removeItem(key);
+                    }
                 } catch (e) { /* storage unavailable, ignore */ }
             }
 
-            // Only the number in the left column toggles a step, so the text itself can be
-            // scrolled, selected and tapped without marking the step done by accident.
-            function paint(step, button, done) {
-                var number = button.textContent.replace(/\s+/g, '');
-                step.classList.toggle('completed', done);
-                button.setAttribute('aria-pressed', done ? 'true' : 'false');
-                button.setAttribute('aria-label', 'Steg ' + number + (done ? ', klart. Tryck för att ångra' : '. Tryck för att markera som klart'));
-                button.setAttribute('title', done ? 'Ångra' : 'Markera som klart');
+            function updateReset() {
+                if (!resetButton) return;
+                resetButton.hidden = !groups.some(function (group) { return group.done.length > 0; });
             }
 
-            steps.forEach(function (step, index) {
-                var button = step.querySelector('.step-number');
-                if (!button) return;
+            // rows: the elements that get the "completed" class; buttonSelector: the toggle
+            // inside each row; label(row, done): the accessible name for that toggle.
+            function track(key, rows, buttonSelector, label) {
+                var group = { key: key, done: read(key), paint: [] };
+                groups.push(group);
 
-                paint(step, button, completed.indexOf(index) !== -1);
+                rows.forEach(function (row, index) {
+                    var button = row.querySelector(buttonSelector);
+                    if (!button) return;
 
-                button.addEventListener('click', function () {
-                    var pos = completed.indexOf(index);
-                    if (pos === -1) {
-                        completed.push(index);
-                    } else {
-                        completed.splice(pos, 1);
+                    function paint() {
+                        var done = group.done.indexOf(index) !== -1;
+                        row.classList.toggle('completed', done);
+                        button.setAttribute('aria-pressed', done ? 'true' : 'false');
+                        button.setAttribute('aria-label', label(row, button, done));
                     }
-                    save();
-                    paint(step, button, pos === -1);
+
+                    group.paint.push(paint);
+                    paint();
+
+                    button.addEventListener('click', function () {
+                        var pos = group.done.indexOf(index);
+                        if (pos === -1) {
+                            group.done.push(index);
+                        } else {
+                            group.done.splice(pos, 1);
+                        }
+                        write(key, group.done);
+                        paint();
+                        updateReset();
+                    });
                 });
-            });
+            }
+
+            track('recipe-progress:' + recipeName,
+                Array.prototype.slice.call(actionsEl.querySelectorAll('.action')),
+                '.step-number',
+                function (row, button, done) {
+                    var number = button.textContent.replace(/\s+/g, '');
+                    return 'Steg ' + number + (done ? ', klart. Tryck för att ångra' : '. Tryck för att markera som klart');
+                });
+
+            track('recipe-ingredients:' + recipeName,
+                Array.prototype.slice.call(document.querySelectorAll('ul.ingredients .ingredient')),
+                '.ingredient-check',
+                function (row, button, done) {
+                    var name = row.getAttribute('data-desc') || 'ingrediens';
+                    return name + (done ? ', avbockad. Tryck för att ångra' : '. Tryck för att bocka av');
+                });
+
+            if (resetButton) {
+                resetButton.addEventListener('click', function () {
+                    groups.forEach(function (group) {
+                        group.done.length = 0;
+                        write(group.key, group.done);
+                        group.paint.forEach(function (paint) { paint(); });
+                    });
+                    updateReset();
+                });
+            }
+
+            updateReset();
         })();
 
         // Star this recipe as a favorite. The url list is shared with the front
@@ -364,14 +420,16 @@
             var resetTimer = null;
 
             function ingredientText() {
-                var items = Array.prototype.slice.call(list.querySelectorAll('.ingredient'));
+                var items = Array.prototype.slice.call(list.querySelectorAll('.ingredient, .ingredient-heading'));
                 return items.map(function (item) {
                     // The amount and the description are separate elements, so the raw
                     // text carries the newline and indentation between them.
-                    return item.textContent.replace(/\s+/g, ' ').trim();
+                    var text = item.textContent.replace(/\s+/g, ' ').trim();
+                    // Section headings get a blank line above and a colon, like a shopping list.
+                    return item.classList.contains('ingredient-heading') ? '\n' + text + ':' : text;
                 }).filter(function (line) {
-                    return line.length > 0;
-                }).join('\n');
+                    return line.trim().length > 0;
+                }).join('\n').trim();
             }
 
             // Older browsers have no clipboard API at all. Selecting a throwaway textarea
@@ -412,16 +470,15 @@
 
             function feedback(copied) {
                 var message = copied ? 'Ingredienslistan kopierad' : 'Kunde inte kopiera';
-                button.textContent = copied ? '\u2714' : '\u2715';
                 button.classList.toggle('copied', copied);
+                button.classList.toggle('failed', !copied);
                 button.setAttribute('title', message);
                 button.setAttribute('aria-label', message);
                 if (status) status.textContent = message;
 
                 clearTimeout(resetTimer);
                 resetTimer = setTimeout(function () {
-                    button.textContent = '\uD83D\uDCCB';
-                    button.classList.remove('copied');
+                    button.classList.remove('copied', 'failed');
                     button.setAttribute('title', LABEL);
                     button.setAttribute('aria-label', LABEL);
                     if (status) status.textContent = '';
@@ -530,11 +587,12 @@
             }
 
             function fmt(n) {
+                // Swedish decimal comma, matching the amounts written into the steps.
                 var r = Math.round(n * 100) / 100;
                 if (r === 0) return '0';
                 if (Math.round(r) === r) return String(Math.round(r));
-                if (Math.round(r * 10) / 10 === r) return String(Math.round(r * 10) / 10);
-                return r.toFixed(2);
+                if (Math.round(r * 10) / 10 === r) return String(Math.round(r * 10) / 10).replace('.', ',');
+                return r.toFixed(2).replace('.', ',');
             }
 
             function name(unitKey, amount) {
@@ -596,11 +654,26 @@
                 if (m) baseServings = parseFloat(m[0].replace(',', '.')) || 1;
                 var current = baseServings;
                 var valueEl = portionsCtl.querySelector('.portions-value');
-                valueEl.textContent = fmt(current);
+
+                // The recipe says what it yields ("8 pannkakor", "20 st"). Keep that word
+                // next to the number, unless it only repeats the "Portioner" label.
+                var suffix = '';
+                if (m && raw.trim().indexOf(m[0]) === 0) {
+                    suffix = raw.trim().slice(m[0].length).trim();
+                    if (suffix.length > 16 || /^(portion|pers|people|serving|drink\b)/i.test(suffix) || /^[-–]/.test(suffix)) {
+                        suffix = '';
+                    }
+                }
+
+                function showPortions() {
+                    valueEl.textContent = fmt(current) + (suffix ? ' ' + suffix : '');
+                }
+
+                showPortions();
 
                 function setPortions(value) {
                     current = Math.max(1, value);
-                    valueEl.textContent = fmt(current);
+                    showPortions();
                     state.scale = current / baseServings;
                     apply();
                 }

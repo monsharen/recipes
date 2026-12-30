@@ -6,15 +6,18 @@ metadata:
   types: [Dessert, Pie]
 
 ingredients:
- - 1.5 dl vetemjöl, till botten
- - 1.5 msk socker, till botten
- - 50 g smör eller margarin, kylskåpskallt, till botten (jag använder margarin)
+ - divider Botten
+ - 1.5 dl vetemjöl
+ - 1.5 msk socker
+ - 50 g smör eller margarin, kylskåpskallt (jag använder margarin)
  - 1.5 msk kallt vatten
+ - divider Fyllning
  - 2 st ägg
- - 2 dl socker, till fyllningen
+ - 2 dl socker
  - 1 st stor citron eller 2 små
- - 75 g smält margarin (eller smör), till fyllningen
- - 1 st vispgrädde, till servering
+ - 75 g smält margarin (eller smör)
+ - divider Tillbehör
+ - 1 st vispgrädde
 
 actions:
  - divider Botten

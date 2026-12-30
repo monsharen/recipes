@@ -28,7 +28,9 @@ public enum Unit {
     JAR("jar", "jar" ),
     PACKET("packet","packet" ),
     DASH("dash","dash" ),
-    BOTTLE("bottle", "bottle");
+    BOTTLE("bottle", "bottle"),
+    /** Not an amount: marks an ingredient-list section heading ("divider Botten"). */
+    HEADING("divider", "heading");
 
     private final String unit;
     private final String displayName;
