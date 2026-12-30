@@ -9,11 +9,20 @@ import se.lionsinvests.recipes.sdk.Action;
 import se.lionsinvests.recipes.sdk.ActionIdentifier;
 import se.lionsinvests.recipes.sdk.Ingredient;
 import se.lionsinvests.recipes.sdk.Recipe;
+import se.lionsinvests.recipes.sdk.Unit;
+
+import java.net.URI;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @AllArgsConstructor
 @Builder
 @Data
 public class RecipePageDTO {
+
+    private static final Pattern URL = Pattern.compile("(?i)\\bhttps?://[^\\s<>\"]+");
+    private static final Pattern SOURCE_PREFIX = Pattern.compile("(?i)^(from|från)\\s+(?=https?://)");
 
     private final Recipe recipe;
     private final UnitConverter unitConverter;
@@ -51,9 +60,8 @@ public class RecipePageDTO {
 
         if (
                 ActionIdentifier.IMAGE.equals(action.getActionIdentifier()) ||
-                        ActionIdentifier.YOUTUBE.equals(action.getActionIdentifier()) ||
-                        ActionIdentifier.DIVIDER.equals(action.getActionIdentifier())) {
-            return "empty_action";
+                        ActionIdentifier.YOUTUBE.equals(action.getActionIdentifier())) {
+            return "empty_action step-media";
         }
 
         return "action";
@@ -78,6 +86,73 @@ public class RecipePageDTO {
 
         String image = recipe.getMetadata().getImages().get(0);
         return image != null && !image.isBlank() && !image.trim().equals("empty.png");
+    }
+
+    public boolean isIngredientHeading(Ingredient ingredient) {
+        return ingredient != null && Unit.HEADING == ingredient.unit;
+    }
+
+    public boolean hasDescription() {
+        String description = recipe.getMetadata().getDescription();
+        // A bare "From" / "Från" is the description convention left without its source.
+        return description != null && !description.isBlank()
+                && !description.trim().matches("(?i)(from|från)[\\s:]*");
+    }
+
+    /**
+     * The description as HTML: everything is escaped, and web addresses become short links
+     * showing only the site name, so a long source URL can't run off a narrow screen.
+     * A leading "From <url>" / "Från <url>" is shown as "Källa: <site>".
+     */
+    public String getDescriptionHtml() {
+        if (!hasDescription()) {
+            return "";
+        }
+
+        String description = SOURCE_PREFIX.matcher(recipe.getMetadata().getDescription().trim()).replaceFirst("Källa: ");
+        Matcher matcher = URL.matcher(description);
+        StringBuilder html = new StringBuilder();
+        int last = 0;
+
+        while (matcher.find()) {
+            String url = matcher.group();
+            String trailing = "";
+            // Sentence punctuation right after an address is not part of it.
+            while (!url.isEmpty() && ".,;:!?)".indexOf(url.charAt(url.length() - 1)) >= 0) {
+                trailing = url.charAt(url.length() - 1) + trailing;
+                url = url.substring(0, url.length() - 1);
+            }
+
+            html.append(escape(description.substring(last, matcher.start())));
+            html.append("<a class=\"source-link\" href=\"").append(escape(url))
+                    .append("\" target=\"_blank\" rel=\"noopener noreferrer\">")
+                    .append(escape(siteName(url))).append("</a>");
+            html.append(escape(trailing));
+            last = matcher.end();
+        }
+
+        html.append(escape(description.substring(last)));
+        return html.toString();
+    }
+
+    private static String siteName(String url) {
+        try {
+            String host = URI.create(url).getHost();
+            if (host == null || host.isBlank()) {
+                return url;
+            }
+            return host.toLowerCase(Locale.ROOT).startsWith("www.") ? host.substring(4) : host;
+        } catch (IllegalArgumentException e) {
+            return url;
+        }
+    }
+
+    private static String escape(String value) {
+        return value
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;");
     }
 
     public String getPresentationImage() {

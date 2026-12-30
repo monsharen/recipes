@@ -10,9 +10,13 @@ public class ImageActionTranslator implements Translator<Action> {
         Ingredient[] ingredients = action.getIngredients();
         String caption = action.getDescription();
 
-        return "<figure class=\"figure\">\n" +
-                "  <img src=\"" + ingredients[0].description + "\" class=\"figure-img img-fluid rounded\" alt=\"image\">\n" +
-                "  <figcaption class=\"figure-caption\">" + caption + "</figcaption>\n" +
+        boolean hasCaption = caption != null && !caption.isBlank();
+
+        // The caption doubles as the alternative text; without one the photo only
+        // illustrates the step above it, so it is hidden from screen readers.
+        return "<figure class=\"step-figure\">\n" +
+                "  <img src=\"" + ingredients[0].description + "\" loading=\"lazy\" alt=\"" + (hasCaption ? caption.replace("\"", "&quot;") : "") + "\">\n" +
+                (hasCaption ? "  <figcaption>" + caption + "</figcaption>\n" : "") +
                 "</figure>";
     }
 }

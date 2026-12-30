@@ -1,4 +1,4 @@
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,93 +12,97 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Recept">
-    <title>Recipes</title>
+    <title>Recept</title>
 </head>
 <body>
-    <div class="content">
-        <div class="container" id="recipeList">
+    <div class="content front-page" id="recipeList" v-cloak>
 
-            <div class="row" style="margin-bottom: 1em">
-                <div class="col">
-                    <input class="form-control form-control-lg" type="text" placeholder="Filter" aria-label="filter" v-model="search">
-                </div>
-            </div>
+        <header class="site-header">
+            <h1>Recept</h1>
+        </header>
 
-            <div class="row" style="margin-bottom: 1em">
-                <div class="col" v-for="(recipeType, index) in recipeTypes" style="flex: 0 0 0%; margin-bottom: 1em">
-                    <input type="checkbox" class="btn-check" :id="'recipetype-' + index" :name="recipeType" v-model="checkedRecipeTypes" :value="recipeType" autocomplete="off">
-                    <label class="btn btn-outline-primary" :for="'recipetype-' + index">{{recipeType}}</label>
-                </div>
-            </div>
-
-            <!-- Sort + display-style toggles, on one line just above the list -->
-            <div class="row" style="margin-bottom: 1em">
-                <div class="col d-flex justify-content-between align-items-center" style="gap: 0.5em; flex-wrap: wrap">
-                    <div class="btn-group" role="group" aria-label="Sortering">
-                        <button type="button" class="btn btn-outline-primary" :class="{ active: sortBy === 'latest' }" @click="setSort('latest')" aria-label="Sortera efter senaste" title="Senaste">🕒</button>
-                        <button type="button" class="btn btn-outline-primary" :class="{ active: sortBy === 'alphabetical' }" @click="setSort('alphabetical')" aria-label="Sortera alfabetiskt" title="Alfabetisk (A–Ö)">🔤</button>
-                        <button type="button" class="btn btn-outline-primary" :class="{ active: sortBy === 'favorites' }" @click="setSort('favorites')" aria-label="Sortera med favoriter först" title="Favoriter först">⭐</button>
-                    </div>
-                    <button type="button" id="favoritesOnlyToggle" class="btn btn-outline-primary" :class="{ active: favoritesOnly }" @click="toggleFavoritesOnly()" :aria-pressed="favoritesOnly ? 'true' : 'false'" :aria-label="favoritesOnlyLabel" :title="favoritesOnlyLabel">{{ favoritesOnly ? '★' : '☆' }}</button>
-                    <div class="btn-group" role="group" aria-label="Vy">
-                        <button type="button" class="btn btn-outline-primary" :class="{ active: viewMode === 'card' }" @click="setView('card')" aria-label="Kortvy" title="Kortvy">▦</button>
-                        <button type="button" class="btn btn-outline-primary" :class="{ active: viewMode === 'list' }" @click="setView('list')" aria-label="Listvy" title="Listvy">☰</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nothing to show when the favorites filter is on but nothing is starred yet -->
-            <div class="row" v-if="favoritesOnly && filteredRecipes.length === 0">
-                <div class="col">
-                    <p class="favorites-empty">Inga favoriter matchar. Tryck på stjärnan på ett recept för att spara det som favorit.</p>
-                </div>
-            </div>
-
-            <!-- Card view -->
-            <template v-if="viewMode === 'card'">
-                <div class="row" v-for="recipe in filteredRecipes">
-                    <div class="col">
-
-                        <div class="card mb-3" >
-                            <div class="row g-0">
-
-                                <div class="col-md-4" v-if="hasImage(recipe)">
-                                    <img :src="recipe.image" class="img-fluid rounded-start" :alt="recipe.name">
-                                </div>
-                                <div :class="hasImage(recipe) ? 'col-md-8' : 'col-12'">
-                                    <div class="card-body">
-                                        <div class="card-title-row">
-                                            <h4 class="card-title">{{recipe.name}}</h4>
-                                            <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'" :title="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
-                                        </div>
-                                        <p class="card-text">{{recipe.description}}</p>
-                                        <p class="card-text" v-if="recipe.servings"><small>Servings: {{recipe.servings}}</small></p>
-                                        <p class="card-text" v-if="recipe.estimatedPrepTime"><small>Estimated time: {{recipe.estimatedPrepTime}}</small></p>
-                                        <br />
-                                        <a :href="recipe.url" class="btn btn-primary">Öppna recept</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </template>
-
-            <!-- Compact list view -->
-            <template v-if="viewMode === 'list'">
-                <div class="list-group recipe-list">
-                    <div v-for="recipe in filteredRecipes" class="list-group-item recipe-list-item">
-                        <a :href="recipe.url" class="recipe-list-link">
-                            <img :src="recipe.image" class="recipe-list-thumb" :alt="recipe.name">
-                            <span class="recipe-list-name">{{recipe.name}}</span>
-                        </a>
-                        <span class="recipe-list-meta" v-if="recipe.estimatedPrepTime">{{recipe.estimatedPrepTime}}</span>
-                        <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'" :title="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
-                    </div>
-                </div>
-            </template>
-
+        <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5"/>
+                <path d="m16 16 4.5 4.5"/>
+            </svg>
+            <input type="search" placeholder="Sök recept eller kategori" aria-label="Sök recept eller kategori"
+                   autocomplete="off" v-model="search">
         </div>
+
+        <!-- Filters: favorites first, then the categories. One scrolling row on a phone,
+             wrapping on wider screens. -->
+        <div class="chip-row" role="group" aria-label="Filter">
+            <button type="button" id="favoritesOnlyToggle" class="chip chip-button" :class="{ active: favoritesOnly }" @click="toggleFavoritesOnly()" :aria-pressed="favoritesOnly ? 'true' : 'false'">
+                <span aria-hidden="true">{{ favoritesOnly ? '★' : '☆' }}</span> Favoriter<span v-if="favorites.length"> ({{ favorites.length }})</span>
+            </button>
+            <template v-for="(recipeType, index) in recipeTypes">
+                <input type="checkbox" class="chip-input" :id="'recipetype-' + index" :name="recipeType" v-model="checkedRecipeTypes" :value="recipeType" autocomplete="off">
+                <label class="chip" :for="'recipetype-' + index">{{ typeLabel(recipeType) }}</label>
+            </template>
+        </div>
+
+        <!-- Result count, sort order and display style, on one line just above the list. -->
+        <div class="toolbar">
+            <p class="site-count" aria-live="polite">{{ countLabel }}</p>
+
+            <div class="toolbar-end">
+                <label class="visually-hidden" for="sortSelect">Sortering</label>
+                <select id="sortSelect" class="sort-select" :value="sortBy" @change="setSort($event.target.value)">
+                    <option value="latest">Senaste först</option>
+                    <option value="alphabetical">A–Ö</option>
+                    <option value="favorites">Favoriter först</option>
+                </select>
+
+                <div class="view-toggle" role="group" aria-label="Vy">
+                    <button type="button" :class="{ active: viewMode === 'card' }" @click="setView('card')" :aria-pressed="viewMode === 'card' ? 'true' : 'false'" aria-label="Kortvy" title="Kortvy">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>
+                            <rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>
+                        </svg>
+                    </button>
+                    <button type="button" :class="{ active: viewMode === 'list' }" @click="setView('list')" :aria-pressed="viewMode === 'list' ? 'true' : 'false'" aria-label="Listvy" title="Listvy">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M5 7h14M5 12h14M5 17h14"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nothing matches the search, the categories or the favorites filter. -->
+        <div class="empty-state" v-if="filteredRecipes.length === 0">
+            <p>{{ emptyMessage }}</p>
+            <button type="button" class="text-btn" v-if="hasFilters" @click="clearFilters()">Rensa filter</button>
+        </div>
+
+        <!-- Card view -->
+        <div class="recipe-grid" v-if="viewMode === 'card' && filteredRecipes.length">
+            <article class="recipe-card" v-for="recipe in filteredRecipes" :key="recipe.url">
+                <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-card-img" alt="" loading="lazy">
+                <div class="recipe-card-body">
+                    <div class="recipe-card-text">
+                        <h2 class="recipe-card-title"><a class="recipe-card-link" :href="recipe.url">{{ recipe.name }}</a></h2>
+                        <p class="recipe-card-meta" v-if="metaLine(recipe)">{{ metaLine(recipe) }}</p>
+                        <p class="recipe-card-desc" v-if="cardDescription(recipe)">{{ cardDescription(recipe) }}</p>
+                    </div>
+                    <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="isFavorite(recipe) ? 'Ta bort ' + recipe.name + ' från favoriter' : 'Spara ' + recipe.name + ' som favorit'" :title="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- Compact list view -->
+        <ul class="recipe-list" v-if="viewMode === 'list' && filteredRecipes.length">
+            <li v-for="recipe in filteredRecipes" :key="recipe.url" class="recipe-list-item">
+                <a :href="recipe.url" class="recipe-list-link">
+                    <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-list-thumb" alt="" loading="lazy">
+                    <span class="recipe-list-name">{{ recipe.name }}</span>
+                </a>
+                <span class="recipe-list-meta" v-if="recipe.estimatedPrepTime">{{ recipe.estimatedPrepTime }}</span>
+                <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="isFavorite(recipe) ? 'Ta bort ' + recipe.name + ' från favoriter' : 'Spara ' + recipe.name + ' som favorit'" :title="isFavorite(recipe) ? 'Ta bort från favoriter' : 'Spara som favorit'">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
+            </li>
+        </ul>
+
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.0.3/vue.js"></script>

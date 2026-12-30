@@ -40,6 +40,46 @@ function readFavoritesOnly(favorites) {
   }
 }
 
+// The search text and ticked categories last for the browser session, so they are
+// still there when coming back from a recipe, but a fresh visit starts unfiltered.
+function readSession(key, fallback) {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(key));
+    return stored === null || stored === undefined ? fallback : stored;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeSession(key, value) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(value));
+  } catch (e) { /* storage unavailable, ignore */ }
+}
+
+// Recipe files tag their category in English; the interface is Swedish.
+const TYPE_LABELS = {
+  'main': 'Huvudrätt', 'mains': 'Huvudrätt', 'dessert': 'Efterrätt', 'side': 'Tillbehör',
+  'drink': 'Dryck', 'starter': 'Förrätt', 'bread': 'Bröd', 'pie': 'Paj', 'stew': 'Gryta',
+  'sauce': 'Sås', 'ice cream': 'Glass', 'soup': 'Soppa', 'pasta': 'Pasta', 'cookies': 'Kakor',
+  'sausage': 'Korv', 'pastry': 'Bakverk', 'noodles': 'Nudlar', 'marinade': 'Marinad'
+};
+
+function typeLabel(type) {
+  return TYPE_LABELS[String(type).toLowerCase()] || type;
+}
+
+const URL_PATTERN = /https?:\/\/[^\s<>"]+/gi;
+
+// A web address shortened to its site name ("recepten.se").
+function siteName(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./i, '');
+  } catch (e) {
+    return url;
+  }
+}
+
 // GitLab Pages serves everything with "Cache-Control: max-age=600" and custom
 // headers can't be set on gitlab.com, so iOS Safari happily shows a stale list
 // long after a rebuild. Bypass the HTTP cache for the data files: 'no-store'
@@ -76,7 +116,7 @@ Promise.all([
     const app = new Vue({
       el: '#recipeList',
       data: {
-        search: '',
+        search: String(readSession('recipeSearch', '')),
         checkedRecipeTypes: [],
         recipes: recipes,
         dates: dates,
@@ -86,6 +126,38 @@ Promise.all([
         favoritesOnly: readFavoritesOnly(favorites),
       },
       methods: {
+        typeLabel: typeLabel,
+        // "30 min · 4 portioner" - whichever of the two the recipe states.
+        metaLine(recipe) {
+          return [recipe.estimatedPrepTime, recipe.servings]
+            .filter(value => value !== null && value !== undefined && String(value).trim() !== '')
+            .join(' · ');
+        },
+        // The card shows the description only when it says something about the dish. A
+        // description that is just the source link adds nothing on the front page.
+        cardDescription(recipe) {
+          const description = (recipe.description || '').trim();
+          // A bare "From" / "Från" is the description convention left without its source.
+          if (description === '' || /^(from|från)[\s:]*$/i.test(description)) {
+            return '';
+          }
+          return description
+            // Drop a leading "From <address>" sentence...
+            .replace(/^(from|från)\s+https?:\/\/\S+(\s+|$)/i, '')
+            // ...and shorten any other address to its site name.
+            .replace(URL_PATTERN, url => {
+              const trailing = (url.match(/[.,;:!?)]+$/) || [''])[0];
+              return siteName(url.slice(0, url.length - trailing.length)) + trailing;
+            })
+            .trim();
+        },
+        clearFilters() {
+          this.search = '';
+          this.checkedRecipeTypes = [];
+          if (this.favoritesOnly) {
+            this.toggleFavoritesOnly();
+          }
+        },
         setView(mode) {
           this.viewMode = mode;
           try {
@@ -125,13 +197,32 @@ Promise.all([
           } catch (e) { /* storage unavailable, ignore */ }
         }
       },
+      watch: {
+        search(value) {
+          writeSession('recipeSearch', value);
+        },
+        checkedRecipeTypes(value) {
+          writeSession('recipeTypes', value);
+        }
+      },
       computed: {
-        // The button is an icon, so the count only shows in its tooltip and to
-        // screen readers.
-        favoritesOnlyLabel() {
-          return this.favorites.length
-            ? 'Visa endast favoriter (' + this.favorites.length + ')'
-            : 'Visa endast favoriter';
+        hasFilters() {
+          return this.search.trim() !== '' || this.checkedRecipeTypes.length > 0 || this.favoritesOnly;
+        },
+
+        countLabel() {
+          const total = this.recipes.length;
+          const shown = this.filteredRecipes.length;
+          return shown === total ? total + ' recept' : shown + ' av ' + total + ' recept';
+        },
+
+        emptyMessage() {
+          if (this.favoritesOnly && this.favorites.length === 0) {
+            return 'Du har inga favoriter än. Tryck på stjärnan på ett recept för att spara det.';
+          }
+          return this.search.trim() !== ''
+            ? 'Inga recept matchar "' + this.search.trim() + '".'
+            : 'Inga recept matchar filtren.';
         },
 
         filteredRecipes() {
@@ -141,7 +232,7 @@ Promise.all([
               return match;
             });
           }).filter(recipe => {
-            let searchTerm = this.search.toLowerCase();
+            let searchTerm = this.search.trim().toLowerCase();
 
             if (searchTerm.length === 0) {
               return true;
@@ -150,7 +241,7 @@ Promise.all([
             // Check recipe types against search term
             for (let i = 0; i < recipe?.types?.length; i++) {
               let type = recipe.types[i].toLowerCase();
-              let match = type.indexOf(searchTerm) > -1;
+              let match = type.indexOf(searchTerm) > -1 || typeLabel(type).toLowerCase().indexOf(searchTerm) > -1;
               if (match) {
                 return true;
               }
@@ -195,21 +286,29 @@ Promise.all([
         },
 
         recipeTypes() {
-          let types = [];
+          // Most used first, so the categories that matter are reachable without
+          // scrolling the row.
+          const counts = {};
           this.recipes.forEach(recipe => {
-            let recipeTypes = recipe.types;
-
-            recipeTypes?.forEach(type => {
-              if (!types.includes(type)) {
-                types.push(type);
-              }
+            recipe.types?.forEach(type => {
+              counts[type] = (counts[type] || 0) + 1;
             });
           });
 
-          return types;
+          return Object.keys(counts).sort((a, b) => {
+            if (counts[a] !== counts[b]) {
+              return counts[b] - counts[a];
+            }
+            return typeLabel(a).localeCompare(typeLabel(b), 'sv');
+          });
         }
       }
     });
+
+    const storedTypes = readSession('recipeTypes', []);
+    if (Array.isArray(storedTypes)) {
+      app.checkedRecipeTypes = storedTypes.filter(type => app.recipeTypes.indexOf(type) !== -1);
+    }
 
     // Stars can be toggled outside this page: on a recipe page the user came back
     // from (browsers restore the front page from memory rather than reloading it),

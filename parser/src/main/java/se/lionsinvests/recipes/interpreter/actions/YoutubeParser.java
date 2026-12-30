@@ -7,6 +7,6 @@ import se.lionsinvests.recipes.sdk.Ingredient;
 public class YoutubeParser implements ActionParserInterface {
     @Override
     public Action parse(String instructionString) {
-        return new Action(ActionIdentifier.DIVIDER, new Ingredient[0], instructionString);
+        return new Action(ActionIdentifier.YOUTUBE, new Ingredient[0], instructionString);
     }
 }

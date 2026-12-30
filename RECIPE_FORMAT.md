@@ -43,8 +43,10 @@ Everything else is optional. Other supported but rarely-used field: `language`. 
 stored as-is (strings), so `estimatedPrepTime` and `servings` accept any human text.
 
 **types** are free-form tags used for filtering on the front page. Observed values:
-`Bread, Cookies, Dessert, Drink, Main, Pasta, Pie, Side, Sauce, Marinade, Stew, Sausage,
-Soup, Noodles, Starter, Pastry`. Reuse existing tags where possible; multiple allowed:
+`Bread, Cookies, Dessert, Drink, Ice Cream, Main, Pasta, Pie, Side, Sauce, Marinade, Stew,
+Sausage, Soup, Noodles, Starter, Pastry`. Write them in English exactly like this (`Main`,
+not `Mains`): the front page shows them in Swedish and merges nothing, so a variant
+spelling becomes its own category. Reuse existing tags where possible; multiple allowed:
 `types: [Main, Stew]`.
 
 ## ingredients
@@ -73,6 +75,23 @@ Because `parts[1]` must resolve to a known unit when there are 3+ tokens, an ing
 `2 large eggs` would try to parse `large` as a unit and fail. Use a real unit (`2 st ägg`,
 `2 u eggs`) or keep it to two tokens.
 
+### Section headings
+
+A line `divider <text>` is a heading inside the ingredient list, for recipes made of
+several parts (it is the same keyword as the `divider` action). Everything after it belongs
+to that section until the next heading. With headings there is no need to repeat the part
+in each description (`, till botten`).
+
+```yaml
+ingredients:
+ - divider Botten
+ - 1.5 dl vetemjöl
+ - 50 g smör
+ - divider Fyllning
+ - 2 st ägg
+ - 2 dl socker
+```
+
 ### Supported units (keyword → meaning)
 
 Volume/weight: `l` litre, `dl` decilitre, `cl` centilitre, `ml` millilitre,
@@ -89,8 +108,9 @@ Both English and Swedish keywords work. Unknown units fail the build.
 - Never use a fraction — `2 1/2 dl` → `2.5 dl`.
 - Unquantified items (salt, pepper, garnishes) still need a number and unit:
   `1 st salt och peppar`.
-- Disambiguate repeated ingredients in the description: `1 st ägg, till degen` /
-  `4 st ägg, till fyllningen`.
+- When the same ingredient appears in several parts, group the parts under section
+  headings (`divider Deg` / `divider Fyllning`). Only in a recipe without sections,
+  disambiguate in the description: `1 st ägg, till degen` / `4 st ägg, till fyllningen`.
 - List ingredients in the order they are used.
 
 ## actions
