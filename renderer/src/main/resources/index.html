@@ -7,7 +7,9 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="favicon.png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#2e6b4a">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,25 +23,27 @@
             <h1>Recept</h1>
         </header>
 
-        <div class="search-field">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="11" cy="11" r="6.5"/>
-                <path d="m16 16 4.5 4.5"/>
-            </svg>
-            <input type="search" placeholder="Sök recept eller kategori" aria-label="Sök recept eller kategori"
-                   autocomplete="off" v-model="search">
-        </div>
+        <div class="filter-bar">
+            <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="6.5"/>
+                    <path d="m16 16 4.5 4.5"/>
+                </svg>
+                <input type="search" placeholder="Sök recept eller kategori" aria-label="Sök recept eller kategori"
+                       autocomplete="off" v-model="search">
+            </div>
 
-        <!-- Filters: favorites first, then the categories. One scrolling row on a phone,
-             wrapping on wider screens. -->
-        <div class="chip-row" role="group" aria-label="Filter">
-            <button type="button" id="favoritesOnlyToggle" class="chip chip-button" :class="{ active: favoritesOnly }" @click="toggleFavoritesOnly()" :aria-pressed="favoritesOnly ? 'true' : 'false'">
-                <span aria-hidden="true">{{ favoritesOnly ? '★' : '☆' }}</span> Favoriter<span v-if="favorites.length"> ({{ favorites.length }})</span>
-            </button>
-            <template v-for="(recipeType, index) in recipeTypes">
-                <input type="checkbox" class="chip-input" :id="'recipetype-' + index" :name="recipeType" v-model="checkedRecipeTypes" :value="recipeType" autocomplete="off">
-                <label class="chip" :for="'recipetype-' + index">{{ typeLabel(recipeType) }}</label>
-            </template>
+            <!-- Filters: favorites first, then the categories. One scrolling row on a phone,
+                 wrapping on wider screens. -->
+            <div class="chip-row" role="group" aria-label="Filter">
+                <button type="button" id="favoritesOnlyToggle" class="chip chip-button" :class="{ active: favoritesOnly }" @click="toggleFavoritesOnly()" :aria-pressed="favoritesOnly ? 'true' : 'false'">
+                    <span aria-hidden="true">{{ favoritesOnly ? '★' : '☆' }}</span> Favoriter<span v-if="favorites.length"> ({{ favorites.length }})</span>
+                </button>
+                <template v-for="(recipeType, index) in recipeTypes">
+                    <input type="checkbox" class="chip-input" :id="'recipetype-' + index" :name="recipeType" v-model="checkedRecipeTypes" :value="recipeType" autocomplete="off">
+                    <label class="chip" :for="'recipetype-' + index">{{ typeLabel(recipeType) }}</label>
+                </template>
+            </div>
         </div>
 
         <!-- Result count, sort order and display style, on one line just above the list. -->
@@ -48,11 +52,14 @@
 
             <div class="toolbar-end">
                 <label class="visually-hidden" for="sortSelect">Sortering</label>
-                <select id="sortSelect" class="sort-select" :value="sortBy" @change="setSort($event.target.value)">
-                    <option value="latest">Senaste först</option>
-                    <option value="alphabetical">A–Ö</option>
-                    <option value="favorites">Favoriter först</option>
-                </select>
+                <span class="sort-menu">
+                    <select id="sortSelect" class="sort-select" :value="sortBy" @change="setSort($event.target.value)">
+                        <option value="latest">Senaste först</option>
+                        <option value="alphabetical">A–Ö</option>
+                        <option value="favorites">Favoriter först</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></svg>
+                </span>
 
                 <div class="view-toggle" role="group" aria-label="Vy">
                     <button type="button" :class="{ active: viewMode === 'card' }" @click="setView('card')" :aria-pressed="viewMode === 'card' ? 'true' : 'false'" aria-label="Kortvy" title="Kortvy">
