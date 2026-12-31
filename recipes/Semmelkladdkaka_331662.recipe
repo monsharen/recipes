@@ -1,7 +1,7 @@
 metadata:
   name: Semmelkladdkaka
   images:
-    - empty.png
+    - images/semmelkladdkaka.jpg
   description:
   types: [Dessert]
 

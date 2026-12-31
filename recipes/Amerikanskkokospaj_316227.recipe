@@ -1,7 +1,7 @@
 metadata:
   name: Amerikansk kokospaj
   images:
-    - empty.png
+    - images/amerikansk-kokospaj.jpg
   description:
   types: [Dessert, Pie]
   servings: 6 portioner

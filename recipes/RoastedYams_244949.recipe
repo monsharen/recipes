@@ -1,7 +1,7 @@
 metadata:
   name: Roasted Yams
   images:
-    - empty.png
+    - images/roasted-yams.jpg
   description: Thanksgiving
   types: [Side]
   estimatedPrepTime: 1 h

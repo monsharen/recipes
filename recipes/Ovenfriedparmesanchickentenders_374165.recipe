@@ -1,7 +1,7 @@
 metadata:
   name: Oven fried parmesan chicken tenders
   images:
-    - empty.png
+    - images/chicken-tenders.jpg
   description:
   types: [Main]
   estimatedPrepTime: 35 min

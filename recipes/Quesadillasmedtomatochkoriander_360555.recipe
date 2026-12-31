@@ -1,7 +1,7 @@
 metadata:
   name: Quesadillas med tomat och koriander
   images:
-    - empty.png
+    - images/quesadillas.jpg
   description:
   types: [Main]
 

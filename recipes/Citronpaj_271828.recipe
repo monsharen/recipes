@@ -1,7 +1,7 @@
 metadata:
   name: Citronpaj
   images:
-    - empty.png
+    - images/citronpaj.jpg
   description:
   types: [Dessert, Pie]
 
