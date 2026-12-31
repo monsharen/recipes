@@ -7,8 +7,8 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="favicon.png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#e3262e" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#8f141a" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -17,11 +17,27 @@
     <title>Recept</title>
 </head>
 <body>
-    <div class="content front-page" id="recipeList" v-cloak>
+    <!-- The cover of the recipe book: gingham cloth with the title on a raised label. -->
+    <header class="site-banner">
+        <div class="banner-inner">
+            <div class="site-label">
+                <span class="label-badge">
+                <svg class="hat-mark" viewBox="244 230 536 558" aria-hidden="true" focusable="false">
+                    <g class="hat-crown">
+                        <circle cx="512" cy="392" r="146"/>
+                        <circle cx="372" cy="474" r="112"/>
+                        <circle cx="652" cy="474" r="112"/>
+                        <path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/>
+                    </g>
+                    <path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/>
+                </svg>
+                </span>
+                <h1>Recept</h1>
+            </div>
+        </div>
+    </header>
 
-        <header class="site-header">
-            <h1>Recept</h1>
-        </header>
+    <div class="content front-page" id="recipeList" v-cloak>
 
         <div class="filter-bar">
             <div class="search-field">
