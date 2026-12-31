@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <!-- Full-bleed background: required for the maskable icon, since the OS applies its own shape.
        All artwork stays inside the centre 80% safe zone so nothing is clipped. -->
-  <rect width="512" height="512" fill="#A6472F"/>
+  <rect width="512" height="512" fill="#2E6B4A"/>
 
   <g fill="#FAF6F2">
     <!-- Fork -->
