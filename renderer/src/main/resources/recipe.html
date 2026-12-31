@@ -145,7 +145,6 @@
                     <h2 id="instructionsTitle">Instruktioner</h2>
                     <button type="button" class="text-btn" id="resetProgress" hidden>Börja om</button>
                 </div>
-                <p class="step-hint">Tryck på numret för att bocka av ett steg, och på ringen för att bocka av en ingrediens.</p>
 
                 <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
                     <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">

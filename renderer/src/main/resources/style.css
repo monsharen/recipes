@@ -1048,12 +1048,6 @@ input {
     opacity: 0.55;
 }
 
-.step-hint {
-    margin-bottom: 1rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-}
-
 /* An instruction step: the step number sits in its own column on the left and is the
    button that marks the step done; the text fills the rest of the row. */
 .action {
