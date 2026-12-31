@@ -1,7 +1,7 @@
 metadata:
   name: Fiskgratäng med dill- och citronsås
   images:
-    - empty.png
+    - images/fiskgratang.jpg
   description:
   types: [Main]
   servings: 4 portioner

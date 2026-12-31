@@ -23,4 +23,9 @@ public class DryRunFileManager implements FileManager {
     public void exportResource(String resourceName, File outputFile) throws Exception {
 
     }
+
+    @Override
+    public void copyFolder(File sourceFolder, String targetFolderName) {
+
+    }
 }

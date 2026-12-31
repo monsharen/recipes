@@ -1,7 +1,7 @@
 metadata:
   name: Fisksoppa med saffran
   images:
-    - empty.png
+    - images/fisksoppa.jpg
   description:
   types: [Main, Soup]
 

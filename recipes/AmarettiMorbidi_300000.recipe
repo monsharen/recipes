@@ -1,7 +1,7 @@
 metadata:
   name: Amaretti Morbidi
   images:
-    - empty.png
+    - images/amaretti-morbidi.jpg
   description:
   types: [Cookies]
   estimatedPrepTime: 1 h

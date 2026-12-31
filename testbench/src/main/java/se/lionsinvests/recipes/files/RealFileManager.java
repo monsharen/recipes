@@ -6,6 +6,7 @@ import se.lionsinvests.recipes.Main;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Comparator;
 import java.util.stream.Stream;
 
@@ -48,6 +49,23 @@ public class RealFileManager implements FileManager {
         try (FileOutputStream outputStream = new FileOutputStream(file)) {
             byte[] strToBytes = content.getBytes();
             outputStream.write(strToBytes);
+        }
+    }
+
+    public void copyFolder(File sourceFolder, String targetFolderName) throws IOException {
+        Path source = sourceFolder.toPath();
+        Path target = new File(outputFolder, targetFolderName).toPath();
+
+        try (Stream<Path> walk = Files.walk(source)) {
+            for (Path file : (Iterable<Path>) walk::iterator) {
+                Path destination = target.resolve(source.relativize(file).toString());
+                if (Files.isDirectory(file)) {
+                    Files.createDirectories(destination);
+                } else {
+                    Files.createDirectories(destination.getParent());
+                    Files.copy(file, destination, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
         }
     }
 

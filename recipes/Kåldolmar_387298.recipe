@@ -1,7 +1,7 @@
 metadata:
   name: Kåldolmar
   images:
-    - empty.png
+    - images/kaldolmar.jpg
   description:
   types: [Main]
 

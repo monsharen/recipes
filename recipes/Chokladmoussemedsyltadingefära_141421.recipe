@@ -1,7 +1,7 @@
 metadata:
   name: Chokladmousse med syltad ingefära
   images:
-    - empty.png
+    - images/chokladmousse.jpg
   description:
   types: [Dessert]
 

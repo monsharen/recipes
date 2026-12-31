@@ -38,6 +38,10 @@ metadata:
   `empty.png` is shown without an image: the recipe page and the front-page card leave out
   the image area instead of reserving space for it. An empty list item (`- ` with no
   value) counts as one entry but renders as a broken card — prefer `empty.png`.
+  An entry is either a full web address or a photo kept in this repository: put the file
+  in the top-level `images/` folder and refer to it as `images/<file>` (for example
+  `- images/citronpaj.jpg`). The build copies that folder into the site. Record where each
+  such photo came from in `images/CREDITS.md`.
 
 Everything else is optional. Other supported but rarely-used field: `language`. Every value is
 stored as-is (strings), so `estimatedPrepTime` and `servings` accept any human text.

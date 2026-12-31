@@ -1,7 +1,7 @@
 metadata:
   name: Flygande Jakob
   images:
-    - empty.png
+    - images/flygande-jakob.jpg
   description:
   types: [Main]
 

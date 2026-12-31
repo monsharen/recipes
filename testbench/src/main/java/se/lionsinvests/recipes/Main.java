@@ -24,6 +24,8 @@ import java.util.stream.Stream;
 @Log
 public class Main {
 
+    private static final String IMAGES_FOLDER = "images";
+
     public static void main(String[] args) throws Exception {
         Objects.requireNonNull(args);
         if (args.length < 1) {
@@ -49,6 +51,14 @@ public class Main {
         fileManager.exportResource("/recipes.js");
         fileManager.exportResource("/recipe.html", recipeTemplate);
 
+        // Recipe photos kept in the repository live in an "images" folder next to the
+        // recipes folder; a recipe refers to one as "images/<file>".
+        File imagesFolder = new File(recipesFolder.getAbsoluteFile().getParentFile(), IMAGES_FOLDER);
+        if (imagesFolder.isDirectory()) {
+            fileManager.copyFolder(imagesFolder, IMAGES_FOLDER);
+            log.info("copied " + IMAGES_FOLDER + " folder");
+        }
+
         // Progressive web app: manifest, service worker and icons.
         fileManager.exportResource("/manifest.webmanifest");
         fileManager.exportResource("/service-worker.js");
@@ -71,7 +81,9 @@ public class Main {
         Path path = recipesFolder.toPath();
         PageRenderer<Recipe> pageRenderer = new ThymeleafRecipePageRenderer(actionTranslator, unitConverter, recipeTemplate);
 
-        try (Stream<Path> pathStream = Files.find(path, Integer.MAX_VALUE, (filePath, fileAttr) -> fileAttr.isRegularFile())) {
+        try (Stream<Path> pathStream = Files.find(path, Integer.MAX_VALUE, (filePath, fileAttr) ->
+                // Only recipe files: anything else in the folder is not a recipe to interpret.
+                fileAttr.isRegularFile() && filePath.getFileName().toString().endsWith(".recipe"))) {
             pathStream.forEach(recipeFile -> {
                 Recipe recipe = getRecipe(interpreter, recipeFile);
                 String html;

@@ -1,7 +1,7 @@
 metadata:
   name: Kycklingpaté
   images:
-    - empty.png
+    - images/kycklingpate.jpg
   description:
   types: [Starter]
 

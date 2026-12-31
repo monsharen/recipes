@@ -1,7 +1,7 @@
 metadata:
   name: Citronella
   images:
-    - empty.png
+    - images/citronella.jpg
   description:
   types: [Drink]
 

@@ -1,7 +1,7 @@
 metadata:
   name: Picklad gurka
   images:
-    - empty.png
+    - images/picklad-gurka.jpg
   description:
   types: [Side]
 

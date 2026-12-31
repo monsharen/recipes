@@ -1,7 +1,7 @@
 metadata:
   name: Marinated coriander chicken
   images:
-    - empty.png
+    - images/marinated-coriander-chicken.jpg
   description:
   types: [Main]
   estimatedPrepTime: 30 min + 1 h marinating
