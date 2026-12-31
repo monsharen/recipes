@@ -1,27 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- App icon, drawn to Apple's Human Interface Guidelines for app icons:
-       - one idea (a chef's hat) from a minimal number of filled, overlapping shapes;
-       - a plain gradient background, with the artwork centred and well inside the canvas;
-       - clearly defined edges, no thin lines, and no drawn-in shadows, glows or highlights,
-         which the system adds itself;
-       - a translucent band under the opaque crown for a little depth.
+  <!-- App icon: the cover of a recipe book. A red and white gingham cloth, set at an angle,
+       with a round label carrying a chef's hat.
+       Drawn to Apple's Human Interface Guidelines for app icons: one idea from a few filled
+       shapes, artwork centred and well inside the canvas, clearly defined edges, no thin
+       lines, and no drawn-in shadows, glows or highlights (the system adds those itself).
        The 1024 x 1024 square is full-bleed and unmasked: the system cuts the corner shape. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5AE27E"/>
-      <stop offset="1" stop-color="#14B24C"/>
-    </linearGradient>
+    <!-- Gingham: two sets of half-transparent red stripes crossing on white, so the
+         squares come out white, light red and full red. -->
+    <pattern id="gingham" width="232" height="232" patternUnits="userSpaceOnUse"
+             patternTransform="translate(512 512) rotate(-20) translate(-58 -58)">
+      <rect width="232" height="232" fill="#FFFFFF"/>
+      <rect width="116" height="232" fill="#E3262E" opacity="0.5"/>
+      <rect width="232" height="116" fill="#E3262E" opacity="0.5"/>
+      <rect width="116" height="116" fill="#E3262E"/>
+    </pattern>
   </defs>
 
-  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#gingham)"/>
 
-  <g fill="#FFFFFF">
-    <!-- Crown: three overlapping puffs on a straight body -->
+  <!-- Label -->
+  <circle cx="512" cy="512" r="318" fill="#E3262E"/>
+  <circle cx="512" cy="512" r="286" fill="#FFFFFF"/>
+
+  <!-- Chef's hat: three overlapping puffs on a straight body, and a band -->
+  <g fill="#E3262E" transform="translate(512 520) scale(0.74) translate(-512 -520)">
     <circle cx="512" cy="392" r="146"/>
     <circle cx="372" cy="474" r="112"/>
     <circle cx="652" cy="474" r="112"/>
     <path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/>
-    <!-- Band -->
-    <path d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z" opacity="0.72"/>
+    <path d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z" opacity="0.6"/>
   </g>
 </svg>
