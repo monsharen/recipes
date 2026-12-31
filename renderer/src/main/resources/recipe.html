@@ -7,7 +7,9 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="favicon.png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#a6472f">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,15 +18,11 @@
 </head>
 <body>
     <div class="content recipe-page">
-        <nav aria-label="Brödsmulor">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                    <a href="index.html">Hem</a>
-                </li>
-                <li class="breadcrumb-item active" aria-current="page" th:text="${data.recipe.metadata.name}">
-                    Chicken Ragout Soup
-                </li>
-            </ol>
+        <nav class="back-nav" aria-label="Navigering">
+            <a class="back-link" href="index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                Recept
+            </a>
         </nav>
 
         <header class="recipe-header" th:classappend="${data.hasPresentationImage()} ? 'has-image'">

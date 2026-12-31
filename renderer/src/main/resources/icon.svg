@@ -1,17 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Full-bleed background: required for the maskable icon, since the OS applies its own shape.
-       All artwork stays inside the centre 80% safe zone so nothing is clipped. -->
-  <rect width="512" height="512" fill="#A6472F"/>
+  <!-- App icon. One saturated hue in a plain top-to-bottom gradient, and one flat white
+       glyph that fills about half the canvas. No glow, shadow or outline.
+       Full-bleed square: iOS and Android cut their own corner shape, and the maskable
+       variant needs the background to reach every edge. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AE27E"/>
+      <stop offset="1" stop-color="#14B24C"/>
+    </linearGradient>
+    <!-- The band of the hat is separated from the crown by a cut-out line. -->
+    <mask id="cut">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="150" y="318" width="212" height="16" fill="#000"/>
+    </mask>
+  </defs>
 
-  <g fill="#FAF6F2">
-    <!-- Fork -->
-    <rect x="152" y="112" width="20" height="88" rx="10"/>
-    <rect x="190" y="112" width="20" height="88" rx="10"/>
-    <rect x="228" y="112" width="20" height="88" rx="10"/>
-    <path d="M152 186h96v22a48 48 0 0 1-38 47v145a10 10 0 0 1-20 0V255a48 48 0 0 1-38-47z"/>
+  <rect width="512" height="512" fill="url(#bg)"/>
 
-    <!-- Spoon -->
-    <ellipse cx="330" cy="170" rx="46" ry="62"/>
-    <rect x="320" y="216" width="20" height="184" rx="10"/>
+  <!-- Chef's hat -->
+  <g fill="#FFFFFF" mask="url(#cut)">
+    <circle cx="256" cy="204" r="72"/>
+    <circle cx="184" cy="244" r="58"/>
+    <circle cx="328" cy="244" r="58"/>
+    <path d="M176 244h160v116a22 22 0 0 1-22 22H198a22 22 0 0 1-22-22z"/>
   </g>
 </svg>
