@@ -1,5 +1,7 @@
-/* One palette for both pages, in light and dark: neutral greys, green as the only accent.
-   Sizes, radii and materials follow the look of Apple's system apps. */
+/* The theme is the app icon: a recipe book with a red and white gingham cover, raised
+   white labels and a red chef's hat. One palette for both pages, in light and dark:
+   neutral greys with that red as the only accent. Sizes, radii and materials follow the
+   look of Apple's system apps. */
 :root {
     color-scheme: light dark;
 
@@ -12,13 +14,18 @@
     --muted: #6e6e73;
     --faint: #aeaeb2;
     --line: rgb(60 60 67 / 14%);
-    --brand: #1e7a3c;
-    --brand-dark: #17642f;
-    --brand-tint: #e3f3e8;
+    /* --brand fills buttons and ticks; --brand-ink is the same red where it is text. */
+    --brand: #d9232b;
+    --brand-dark: #b5161d;
+    --brand-ink: #d01f27;
+    --brand-tint: #fde8e9;
     --on-brand: #ffffff;
+    --gingham-red: #e3262e;
+    --label: #ffffff;
+    --label-shadow: 0 1px 2px rgb(74 6 11 / 28%), 0 8px 18px rgb(74 6 11 / 30%);
     --star: #f5a300;
     --danger: #d70015;
-    --ring: rgb(30 122 60 / 40%);
+    --ring: rgb(217 35 43 / 40%);
     --bar: rgb(245 245 247 / 78%);
 
     --radius: 1rem;
@@ -41,13 +48,16 @@
         --muted: #98989d;
         --faint: #636366;
         --line: rgb(84 84 88 / 60%);
-        --brand: #30d158;
-        --brand-dark: #5ade7c;
-        --brand-tint: rgb(48 209 88 / 18%);
-        --on-brand: #04210f;
+        --brand: #d9232b;
+        --brand-dark: #b5161d;
+        --brand-ink: #ff6b66;
+        --brand-tint: rgb(255 107 102 / 18%);
+        --on-brand: #ffffff;
+        --label: #2c2c2e;
+        --label-shadow: 0 1px 2px rgb(0 0 0 / 50%), 0 8px 18px rgb(0 0 0 / 50%);
         --star: #ffd60a;
         --danger: #ff453a;
-        --ring: rgb(48 209 88 / 50%);
+        --ring: rgb(255 107 102 / 55%);
         --bar: rgb(0 0 0 / 72%);
         --shadow: 0 0 0 1px rgb(255 255 255 / 6%);
         --shadow-lift: 0 0 0 1px rgb(255 255 255 / 14%);
@@ -80,12 +90,12 @@ h2 {
 }
 
 a {
-    color: var(--brand);
+    color: var(--brand-ink);
     text-decoration: none;
 }
 
 a:hover {
-    color: var(--brand-dark);
+    color: var(--brand-ink);
 }
 
 :focus-visible {
@@ -103,7 +113,7 @@ input {
 .content {
     margin: 0 auto;
     max-width: 80rem;
-    padding: 1.5rem 2rem 4rem;
+    padding: 1.25rem 2rem 4rem;
 }
 
 /* ---------- Shared small controls ---------- */
@@ -113,7 +123,7 @@ input {
     padding: 0 0.25em;
     border: none;
     background: none;
-    color: var(--brand);
+    color: var(--brand-ink);
     font-size: 1.0625rem;
     cursor: pointer;
 }
@@ -131,7 +141,7 @@ input {
     border: none;
     border-radius: 50%;
     background: none;
-    color: var(--brand);
+    color: var(--brand-ink);
     cursor: pointer;
     touch-action: manipulation;
     transition: color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.15s var(--ease);
@@ -186,7 +196,7 @@ input {
 }
 
 .favorite-btn-lg {
-    color: var(--brand);
+    color: var(--brand-ink);
     font-size: 1.7rem;
 }
 
@@ -200,21 +210,127 @@ input {
     }
 
     .text-btn:hover {
-        color: var(--brand-dark);
+        color: var(--brand-ink);
     }
 }
 
 /* ---------- Front page ---------- */
 
-.site-header {
-    margin: 0.75rem 0 0.9rem;
+/* The cover: a band of gingham cloth across the top of every page. The cloth is the
+   icon's own pattern (two sets of half-transparent red stripes crossing on white, set at
+   an angle), lit from the top left, with whatever sits on it raised on a white label. */
+.site-banner {
+    position: relative;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(135deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 0%) 45%, rgb(90 10 16 / 26%) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cdefs%3E%3Cpattern id='g' width='44' height='44' patternUnits='userSpaceOnUse' patternTransform='rotate(-20)'%3E%3Crect width='44' height='44' fill='%23fff'/%3E%3Crect width='22' height='44' fill='%23e3262e' opacity='.5'/%3E%3Crect width='44' height='22' fill='%23e3262e' opacity='.5'/%3E%3Crect width='22' height='22' fill='%23e3262e'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3C/svg%3E");
+    box-shadow: inset 0 -1px 0 rgb(74 6 11 / 18%), 0 4px 14px rgb(74 6 11 / 14%);
 }
 
-.site-header h1 {
+.banner-inner {
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    max-width: 80rem;
+    padding: 1.6rem 2rem;
+}
+
+.site-banner-slim .banner-inner {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+/* A raised label on the cloth, like the one on the icon. */
+.site-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 1.5rem 0.45rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--label);
+    box-shadow: var(--label-shadow);
+    color: var(--ink);
+}
+
+.site-label h1 {
     margin: 0;
-    font-size: 2.125rem;
+    font-size: 1.9rem;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.1;
+}
+
+/* The hat in its printed ring. */
+.label-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2.5px var(--gingham-red);
+}
+
+.hat-mark {
+    width: 58%;
+    height: 58%;
+}
+
+.hat-crown {
+    fill: var(--gingham-red);
+}
+
+.hat-band {
+    fill: #a30f16;
+}
+
+/* On a recipe page the label is the way back to the list. */
+.back-link,
+.back-link:hover {
+    min-height: var(--tap);
+    gap: 0.4rem;
+    padding: 0.3rem 1.1rem 0.3rem 0.5rem;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    transition: transform 0.15s var(--ease);
+}
+
+.back-link:active {
+    transform: scale(0.96);
+}
+
+.back-link .label-badge {
+    width: 2.1rem;
+    height: 2.1rem;
+    box-shadow: inset 0 0 0 2px var(--gingham-red);
+}
+
+.back-chevron {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: var(--brand-ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-color-scheme: dark) {
+    /* The cloth stays red and white at night, only dimmed. */
+    .site-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgb(0 0 0 / 38%);
+        pointer-events: none;
+    }
+
+    .banner-inner {
+        position: relative;
+        z-index: 1;
+    }
 }
 
 .filter-bar {
@@ -351,7 +467,7 @@ input {
     display: inline-flex;
     align-items: center;
     min-width: 0;
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .sort-select {
@@ -627,28 +743,6 @@ input {
 
 /* ---------- Recipe page ---------- */
 
-.back-nav {
-    margin: 0 0 0.25rem -0.35rem;
-}
-
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-    padding-right: 0.5rem;
-    font-size: 1.0625rem;
-}
-
-.back-link svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 /* Title, time, photo and description. On a phone they stack in that order, so the photo
    comes before a long description; on wide screens the photo sits to the right. */
 .recipe-header {
@@ -802,7 +896,7 @@ input {
 
 .reset-btn {
     background: none;
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 @media (hover: hover) {
@@ -993,10 +1087,12 @@ input {
     width: var(--tap);
     height: var(--tap);
     padding: 0;
+    /* A small label with a printed ring, like the one on the icon. */
     border: none;
     border-radius: 50%;
-    background-color: var(--brand-tint);
-    color: var(--brand);
+    background-color: var(--label);
+    box-shadow: inset 0 0 0 2px var(--gingham-red), 0 1px 2px rgb(74 6 11 / 16%), 0 3px 8px rgb(74 6 11 / 12%);
+    color: var(--brand-ink);
     font-size: 1.0625rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -1018,6 +1114,7 @@ input {
 
 .action.completed .step-number {
     background-color: var(--brand);
+    box-shadow: none;
     color: var(--on-brand);
 }
 
@@ -1037,7 +1134,7 @@ input {
 
 @media (hover: hover) {
     .step-number:hover {
-        background-color: var(--fill-strong);
+        background-color: var(--brand-tint);
     }
 
     .action.completed .step-number:hover {
@@ -1098,7 +1195,6 @@ input {
 /* ---------- Wider screens ---------- */
 
 @media (min-width: 62rem) {
-    .site-header h1,
     .recipe-title-row h1 {
         font-size: 2.75rem;
     }
@@ -1140,6 +1236,24 @@ input {
 @media (max-width: 40rem) {
     .content {
         padding: 0.75rem 1rem 3rem;
+    }
+
+    .banner-inner {
+        padding: 1.1rem 1rem;
+    }
+
+    .site-banner-slim .banner-inner {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+    }
+
+    .site-label h1 {
+        font-size: 1.6rem;
+    }
+
+    .label-badge {
+        width: 2.7rem;
+        height: 2.7rem;
     }
 
     /* Search and filters stay reachable while the list scrolls, on a translucent bar. */
