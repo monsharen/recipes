@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- App icon: the cover of a recipe book. A red and white gingham cloth, set at an angle,
-       with a round label carrying a chef's hat.
-       Drawn to Apple's Human Interface Guidelines for app icons: one idea from a few filled
-       shapes, artwork centred and well inside the canvas, clearly defined edges, no thin
-       lines, and no drawn-in shadows, glows or highlights (the system adds those itself).
+  <!-- App icon: the cover of a recipe book, built as three stacked layers.
+         1. a red and white gingham cloth, set at an angle and lit from the top left;
+         2. a round label raised above the cloth, casting a soft shadow on it;
+         3. a chef's hat raised above the label.
+       A web app can only hand the system one flat image (Apple's layered icon format is
+       for native apps), so the depth is painted in here rather than added by the system.
        The 1024 x 1024 square is full-bleed and unmasked: the system cuts the corner shape. -->
   <defs>
     <!-- Gingham: two sets of half-transparent red stripes crossing on white, so the
@@ -15,20 +16,63 @@
       <rect width="232" height="116" fill="#E3262E" opacity="0.5"/>
       <rect width="116" height="116" fill="#E3262E"/>
     </pattern>
+
+    <!-- Light falling across the cloth: brighter top left, shaded bottom right. -->
+    <linearGradient id="clothLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5A0A10" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="labelFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECECF1"/>
+    </linearGradient>
+
+    <!-- In the hat's own coordinates, so the puffs and the body shade as one piece. -->
+    <linearGradient id="hatFace" gradientUnits="userSpaceOnUse" x1="0" y1="246" x2="0" y2="644">
+      <stop offset="0" stop-color="#F4474E"/>
+      <stop offset="1" stop-color="#CC1820"/>
+    </linearGradient>
+
+    <linearGradient id="bandFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C2161E"/>
+      <stop offset="1" stop-color="#A30F16"/>
+    </linearGradient>
+
+    <!-- The label floats well above the cloth: a wide soft shadow plus a tight one. -->
+    <filter id="labelShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#4A060B" flood-opacity="0.38"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#4A060B" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- The hat sits just above the label: a shorter, tighter shadow. -->
+    <filter id="hatShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#6E0A10" flood-opacity="0.3"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#6E0A10" flood-opacity="0.25"/>
+    </filter>
   </defs>
 
+  <!-- Layer 1: cloth -->
   <rect width="1024" height="1024" fill="url(#gingham)"/>
+  <rect width="1024" height="1024" fill="url(#clothLight)"/>
 
-  <!-- Label -->
-  <circle cx="512" cy="512" r="318" fill="#E3262E"/>
-  <circle cx="512" cy="512" r="286" fill="#FFFFFF"/>
+  <!-- Layer 2: label -->
+  <g filter="url(#labelShadow)">
+    <circle cx="512" cy="512" r="312" fill="url(#labelFace)"/>
+  </g>
+  <!-- A fine rim of light on the label's top edge, and a printed ring inside it. -->
+  <circle cx="512" cy="512" r="310" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="512" cy="512" r="272" fill="none" stroke="#E3262E" stroke-width="12"/>
 
-  <!-- Chef's hat: three overlapping puffs on a straight body, and a band -->
-  <g fill="#E3262E" transform="translate(512 520) scale(0.74) translate(-512 -520)">
-    <circle cx="512" cy="392" r="146"/>
-    <circle cx="372" cy="474" r="112"/>
-    <circle cx="652" cy="474" r="112"/>
-    <path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/>
-    <path d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z" opacity="0.6"/>
+  <!-- Layer 3: chef's hat — three overlapping puffs on a straight body, and a band -->
+  <g filter="url(#hatShadow)" transform="translate(512 522) scale(0.72) translate(-512 -520)">
+    <g fill="url(#hatFace)">
+      <circle cx="512" cy="392" r="146"/>
+      <circle cx="372" cy="474" r="112"/>
+      <circle cx="652" cy="474" r="112"/>
+      <path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/>
+    </g>
+    <path fill="url(#bandFace)" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/>
   </g>
 </svg>
