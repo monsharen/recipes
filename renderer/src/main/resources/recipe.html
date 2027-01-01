@@ -90,6 +90,9 @@
             </div>
         </header>
 
+        <!-- Filled in by the script below when the recipe is part of a menu. -->
+        <section class="goes-with" hidden></section>
+
         <div class="recipe-columns">
             <section class="recipe-ingredients" aria-labelledby="ingredientsTitle">
                 <div class="section-title-row">
@@ -347,6 +350,98 @@
             }
 
             updateReset();
+        })();
+
+        // Menus: when this recipe is served together with others, link to them right under
+        // the header, so a cook can move between the parts of the meal.
+        (function () {
+            var section = document.querySelector('.goes-with');
+            if (!section || !window.fetch) return;
+
+            var url;
+            try {
+                url = decodeURIComponent(location.pathname.split('/').pop() || '');
+            } catch (e) {
+                url = location.pathname.split('/').pop() || '';
+            }
+
+            function json(file) {
+                return fetch(file).then(function (response) {
+                    return response.ok ? response.json() : [];
+                });
+            }
+
+            function text(texts) {
+                texts = texts || {};
+                return texts[uiLang] || texts.en || texts.sv || '';
+            }
+
+            var HAT = '<svg class="hat-mark" viewBox="244 230 536 558" aria-hidden="true" focusable="false"><g class="hat-crown"><circle cx="512" cy="392" r="146"/><circle cx="372" cy="474" r="112"/><circle cx="652" cy="474" r="112"/><path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/></g><path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/></svg>';
+
+            Promise.all([json('menus.json'), json('recipes.json')]).then(function (data) {
+                var menus = (data[0] || []).filter(function (menu) {
+                    return (menu.recipes || []).indexOf(url) !== -1;
+                });
+                if (!menus.length) return;
+
+                var recipes = {};
+                (data[1] || []).forEach(function (recipe) {
+                    recipes[recipe.url] = recipe;
+                });
+
+                menus.forEach(function (menu) {
+                    var others = menu.recipes.filter(function (other) {
+                        return other !== url && recipes[other];
+                    });
+                    if (!others.length) return;
+
+                    var group = document.createElement('div');
+                    group.className = 'goes-with-group';
+
+                    var label = document.createElement('h2');
+                    label.className = 'goes-with-label';
+                    label.textContent = text(menu.name);
+                    group.appendChild(label);
+
+                    var list = document.createElement('ul');
+                    list.className = 'goes-with-list';
+
+                    others.forEach(function (other) {
+                        var recipe = recipes[other];
+                        var translation = (recipe.translations || {})[uiLang];
+                        var name = (translation && translation.name) || recipe.name;
+                        var image = (recipe.image || '').trim();
+
+                        var link = document.createElement('a');
+                        link.className = 'goes-with-link';
+                        link.href = other;
+
+                        if (image !== '' && image !== 'empty.png') {
+                            var thumb = document.createElement('img');
+                            thumb.className = 'goes-with-thumb';
+                            thumb.src = image;
+                            thumb.alt = '';
+                            link.appendChild(thumb);
+                        } else {
+                            var placeholder = document.createElement('span');
+                            placeholder.className = 'goes-with-thumb';
+                            placeholder.innerHTML = HAT;
+                            link.appendChild(placeholder);
+                        }
+
+                        link.appendChild(document.createTextNode(name));
+
+                        var item = document.createElement('li');
+                        item.appendChild(link);
+                        list.appendChild(item);
+                    });
+
+                    group.appendChild(list);
+                    section.appendChild(group);
+                });
+
+                section.hidden = !section.children.length;
+            }).catch(function () { /* no menus to show, the recipe works without them */ });
         })();
 
         // Star this recipe as a favorite. The url list is shared with the front

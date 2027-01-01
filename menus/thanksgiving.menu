@@ -1,0 +1,9 @@
+name:
+  en: Thanksgiving sides
+  sv: Tillbehör till Thanksgiving
+description:
+  en: Two side dishes for the turkey.
+  sv: Två tillbehör till kalkonen.
+recipes:
+  - EasyAppleSausageStuffing_264575
+  - RoastedYams_244949

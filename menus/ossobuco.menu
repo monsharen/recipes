@@ -1,0 +1,10 @@
+name:
+  en: Ossobuco dinner
+  sv: Ossobucomiddag
+description:
+  en: The Milanese classic - braised veal shank on saffron risotto, with gremolata on top.
+  sv: Milanesisk klassiker - långkokt kalvlägg på saffransrisotto, toppad med gremolata.
+recipes:
+  - Ossobucoallamilanese_685318
+  - Saffransrisotto_581973
+  - Gremolata_608566

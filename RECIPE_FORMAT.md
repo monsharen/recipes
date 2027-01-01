@@ -249,6 +249,35 @@ repeated.
 - **Reader falls back:** where a recipe is not written in the chosen language it is shown in
   its own first language, with the interface still in the chosen one.
 
+## Menus: recipes that go together
+
+Recipes that are served together - a main course with its side and its sauce, the dishes of
+a holiday table - are grouped in a menu. A menu is a small file in the `menus` folder, next
+to the `recipes` folder, named `<anything>.menu`:
+
+```yaml
+name:
+  en: Ossobuco dinner
+  sv: Ossobucomiddag
+description:
+  en: Braised veal shank on saffron risotto, with gremolata on top.
+  sv: Långkokt kalvlägg på saffransrisotto, toppad med gremolata.
+recipes:
+  - Ossobucoallamilanese_685318
+  - Saffransrisotto_581973
+  - Gremolata_608566
+```
+
+- **name** is required; **description** is optional. Each is given per language, or as one
+  plain text used for both.
+- **recipes** lists at least two recipes by file name, with or without `.recipe`, in the
+  order they should be shown (main dish first reads best).
+- A recipe may be in several menus.
+- The build fails if a menu names a recipe file that does not exist.
+
+The front page shows the menus under "Menus", and each recipe in a menu links to the others
+right under its header.
+
 ## Minimal template
 
 ```yaml

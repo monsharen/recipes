@@ -73,7 +73,9 @@ function readLang() {
 
 const STRINGS = {
   en: {
-    title: 'Recipes', search: 'Search recipes or categories', filters: 'Filters', favorites: 'Favourites',
+    title: 'Recipes', menus: 'Menus', show: 'Show', search: 'Search recipes or categories', searchMenus: 'Search menus',
+    menuCount: (shown, total) => shown === total ? (total === 1 ? '1 menu' : total + ' menus') : shown + ' of ' + total + ' menus',
+    noMenus: term => term ? 'No menus match "' + term + '".' : 'There are no menus yet.', filters: 'Filters', favorites: 'Favourites',
     sorting: 'Sort order', sortLatest: 'Latest first', sortAlphabetical: 'A–Z', sortFavorites: 'Favourites first',
     view: 'View', cardView: 'Card view', listView: 'List view', clearFilters: 'Clear filters',
     favoriteAdd: 'Save as favourite', favoriteRemove: 'Remove from favourites',
@@ -85,7 +87,9 @@ const STRINGS = {
     noMatch: 'No recipes match the filters.'
   },
   sv: {
-    title: 'Recept', search: 'Sök recept eller kategori', filters: 'Filter', favorites: 'Favoriter',
+    title: 'Recept', menus: 'Menyer', show: 'Visa', search: 'Sök recept eller kategori', searchMenus: 'Sök menyer',
+    menuCount: (shown, total) => shown === total ? (total === 1 ? '1 meny' : total + ' menyer') : shown + ' av ' + total + ' menyer',
+    noMenus: term => term ? 'Inga menyer matchar "' + term + '".' : 'Det finns inga menyer än.', filters: 'Filter', favorites: 'Favoriter',
     sorting: 'Sortering', sortLatest: 'Senaste först', sortAlphabetical: 'A–Ö', sortFavorites: 'Favoriter först',
     view: 'Vy', cardView: 'Kortvy', listView: 'Listvy', clearFilters: 'Rensa filter',
     favoriteAdd: 'Spara som favorit', favoriteRemove: 'Ta bort från favoriter',
@@ -136,6 +140,15 @@ function siteName(url) {
   }
 }
 
+// Recipes or menus: the front page remembers which was showing.
+function readSection(hasMenus) {
+  try {
+    return hasMenus && localStorage.getItem('recipeSection') === 'menus' ? 'menus' : 'recipes';
+  } catch (e) {
+    return 'recipes';
+  }
+}
+
 // GitLab Pages serves everything with "Cache-Control: max-age=600" and custom
 // headers can't be set on gitlab.com, so iOS Safari happily shows a stale list
 // long after a rebuild. Bypass the HTTP cache for the data files: 'no-store'
@@ -153,9 +166,12 @@ Promise.all([
     return response.json();
   }),
   // dates.json is generated at build time (url -> last commit date). Optional.
-  fetchFresh('./dates.json').then(response => (response.ok ? response.json() : {})).catch(() => ({}))
+  fetchFresh('./dates.json').then(response => (response.ok ? response.json() : {})).catch(() => ({})),
+  // menus.json lists the recipes that are served together. Optional: without it there
+  // is simply no Menus view.
+  fetchFresh('./menus.json').then(response => (response.ok ? response.json() : [])).catch(() => [])
 ])
-  .then(([recipes, dates]) => {
+  .then(([recipes, dates, menus]) => {
     // Recipes get renamed and deleted, which would leave favorites pointing at pages
     // that no longer exist and a count that never matches the list. recipes.json is the
     // source of truth, so drop anything missing from it.
@@ -177,6 +193,8 @@ Promise.all([
         checkedRecipeTypes: [],
         recipes: recipes,
         dates: dates,
+        menus: Array.isArray(menus) ? menus : [],
+        section: readSection(Array.isArray(menus) && menus.length > 0),
         sortBy: readSort(),
         viewMode: readView(),
         favorites: favorites,
@@ -236,6 +254,23 @@ Promise.all([
           if (this.favoritesOnly) {
             this.toggleFavoritesOnly();
           }
+        },
+        setSection(section) {
+          this.section = section;
+          try {
+            localStorage.setItem('recipeSection', section);
+          } catch (e) { /* storage unavailable, ignore */ }
+        },
+        // A menu's name or description in the chosen language, or in whichever it has.
+        menuText(menu, field) {
+          const texts = menu[field] || {};
+          return texts[this.lang] || texts.en || texts.sv || '';
+        },
+        // The recipes of a menu, in the order the menu lists them.
+        menuRecipes(menu) {
+          return (menu.recipes || [])
+            .map(url => this.recipes.filter(recipe => recipe.url === url)[0])
+            .filter(recipe => recipe);
         },
         setView(mode) {
           this.viewMode = mode;
@@ -305,7 +340,25 @@ Promise.all([
         },
 
         countLabel() {
+          if (this.section === 'menus') {
+            return this.t.menuCount(this.filteredMenus.length, this.menus.length);
+          }
           return this.t.count(this.filteredRecipes.length, this.recipes.length);
+        },
+
+        // Menus whose name, or one of whose recipes, matches the search in any language.
+        filteredMenus() {
+          const term = this.search.trim().toLowerCase();
+          if (term === '') {
+            return this.menus;
+          }
+
+          const names = recipe => [recipe.name].concat(Object.keys(recipe.translations || {}).map(lang => recipe.translations[lang].name));
+          return this.menus.filter(menu => {
+            const texts = Object.keys(menu.name || {}).map(lang => menu.name[lang])
+              .concat(this.menuRecipes(menu).reduce((all, recipe) => all.concat(names(recipe)), []));
+            return texts.some(text => (text || '').toLowerCase().indexOf(term) > -1);
+          });
         },
 
         emptyMessage() {

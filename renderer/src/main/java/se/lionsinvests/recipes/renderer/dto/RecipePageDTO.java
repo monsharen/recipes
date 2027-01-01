@@ -120,14 +120,14 @@ public class RecipePageDTO {
     /**
      * The description as HTML: everything is escaped, and web addresses become short links
      * showing only the site name, so a long source URL can't run off a narrow screen.
-     * A leading "From <url>" / "Från <url>" is shown as "Källa: <site>".
+     * A leading "From <url>" / "Från <url>" is shown as "Source: <site>", or "Källa: <site>" in Swedish.
      */
     public String getDescriptionHtml() {
         if (!hasDescription()) {
             return "";
         }
 
-        String description = SOURCE_PREFIX.matcher(recipe.getMetadata().getDescription().trim()).replaceFirst("Källa: ");
+        String description = SOURCE_PREFIX.matcher(recipe.getMetadata().getDescription().trim()).replaceFirst("sv".equals(lang) ? "Källa: " : "Source: ");
         Matcher matcher = URL.matcher(description);
         StringBuilder html = new StringBuilder();
         int last = 0;
