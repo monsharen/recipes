@@ -3,7 +3,7 @@ metadata:
   images:
     - images/semmelkladdkaka.jpg
   description:
-  types: [Dessert]
+  types: [Dessert, Cake, Baking, Swedish]
   languages: [sv, en]
 
 ingredients:

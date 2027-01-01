@@ -3,7 +3,7 @@ metadata:
   images:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chocolate_chip_cookies_fresh_from_the_oven%2C_July_2024.jpg/960px-Chocolate_chip_cookies_fresh_from_the_oven%2C_July_2024.jpg
   description: From https://fridasbakblogg.se/2017/03/31/amerikanska-chocolate-chip-cookies/ 
-  types: [Cookies]
+  types: [Cookies, Dessert, Baking]
   languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 20 st

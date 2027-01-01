@@ -3,7 +3,7 @@ metadata:
   images:
     - https://i.imgur.com/eRhZ5BM.png
   description: From  
-  types: [Main]
+  types: [Main, Pie, Vegetarian, Swedish]
   languages: [sv, en]
   estimatedPrepTime: 45 min
   servings: 4

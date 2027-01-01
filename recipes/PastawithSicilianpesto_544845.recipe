@@ -3,7 +3,7 @@ metadata:
   images:
     - https://i.imgur.com/m9ctrbW.png
   description: From  
-  types: [Pasta,Main]
+  types: [Main, Pasta, Vegetarian, Italian]
   languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 4

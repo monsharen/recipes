@@ -3,7 +3,7 @@ metadata:
   images:
     - https://i.imgur.io/W8bvyJT_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://www.greatitalianchefs.com/recipes/ossobuco-alla-milanese-recipe 
-  types: [Main,Stew]
+  types: [Main, Stew, Meat, Italian]
   languages: [en, sv]
 
 ingredients:

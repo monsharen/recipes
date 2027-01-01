@@ -3,7 +3,7 @@ metadata:
   images:
     - images/kaldolmar.jpg
   description:
-  types: [Main]
+  types: [Main, Meat, Swedish]
   languages: [sv, en]
 
 ingredients:

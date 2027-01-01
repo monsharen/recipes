@@ -3,7 +3,7 @@ metadata:
   images:
     - images/amaretti-morbidi.jpg
   description:
-  types: [Cookies]
+  types: [Cookies, Dessert, Baking, Italian]
   languages: [en, sv]
   estimatedPrepTime: 1 h
 

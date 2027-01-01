@@ -3,7 +3,7 @@ metadata:
   images:
     - https://overgarden.files.wordpress.com/2021/11/baguette4.jpg
   description: From https://overgarden.wordpress.com/2021/11/03/traditionell-fransk-baguette/ 
-  types: [Bread]
+  types: [Bread, Baking]
   languages: [sv, en]
   estimatedPrepTime: 12 h
   servings: 3 baguettes

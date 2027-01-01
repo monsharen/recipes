@@ -4,7 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/f/fb/Raspberry_sorbet.jpg
   description: "Italian Raspberry Sorbet. A classic Italian-style sorbet — pure raspberry flavor, silky texture, no dairy or eggs."
   notes: "Needs an ice cream machine. The base must be fully chilled before churning."
-  types: [Dessert, Ice Cream]
+  types: [Dessert, Ice Cream, Italian]
   languages: [en, sv]
   estimatedPrepTime: 30 min + 4 h
   servings: 6

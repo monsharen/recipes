@@ -3,7 +3,7 @@ metadata:
   images:
     - images/picklad-gurka.jpg
   description:
-  types: [Side]
+  types: [Side, Vegetarian, Swedish]
   languages: [sv, en]
 
 ingredients:
