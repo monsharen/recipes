@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import se.lionsinvests.recipes.renderer.ActionTranslator;
+import se.lionsinvests.recipes.renderer.UnitHtmlRenderer;
+import se.lionsinvests.recipes.sdk.unitconversion.IngredientWeights;
 import se.lionsinvests.recipes.sdk.unitconversion.UnitConverter;
 import se.lionsinvests.recipes.sdk.Action;
 import se.lionsinvests.recipes.sdk.ActionIdentifier;
@@ -90,6 +92,18 @@ public class RecipePageDTO {
 
         String image = recipe.getMetadata().getImages().get(0);
         return image != null && !image.isBlank() && !image.trim().equals("empty.png");
+    }
+
+    /** The ingredient's amount in grams for the page's scripts, or null when it cannot be weighed. */
+    public String getGrams(Ingredient ingredient) {
+        Double grams = IngredientWeights.grams(ingredient);
+        return grams == null ? null : UnitHtmlRenderer.number(grams);
+    }
+
+    /** The ingredient's amount in millilitres for the page's scripts, or null when it has no volume. */
+    public String getMillilitres(Ingredient ingredient) {
+        Double millilitres = IngredientWeights.millilitres(ingredient);
+        return millilitres == null ? null : UnitHtmlRenderer.number(millilitres);
     }
 
     public boolean isIngredientHeading(Ingredient ingredient) {

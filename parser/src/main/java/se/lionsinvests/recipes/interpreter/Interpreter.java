@@ -46,7 +46,7 @@ public class Interpreter {
             if (translation == null) {
                 throw new IllegalStateException("language '" + language + "' is declared but has no 'translations." + language + "' block");
             }
-            translations.put(language, translate(metadata, language, translation));
+            translations.put(language, translate(metadata, language, translation, recipeFile.getIngredients()));
         }
         for (String language : translationFiles.keySet()) {
             if (!translations.containsKey(language)) {
@@ -91,7 +91,7 @@ public class Interpreter {
         return languages;
     }
 
-    private Recipe translate(Metadata original, String language, RecipeTranslation translation) {
+    private Recipe translate(Metadata original, String language, RecipeTranslation translation, List<String> originalIngredients) {
         if (translation.getName() == null || translation.getName().isBlank()) {
             throw new IllegalStateException("'translations." + language + "' has no name");
         }
@@ -111,9 +111,22 @@ public class Interpreter {
                 .images(original.getImages())
                 .build();
 
+        // A weight stated on an ingredient ("2 st ägg [110 g]") holds in every language, so a
+        // translation does not have to repeat it: the line at the same position passes it on.
+        List<Ingredient> ingredients = parseIngredients(translation.getIngredients());
+        List<Ingredient> originals = parseIngredients(originalIngredients);
+        for (int i = 0; i < ingredients.size() && i < originals.size(); i++) {
+            Ingredient translated = ingredients.get(i);
+            Ingredient source = originals.get(i);
+            if (translated.grams == null && source.grams != null
+                    && translated.unit == source.unit && translated.quantity == source.quantity) {
+                translated.grams = source.grams;
+            }
+        }
+
         return Recipe.builder()
                 .metadata(metadata)
-                .ingredients(parseIngredients(translation.getIngredients()))
+                .ingredients(ingredients)
                 .actions(parseActions(translation.getActions()))
                 .language(language)
                 .translations(Map.of())
