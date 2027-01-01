@@ -27,6 +27,10 @@ public class RecipePageDTO {
     private final Recipe recipe;
     private final UnitConverter unitConverter;
     private final ActionTranslator actionTranslator;
+    /** Language code of this version of the recipe ("sv", "en"). */
+    private final String lang;
+    /** The same for every language of a recipe, so ticked-off steps are remembered under one name. */
+    private final String progressKey;
     private int actionCounter = 0;
 
     public String getIngredientListAmountAndUnit(Ingredient ingredient) {

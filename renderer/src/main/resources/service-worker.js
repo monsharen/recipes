@@ -12,7 +12,7 @@
  * the site usable offline without risking stale content when online.
  */
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = 'recept-' + CACHE_VERSION;
 
 // The app shell. Recipe pages are cached as they are visited.
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   './index.html',
   './style.css',
   './recipes.js',
+  './settings.js',
   './recipes.json',
   './manifest.webmanifest',
   './icon-192.png',

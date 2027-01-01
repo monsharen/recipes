@@ -3,7 +3,8 @@
 Reference for translating real-world recipes into this project's `.recipe` format.
 Files live in `recipes/` (subfolders like `bread/`, `mains/`, `sauce/` are allowed and
 scanned recursively). A `.recipe` file is **YAML** with three top-level keys:
-`metadata`, `ingredients`, `actions`.
+`metadata`, `ingredients`, `actions`, and a fourth, `translations`, when the recipe is
+written in more than one language (see [Languages](#languages)).
 
 Parsing is done in `parser/` (see `Interpreter.java`, `IngredientParser.java`,
 `ActionParser.java`). Unknown YAML properties are ignored; **an invalid file fails the
@@ -24,6 +25,7 @@ metadata:
   description: From https://source... # free text; convention is "From <source url>"
   notes: "Optional extra tip."        # optional; quote if it contains ':' or special chars
   types: [Cookies]                    # category tags, comma-separated inside []
+  languages: [sv, en]                 # languages the recipe is written in, main body first
   estimatedPrepTime: 30 min           # free-form string (e.g. "2 h", "1 tim 30 min")
   servings: 20 st                     # free-form string (e.g. "6", "1 glass", "10-12 st")
 ```
@@ -43,7 +45,7 @@ metadata:
   `- images/citronpaj.jpg`). The build copies that folder into the site. Record where each
   such photo came from in `images/CREDITS.md`.
 
-Everything else is optional. Other supported but rarely-used field: `language`. Every value is
+Everything else is optional. Every value is
 stored as-is (strings), so `estimatedPrepTime` and `servings` accept any human text.
 
 **types** are free-form tags used for filtering on the front page. Observed values:
@@ -145,7 +147,67 @@ The action keyword is case-insensitive and matched by the text before the first 
   `free_text` lines.
 - Restate quantities inline in each step (`Vispa ihop 4 ägg, 2.5 dl vispgrädde och 1 dl
   mjölk.`) so a step reads on its own.
-- Keep the source recipe's wording and language rather than paraphrasing or translating it.
+- Keep the source recipe's wording and language in the main body rather than paraphrasing
+  or translating it. The other language goes in `translations` (see below).
+
+## Languages
+
+The site is shown in English or Swedish (the reader chooses under Settings; English is the
+default). A recipe declares the languages it is written in with `metadata.languages`. The
+first one is the language of the main body; every other one needs a block under
+`translations` with the whole recipe in that language.
+
+```yaml
+metadata:
+  name: Citronpaj
+  images:
+    - images/citronpaj.jpg
+  types: [Dessert, Pie]
+  languages: [sv, en]
+  servings: 8 bitar
+
+ingredients:
+ - divider Botten
+ - 1.5 dl vetemjöl
+ - 2 st ägg
+
+actions:
+ - free_text Blanda 1.5 dl mjöl och 2 ägg.
+
+translations:
+  en:
+    name: Lemon pie
+    servings: 8 slices
+    ingredients:
+     - divider Base
+     - 1.5 dl plain flour
+     - 2 u eggs
+    actions:
+     - free_text Mix 1.5 dl flour and 2 eggs.
+```
+
+A translation block takes `name` (mandatory), `description`, `notes`, `servings`,
+`estimatedPrepTime`, `ingredients` and `actions`. Photos and `types` are shared and are not
+repeated.
+
+### Rules
+
+- **Supported codes:** `sv` and `en`. A recipe without `languages` counts as Swedish only.
+- **Declared means written:** a declared language without a `translations` block, or a block
+  for an undeclared language, fails the build.
+- **Same structure:** a translation has the same ingredient lines and the same steps, in the
+  same order, with the same amounts. Steps ticked off while cooking are remembered by
+  position, so a different number of steps would tick the wrong ones after a language switch.
+- **Units:** keep the amounts and units of the original; do not convert decilitres to cups.
+  Write the unit with a keyword of the translation's language (`msk` → `tbsp`, `tsk` → `tsp`,
+  `krm` → `pinch`, `nypa` → `dash`, `klyfta` → `clove`, `burk` → `can`, `paket` → `packet`).
+  For a plain count use `u` in English: `2 u eggs` is shown as "2 eggs".
+- **Pictures and videos:** copy `image` and `youtube` lines unchanged; only a caption is
+  translated.
+- **Dish names:** translate what the dish is, and keep a proper name in brackets where it
+  helps: `Flying Jacob (Flygande Jakob)`.
+- **Reader falls back:** where a recipe is not written in the chosen language it is shown in
+  its own first language, with the interface still in the chosen one.
 
 ## Minimal template
 

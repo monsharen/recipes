@@ -8,7 +8,9 @@ import se.lionsinvests.recipes.interpreter.Interpreter;
 import se.lionsinvests.recipes.renderer.*;
 import se.lionsinvests.recipes.renderer.dto.RecipeDTO;
 import se.lionsinvests.recipes.sdk.Recipe;
+import se.lionsinvests.recipes.sdk.unitconversion.EnglishUnitTranslator;
 import se.lionsinvests.recipes.sdk.unitconversion.SwedishUnitTranslator;
+import se.lionsinvests.recipes.sdk.unitconversion.UnitTranslator;
 import se.lionsinvests.recipes.sdk.unitconversion.UnitConverter;
 import se.lionsinvests.recipes.sdk.unitconversion.WeightUnitConverter;
 
@@ -17,7 +19,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -49,6 +54,7 @@ public class Main {
         fileManager.exportResource("/empty.png");
         fileManager.exportResource("/index.html");
         fileManager.exportResource("/recipes.js");
+        fileManager.exportResource("/settings.js");
         fileManager.exportResource("/recipe.html", recipeTemplate);
 
         // Recipe photos kept in the repository live in an "images" folder next to the
@@ -72,14 +78,21 @@ public class Main {
 
         Interpreter interpreter = new Interpreter();
 
-        SwedishUnitTranslator unitTranslator = new SwedishUnitTranslator();
-        UnitConverter unitConverter = new UnitConverter(unitTranslator);
+        // Unit names, number formats and the text of the steps differ by language.
+        Map<String, UnitTranslator> unitTranslators = new LinkedHashMap<>();
+        unitTranslators.put("sv", new SwedishUnitTranslator());
+        unitTranslators.put("en", new EnglishUnitTranslator());
+
         List<String> supportedIngredients = WeightUnitConverter.getSupportedIngredients();
-        UnitHtmlRenderer unitHtmlRenderer = new UnitHtmlRenderer(unitTranslator, supportedIngredients);
-        ActionTranslator actionTranslator = new ActionTranslator(unitHtmlRenderer);
+        Map<String, ActionTranslator> actionTranslators = new HashMap<>();
+        Map<String, UnitConverter> unitConverters = new HashMap<>();
+        unitTranslators.forEach((language, unitTranslator) -> {
+            actionTranslators.put(language, new ActionTranslator(new UnitHtmlRenderer(unitTranslator, supportedIngredients)));
+            unitConverters.put(language, new UnitConverter(unitTranslator));
+        });
 
         Path path = recipesFolder.toPath();
-        PageRenderer<Recipe> pageRenderer = new ThymeleafRecipePageRenderer(actionTranslator, unitConverter, recipeTemplate);
+        PageRenderer<Recipe> pageRenderer = new ThymeleafRecipePageRenderer(actionTranslators, unitConverters, recipeTemplate);
 
         try (Stream<Path> pathStream = Files.find(path, Integer.MAX_VALUE, (filePath, fileAttr) ->
                 // Only recipe files: anything else in the folder is not a recipe to interpret.
@@ -146,6 +159,10 @@ public class Main {
     }
 
     private static RecipeDTO map(Recipe recipe, String fileName) {
+        Map<String, Map<String, String>> translations = new LinkedHashMap<>();
+        translations.put(recipe.getLanguage(), texts(recipe));
+        recipe.getTranslations().forEach((language, translation) -> translations.put(language, texts(translation)));
+
         return RecipeDTO.builder()
                 .name(recipe.getMetadata().getName())
                 .description(recipe.getMetadata().getDescription())
@@ -154,7 +171,25 @@ public class Main {
                 .url(fileName)
                 .estimatedPrepTime(recipe.getMetadata().getEstimatedPrepTime())
                 .servings(recipe.getMetadata().getServings())
+                .languages(recipe.getMetadata().getLanguages())
+                .translations(translations)
                 .build();
+    }
+
+    /** What the front page shows of a recipe, in one language. Missing fields are left out. */
+    private static Map<String, String> texts(Recipe recipe) {
+        Map<String, String> texts = new LinkedHashMap<>();
+        putIfPresent(texts, "name", recipe.getMetadata().getName());
+        putIfPresent(texts, "description", recipe.getMetadata().getDescription());
+        putIfPresent(texts, "servings", recipe.getMetadata().getServings());
+        putIfPresent(texts, "estimatedPrepTime", recipe.getMetadata().getEstimatedPrepTime());
+        return texts;
+    }
+
+    private static void putIfPresent(Map<String, String> map, String key, String value) {
+        if (value != null && !value.isBlank()) {
+            map.put(key, value);
+        }
     }
 
 
