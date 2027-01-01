@@ -33,13 +33,13 @@ public class UnitConverterTest {
         String actual = unitConverter.reformatQuantitiesAndUnits(sentence);
 
         String expected = "Koka upp " +
-                "<span class=\"quantity\">2 st</span>citroner, " +
-                "<span class=\"quantity\">0,5 kryddmått (0,15 ml)</span>sten, " +
-                "<span class=\"quantity\">3 kryddmått (0,9 ml)</span>salt, " +
-                "<span class=\"quantity\">1 deciliter (100 ml)</span>vatten, " +
-                "<span class=\"quantity\">3 matskedar (45 ml)</span>vinäger " +
+                "<span class=\"quantity\" data-qty=\"2\" data-unit=\"QUANTITY\">2 st</span> citroner, " +
+                "<span class=\"quantity\" data-qty=\"0.5\" data-unit=\"PINCH\" data-ml=\"0.15\">0,5 kryddmått (0,15 ml)</span> sten, " +
+                "<span class=\"quantity\" data-qty=\"3\" data-unit=\"PINCH\" data-ml=\"0.9\">3 kryddmått (0,9 ml)</span> salt, " +
+                "<span class=\"quantity\" data-qty=\"1\" data-unit=\"DECILITRE\" data-ml=\"100\">1 deciliter (100 ml)</span> vatten, " +
+                "<span class=\"quantity\" data-qty=\"3\" data-unit=\"TABLESPOON\" data-ml=\"45\">3 matskedar (45 ml)</span> vinäger " +
                 "och 1 schalottenlök. Reducera till ca " +
-                "<span class=\"quantity\">1 matsked (15 ml)</span>återstår. 10x10 cm";
+                "<span class=\"quantity\" data-qty=\"1\" data-unit=\"TABLESPOON\" data-ml=\"15\">1 matsked (15 ml)</span> återstår. 10x10 cm";
         assertEquals(expected, actual);
         log.info(sentence);
         log.info(actual);
@@ -103,10 +103,10 @@ public class UnitConverterTest {
         String actual = unitConverter.reformatQuantitiesAndUnits(sentence);
 
         String expected =
-                "<span class=\"quantity\">0,5 kryddmått (0,15 ml)</span> sten, " +
-                "<span class=\"quantity\">3 kryddmått (0,9 ml)</span> salt, " +
-                "<span class=\"quantity\">1 deciliter (100 ml, 100 g)</span> <span class=\"ingredientName\">vatten</span>, " +
-                "<span class=\"quantity\">3 matskedar (45 ml, 45 g)</span> <span class=\"ingredientName\">vinäger</span>.";
+                "<span class=\"quantity\" data-qty=\"0.5\" data-unit=\"PINCH\" data-ml=\"0.15\">0,5 kryddmått (0,15 ml)</span> sten, " +
+                "<span class=\"quantity\" data-qty=\"3\" data-unit=\"PINCH\" data-ml=\"0.9\">3 kryddmått (0,9 ml)</span> salt, " +
+                "<span class=\"quantity\" data-qty=\"1\" data-unit=\"DECILITRE\" data-grams=\"100\" data-ml=\"100\">1 deciliter (100 ml, 100 g)</span> <span class=\"ingredientName\">vatten</span>, " +
+                "<span class=\"quantity\" data-qty=\"3\" data-unit=\"TABLESPOON\" data-grams=\"45\" data-ml=\"45\">3 matskedar (45 ml, 45 g)</span> <span class=\"ingredientName\">vinäger</span>.";
         assertEquals(expected, actual);
         log.info(sentence);
         log.info(actual);

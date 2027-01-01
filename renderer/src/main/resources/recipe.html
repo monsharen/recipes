@@ -134,7 +134,7 @@
                         <li class="ingredient-heading" th:if="${data.isIngredientHeading(ingredient)}"
                             th:text="${ingredient.description}">Botten</li>
                         <li class="ingredient" th:unless="${data.isIngredientHeading(ingredient)}"
-                            th:attr="data-qty=${ingredient.quantity},data-unit=${ingredient.unit},data-desc=${ingredient.description}">
+                            th:attr="data-qty=${ingredient.quantity},data-unit=${ingredient.unit},data-desc=${ingredient.description},data-grams=${data.getGrams(ingredient)},data-ml=${data.getMillilitres(ingredient)}">
                             <button type="button" class="ingredient-check" aria-pressed="false"></button>
                             <span class="ingredient-text">
                                 <span class="quantity" th:text="${data.getIngredientListAmountAndUnit(ingredient)}">400.0 grams</span>
@@ -643,14 +643,8 @@
             var items = Array.prototype.slice.call(list.querySelectorAll('.ingredient'));
             if (!items.length) return;
 
-            // Unit metadata mirroring the server-side unit translators, in the language the
-            // recipe is shown in. ml: volume per 1 unit; g: grams per 1 unit; one/many:
-            // singular/plural name (an empty name is a plain count: "2 eggs").
-            var UNIT_SIZES = {
-                TABLESPOON: { ml: 15 }, TEASPOON: { ml: 5 }, LITRE: { ml: 1000 }, MILLILITRE: { ml: 1 },
-                DECILITRE: { ml: 100 }, CENTILITRE: { ml: 10 }, CUPS: { ml: 250 }, PINCH: { ml: 0.3 },
-                GRAM: { g: 1 }, KILOGRAM: { g: 1000 }
-            };
+            // Unit names mirroring the server-side unit translators, in the language the recipe
+            // is shown in: [singular, plural] (an empty name is a plain count: "2 eggs").
             var UNIT_NAMES = {
                 sv: {
                     TABLESPOON: ['matsked', 'matskedar'], TEASPOON: ['tesked', 'teskedar'], LITRE: ['liter', 'liter'],
@@ -669,43 +663,11 @@
                 }
             };
             var NAMES = UNIT_NAMES[contentLang] || UNIT_NAMES.en;
-            var UNITS = {};
-            Object.keys(NAMES).forEach(function (key) {
-                var size = UNIT_SIZES[key] || {};
-                UNITS[key] = { ml: size.ml, g: size.g, one: NAMES[key][0], many: NAMES[key][1] };
-            });
+            var WEIGHT_UNITS = { GRAM: true, KILOGRAM: true };
+            var VOLUME_UNITS = { TABLESPOON: true, TEASPOON: true, LITRE: true, MILLILITRE: true, DECILITRE: true, CENTILITRE: true, CUPS: true, PINCH: true };
             // What a converted amount is labelled with.
             var GRAM_LABEL = contentLang === 'sv' ? 'gram' : 'g';
             var ML_LABEL = contentLang === 'sv' ? 'milliliter' : 'ml';
-
-            // Approximate weight of common (baking) ingredients, grams per decilitre.
-            var DENSITY = {
-                'florsocker': 60, 'strösocker': 85, 'farinsocker': 85, 'vaniljsocker': 85, 'socker': 85,
-                'vetemjöl': 60, 'rågmjöl': 55, 'dinkelmjöl': 55, 'mandelmjöl': 45, 'potatismjöl': 80,
-                'maizena': 60, 'mjöl': 60, 'havregryn': 35, 'kokosflingor': 35, 'kokos': 35,
-                'ströbröd': 45, 'kakao': 40, 'bakpulver': 90, 'salt': 120,
-                'smör': 90, 'margarin': 90, 'olja': 92, 'grädde': 100, 'mjölk': 103, 'filmjölk': 103,
-                'vatten': 100, 'vinäger': 100, 'honung': 140, 'sirap': 140, 'russin': 65, 'mandel': 60,
-                // The same ingredients as an English recipe writes them.
-                'icing sugar': 60, 'powdered sugar': 60, 'confectioners': 60, 'brown sugar': 85, 'vanilla sugar': 85, 'sugar': 85,
-                'rye flour': 55, 'spelt flour': 55, 'almond flour': 45, 'potato starch': 80, 'potato flour': 80,
-                'cornstarch': 60, 'cornflour': 60, 'flour': 60, 'rolled oats': 35, 'oats': 35, 'desiccated coconut': 35,
-                'coconut flakes': 35, 'breadcrumbs': 45, 'cocoa': 40, 'baking powder': 90,
-                'butter': 90, 'margarine': 90, 'oil': 92, 'cream': 100, 'milk': 103,
-                'water': 100, 'vinegar': 100, 'honey': 140, 'syrup': 140, 'raisins': 65, 'almonds': 60
-            };
-            // Longest keys first so "strösocker" wins over "socker".
-            var DENSITY_KEYS = Object.keys(DENSITY).sort(function (a, b) { return b.length - a.length; });
-
-            function densityFor(desc) {
-                var d = (desc || '').toLowerCase();
-                var found = null;
-                DENSITY_KEYS.some(function (k) {
-                    if (d.indexOf(k) !== -1) { found = DENSITY[k]; return true; }
-                    return false;
-                });
-                return found;
-            }
 
             function fmt(n) {
                 // Decimal comma in Swedish and decimal point in English, matching the amounts
@@ -718,55 +680,86 @@
                 return r.toFixed(2).replace('.', mark);
             }
 
-            function name(unitKey, amount) {
-                var u = UNITS[unitKey];
-                if (!u) return '';
-                return (amount >= 2) ? u.many : u.one;
+            // A weight as a scale shows it: whole grams, with one decimal only under 10 g.
+            function fmtWeight(grams) {
+                return grams >= 10 ? String(Math.round(grams)) : fmt(Math.round(grams * 10) / 10);
             }
 
-            // The amount of one ingredient as text, given scale factor and target mode, and
-            // whether it could be converted to that mode.
-            function render(qty, unitKey, desc, scale, mode) {
-                var amount = qty * scale;
-                var u = UNITS[unitKey] || {};
+            function fmtVolume(ml) {
+                return ml >= 10 ? String(Math.round(ml)) : fmt(ml);
+            }
 
-                if (mode === 'gram') {
-                    if (u.g != null) return { text: fmt(amount * u.g) + ' ' + GRAM_LABEL, converted: true };
-                    if (u.ml != null) {
-                        var dens = densityFor(desc);
-                        if (dens != null) return { text: fmt(amount * u.ml / 100 * dens) + ' ' + GRAM_LABEL, converted: true };
-                    }
-                } else if (mode === 'ml') {
-                    if (u.ml != null) return { text: fmt(amount * u.ml) + ' ' + ML_LABEL, converted: true };
-                    if (u.g != null) {
-                        var dens2 = densityFor(desc);
-                        if (dens2 != null) return { text: fmt(amount * u.g / dens2 * 100) + ' ' + ML_LABEL, converted: true };
-                    }
+            function name(unitKey, amount) {
+                var names = NAMES[unitKey];
+                if (!names) return '';
+                return (amount >= 2) ? names[1] : names[0];
+            }
+
+            function number(el, attribute) {
+                var value = parseFloat(el.getAttribute(attribute));
+                return isNaN(value) ? null : value;
+            }
+
+            // The amount of one element as text, for the chosen mode and number of portions.
+            // The weights and volumes come from the page: the build worked them out from the
+            // recipe's own stated weights and a table of what ingredients weigh.
+            // detail: also give volume and weight in brackets, as the steps do.
+            function render(el, scale, mode, detail) {
+                var qty = number(el, 'data-qty');
+                var unitKey = el.getAttribute('data-unit');
+                var grams = number(el, 'data-grams');
+                var ml = number(el, 'data-ml');
+                var amount = qty * scale;
+
+                if (mode === 'gram' && grams !== null) {
+                    return { text: fmtWeight(grams * scale) + ' ' + GRAM_LABEL, converted: true };
+                }
+                if (mode === 'ml' && ml !== null) {
+                    return { text: fmtVolume(ml * scale) + ' ' + ML_LABEL, converted: true };
                 }
 
                 // 'original', or a conversion that isn't possible for this ingredient.
                 var unitName = name(unitKey, amount);
-                if (amount === 0) return { text: unitName, converted: false };
-                return { text: unitName ? fmt(amount) + ' ' + unitName : fmt(amount), converted: false };
+                var text = amount === 0 ? unitName : (unitName ? fmt(amount) + ' ' + unitName : fmt(amount));
+
+                if (detail) {
+                    var parts = [];
+                    if (VOLUME_UNITS[unitKey] && unitKey !== 'MILLILITRE' && ml !== null) parts.push(fmtVolume(ml * scale) + ' ml');
+                    if (!WEIGHT_UNITS[unitKey] && grams !== null) parts.push(fmtWeight(grams * scale) + ' g');
+                    if (parts.length) text += ' (' + parts.join(', ') + ')';
+                }
+
+                return { text: text, converted: false };
             }
+
+            // Amounts written into the steps follow the portions and the chosen unit too.
+            var stepAmounts = Array.prototype.slice.call(document.querySelectorAll('.instruction .quantity[data-qty]'));
 
             function apply() {
                 items.forEach(function (li) {
-                    var qty = parseFloat(li.getAttribute('data-qty'));
-                    var unitKey = li.getAttribute('data-unit');
-                    var desc = li.getAttribute('data-desc');
                     var span = li.querySelector('.quantity');
-                    if (!span || isNaN(qty)) return;
+                    if (!span || number(li, 'data-qty') === null) return;
 
-                    var result = render(qty, unitKey, desc, state.scale, state.mode);
+                    var result = render(li, state.scale, state.mode, false);
                     span.textContent = result.text;
 
                     // Flag amounts that could not be converted to the chosen unit.
                     li.classList.toggle('not-converted', state.mode !== 'original' && !result.converted);
                 });
+
+                stepAmounts.forEach(function (span) {
+                    span.textContent = render(span, state.scale, state.mode, true).text;
+                });
             }
 
+            // The unit choice is remembered: someone who cooks with a scale wants grams on
+            // every recipe, not just this one.
+            var UNIT_KEY = 'recipeUnits';
             var state = { scale: 1, mode: 'original' };
+            try {
+                var storedMode = localStorage.getItem(UNIT_KEY);
+                if (storedMode === 'gram' || storedMode === 'ml') state.mode = storedMode;
+            } catch (e) { /* storage unavailable, keep the default */ }
 
             // Portion stepper.
             var portionsCtl = document.querySelector('.portions-control');
@@ -818,8 +811,12 @@
             // Unit selector.
             var unitSelect = document.getElementById('unitSelect');
             if (unitSelect) {
+                unitSelect.value = state.mode;
                 unitSelect.addEventListener('change', function () {
                     state.mode = unitSelect.value;
+                    try {
+                        localStorage.setItem(UNIT_KEY, state.mode);
+                    } catch (e) { /* storage unavailable, ignore */ }
                     apply();
                 });
             }

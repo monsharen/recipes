@@ -2,8 +2,6 @@ package se.lionsinvests.recipes.sdk.unitconversion;
 
 import se.lionsinvests.recipes.sdk.Unit;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -26,39 +24,10 @@ public class WeightUnitConverter {
         put(PINCH, 0.3);
     }};
 
-    public static final Map<String, Double> INGREDIENT_DECILITER_WEIGHT_CONVERSION = new HashMap<>() {{
-        put("kallt vatten", 100.0);
-        put("vatten", 100.0);
-        put("vinäger", 100.0);
-        put("socker", 80.0);
-        put("mjöl", 50.0);
-        put("smör", 90.0);
-        // The same ingredients as they are written in an English recipe.
-        put("cold water", 100.0);
-        put("water", 100.0);
-        put("vinegar", 100.0);
-        put("sugar", 80.0);
-        put("flour", 50.0);
-        put("butter", 90.0);
-    }};
-
+    /** The ingredient words whose weight is known, longest first. See {@link IngredientWeights}. */
     public static List<String> getSupportedIngredients() {
-        // Longest first: the names are joined into one regular expression, and "kallt vatten"
-        // has to be tried before "vatten".
-        List<String> ingredients = new ArrayList<>(INGREDIENT_DECILITER_WEIGHT_CONVERSION.keySet());
-        ingredients.sort(Comparator.comparingInt(String::length).reversed().thenComparing(Comparator.naturalOrder()));
-        return List.copyOf(ingredients);
+        return IngredientWeights.words();
     }
-
-    static final Map<Unit, Double> UNIT_TO_DECILITER_CONVERSION = new HashMap<>() {{
-        put(TABLESPOON, 0.15);
-        put(TEASPOON, 0.05);
-        put(LITRE, 10.0);
-        put(DECILITRE, 1.0);
-        put(CENTILITRE, 0.1);
-        put(CUPS, 2.5);
-        put(PINCH, 0.003);
-    }};
 
     public static String getVolume(double quantity, Unit unit) {
         return getVolume(quantity, unit, DISPLAY_LOCALE);
@@ -95,19 +64,12 @@ public class WeightUnitConverter {
             return "";
         }
 
-        Double unitMultiplier = UNIT_TO_DECILITER_CONVERSION.get(unit);
-
-        if (unitMultiplier == null) {
-            unitMultiplier = 1.0;
-        }
-
-        Double deciliterMultiplier = INGREDIENT_DECILITER_WEIGHT_CONVERSION.get(ingredientId.toLowerCase());
-
-        if (deciliterMultiplier == null) {
+        Double grams = IngredientWeights.grams(amount, unit, ingredientId);
+        if (grams == null) {
             return "";
         }
 
-        double result = Math.round(amount * deciliterMultiplier * unitMultiplier);
+        double result = Math.round(grams);
 
         if (hasFractionalPart(result)) {
 

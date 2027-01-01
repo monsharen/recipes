@@ -81,6 +81,34 @@ Because `parts[1]` must resolve to a known unit when there are 3+ tokens, an ing
 `2 large eggs` would try to parse `large` as a unit and fail. Use a real unit (`2 st ägg`,
 `2 u eggs`) or keep it to two tokens.
 
+### Weights, for cooking with a scale
+
+The recipe page can show every amount in grams ("Show amounts in: Grams"), in the ingredient
+list and in the steps, so a cook can put a bowl on a scale and pour. Where the grams come
+from, in order:
+
+1. **A weight the recipe states.** Write it in square brackets at the end of the line, in
+   `g` or `kg`. Use this for things that are counted, and wherever the table below would be
+   wrong for your ingredient:
+
+   ```yaml
+   ingredients:
+    - 2 st ägg [110 g]
+    - 1 st citron, saften [45 g]
+    - 1 dl hackade valnötter [50 g]
+   ```
+
+2. **The unit itself**, when the line is already in `g` or `kg`.
+3. **The ingredient table.** A line in a volume unit (`dl`, `msk`, `tsk`, `cups`, ...) is
+   converted with what a decilitre of that ingredient weighs, found by a word in the
+   description (flour, sugar, butter, milk, oil, cocoa, oats, salt and many more, in Swedish
+   and English). The table is `IngredientWeights.java`; add a word there when an ingredient
+   you use often is missing.
+
+A counted ingredient with no stated weight ("1 st lök") cannot be weighed and is shown as
+written, dimmed, in the grams view. A translation does not need to repeat a stated weight:
+the line at the same position in the main body passes it on.
+
 ### Section headings
 
 A line `divider <text>` is a heading inside the ingredient list, for recipes made of

@@ -25,7 +25,7 @@ public class ActionTranslator {
 
     public String translate(Recipe recipe, Action action) {
         Translator<Action> translator = getTranslator(action.getActionIdentifier(), recipe);
-        return translator.translate(action);
+        return translator.translate(action, recipe);
     }
 
     private Translator<Action> getTranslator(ActionIdentifier actionIdentifier, Recipe recipe) {
