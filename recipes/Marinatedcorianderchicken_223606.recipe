@@ -4,6 +4,7 @@ metadata:
     - images/marinated-coriander-chicken.jpg
   description:
   types: [Main]
+  languages: [en, sv]
   estimatedPrepTime: 30 min + 1 h marinating
 
 ingredients:
@@ -23,3 +24,24 @@ actions:
  - free_text When ready to cook, remove chicken from fridge and stand at room temperature for 20-30 minutes (your meat will cook much more evenly if it is at room temperature before cooking).
  - free_text Cook on a preheated BBQ grill (medium to high heat) for 3-5 minutes on each side or until cooked through.
  - free_text Allow to rest for a few minutes before serving.
+
+translations:
+  sv:
+    name: Koriandermarinerad kyckling
+    estimatedPrepTime: 30 min + 1 tim marinering
+    ingredients:
+     - 1 st knippe koriander (rötter, stjälkar och blad), hackad
+     - 3 klyftor vitlök, finhackad
+     - 0.25 kopp limejuice
+     - 1 st lime, finrivet skal
+     - 1.5 msk fisksås eller soja (glutenfri vid behov)
+     - 1 msk farinsocker
+     - 2 tsk ingefära, finriven
+     - 1 msk sesamolja
+     - 8 st kycklinglårfiléer, utan ben och skinn
+    actions:
+     - free_text Gör marinaden genom att mixa alla ingredienser utom kycklingen i en matberedare eller mixer till en pasta. Om du inte har matberedare eller mixer kan du i stället hacka koriandern mycket fint och blanda med alla övriga ingredienser, eller stöta alla ingredienser (utom limejuicen) i en mortel till en pasta och sedan röra ner limejuicen.
+     - free_text Blanda 8 kycklinglårfiléer med marinaden och låt marinera i kylen i minst 1 timme, eller upp till 8 timmar.
+     - free_text När det är dags att tillaga, ta ut kycklingen ur kylen och låt den stå i rumstemperatur i 20-30 minuter (köttet blir mycket jämnare tillagat om det är rumstempererat innan det tillagas).
+     - free_text Grilla på en förvärmd grill (medelhög till hög värme) i 3-5 minuter per sida eller tills kycklingen är genomstekt.
+     - free_text Låt vila några minuter före servering.

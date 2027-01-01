@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Pannkakor_3.png/960px-Pannkakor_3.png
   description: From https://www.ica.se/recept/pannkakor-grundsmet-2083/ 
   types: [Main]
+  languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 8 pannkakor
 
@@ -21,3 +22,23 @@ actions:
  - free_text Häll i 5 dl mjölk, det smälta smöret och vispa tills väl blandat.
  - free_text Låt smeten vila ca 10 minuter.
  - free_text Stek pannkakorna
+
+translations:
+  en:
+    name: Swedish pancakes (pannkakor)
+    description: From https://www.ica.se/recept/pannkakor-grundsmet-2083/
+    estimatedPrepTime: 30 min
+    servings: 8 pancakes
+    ingredients:
+     - 2.5 dl plain flour
+     - 0.5 tsp salt
+     - 6 dl milk
+     - 3 u eggs
+     - 50 g butter
+    actions:
+     - free_text Melt 50 g butter in a frying pan.
+     - free_text Mix 2.5 dl flour, 0.5 tsp salt, 3 u eggs and 1 dl milk in a bowl.
+     - free_text Whisk until the batter is smooth.
+     - free_text Pour in 5 dl milk and the melted butter, and whisk until well combined.
+     - free_text Leave the batter to rest for about 10 minutes.
+     - free_text Fry the pancakes

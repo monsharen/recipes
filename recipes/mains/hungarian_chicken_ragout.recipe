@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/8WGBArE.png
   description: A fragrant creamy chicken soup with tarragon and fresh vegetables. It’s light yet rich with an earthy depth just when the subtle tang of the lemon and mustard surprises you. The somewhat poetic description is fitting, this sophisticated little dish won’t hang around for long, guaranteed!
   types: [Main,Stew]
+  languages: [en, sv]
 
 ingredients:
   - 400 g chicken breast
@@ -28,3 +29,30 @@ actions:
   - free_text Mix 45 g flour with 150 ml sour cream and 3 tbsp single cream. Pour some of the hot liquid from the soup into the sour cream blend while stirring continuously. This is called tempering to help you getting a smooth result, no lumpy-bumpies! Pour tempered sour cream mixture into hot soup whisking constantly until it comes to a boil. Reduce heat to low and simmer for 3 minutes or until slightly thickened.
   - free_text Add juice of half a lemon and 1 tbsp mustard cream, cook for a further 2-3 minutes, adjust seasoning if needed.
   - free_text Serve hot with crusty bread or toast. Lovely!
+
+translations:
+  sv:
+    name: Ungersk krämig kycklingragusoppa
+    description: En doftande, krämig kycklingsoppa med dragon och färska grönsaker. Den är lätt men ändå fyllig, med ett jordigt djup, just när den diskreta syrligheten från citronen och senapen överraskar dig. Den något poetiska beskrivningen passar bra, den här sofistikerade lilla rätten blir inte långlivad, det kan vi garantera!
+    ingredients:
+     - 400 g kycklingbröst
+     - 1 st morot
+     - 1 st persiljerot
+     - 70 g rotselleri
+     - 200 g ärtor
+     - 50 g smör
+     - 1 st lök
+     - 2 st nypor dragon
+     - 1500 ml kycklingbuljong
+     - 150 ml gräddfil
+     - 1 st saft från en halv citron
+     - 45 g vetemjöl
+     - 1 msk senapskräm
+     - 3 msk matlagningsgrädde
+    actions:
+     - free_text Hacka 1 lök, 1 morot, 1 persiljerot och 70 g rotselleri.
+     - free_text Fräs den hackade löken i 50 g smör. När den ser mjuk och genomskinlig ut tillsätter du 400 g tärnat kycklingbröst och rör runt tills det fått lite yta.
+     - free_text Häll i 1500 ml kycklingbuljong och koka upp, tillsätt den tärnade moroten, rotsellerin, salt, peppar och 2 nypor dragon och till sist även 200 g ärtor. Koka på medelvärme tills allt är mjukt, ca 20 minuter.
+     - free_text Blanda 45 g vetemjöl med 150 ml gräddfil och 3 msk matlagningsgrädde. Häll lite av den varma vätskan från soppan i gräddfilsblandningen under ständig omrörning. Det kallas att temperera och hjälper dig att få ett slätt resultat, inga klumpar! Häll den tempererade gräddfilsblandningen i den varma soppan och vispa hela tiden tills den kokar upp. Sänk värmen till låg och låt sjuda i 3 minuter eller tills soppan tjocknat något.
+     - free_text Tillsätt saften från en halv citron och 1 msk senapskräm, koka i ytterligare 2-3 minuter och smaka av med mer kryddor om det behövs.
+     - free_text Servera varm med knaprigt bröd eller rostat bröd. Härligt!

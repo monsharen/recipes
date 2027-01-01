@@ -4,6 +4,7 @@ metadata:
     - https://thesuburbansoapbox.com/wp-content/uploads/2023/07/Aperol-Spritz-8.jpg
   description: From  
   types: [Drink]
+  languages: [en, sv]
   estimatedPrepTime: 2 min
   servings: 1 glass
 
@@ -19,3 +20,21 @@ actions:
  - free_text Add 9 cl Prosecco, 6 cl Aperol and 3 cl Club Soda
  - free_text Stir gently
  - free_text Garnish with 1 slice of orange
+
+translations:
+  sv:
+    name: Aperol
+    description: Från
+    estimatedPrepTime: 2 min
+    servings: 1 glas
+    ingredients:
+     - 9 cl prosecco
+     - 6 cl Aperol
+     - 3 cl sodavatten
+     - 1 st apelsinskiva
+     - 4 st isbitar
+    actions:
+     - free_text Fyll glaset med 4 isbitar
+     - free_text Tillsätt 9 cl prosecco, 6 cl Aperol och 3 cl sodavatten
+     - free_text Rör om försiktigt
+     - free_text Garnera med 1 apelsinskiva

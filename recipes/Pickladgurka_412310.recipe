@@ -4,6 +4,7 @@ metadata:
     - images/picklad-gurka.jpg
   description:
   types: [Side]
+  languages: [sv, en]
 
 ingredients:
  - 1 dl vatten
@@ -18,3 +19,19 @@ actions:
  - free_text Blanda 1 dl vatten, 4 msk vinäger, 2 msk socker, 1 tsk salt och några pepparkorn så att sockret löser sig.
  - free_text Tillsätt grovt hackad rödlök (en halv).
  - free_text Riv i en halv gurka med osthyvel.
+
+translations:
+  en:
+    name: Pickled cucumber
+    ingredients:
+     - 1 dl water
+     - 4 tbsp vinegar
+     - 2 tbsp sugar
+     - 1 tsp salt
+     - 1 u a few peppercorns
+     - 0.5 u red onion
+     - 0.5 u cucumber
+    actions:
+     - free_text Mix 1 dl water, 4 tbsp vinegar, 2 tbsp sugar, 1 tsp salt and a few peppercorns until the sugar dissolves.
+     - free_text Add coarsely chopped red onion (half an onion).
+     - free_text Slice in half a cucumber with a cheese slicer.

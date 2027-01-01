@@ -65,11 +65,11 @@ public class UnitHtmlRenderer {
     }
 
     private String getWeightAndVolume(String ingredientId, Unit unit, double amount) {
-        String volume = WeightUnitConverter.getVolume(amount, unit);
+        String volume = WeightUnitConverter.getVolume(amount, unit, unitTranslator.getLocale());
         String weight = "";
 
         if (Unit.GRAM != unit && Unit.KILOGRAM != unit) {
-            weight = WeightUnitConverter.getWeightInGram(ingredientId, unit, amount);
+            weight = WeightUnitConverter.getWeightInGram(ingredientId, unit, amount, unitTranslator.getLocale());
         }
 
         if (volume.isBlank() && weight.isBlank()) {

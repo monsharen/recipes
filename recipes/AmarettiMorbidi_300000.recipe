@@ -4,6 +4,7 @@ metadata:
     - images/amaretti-morbidi.jpg
   description:
   types: [Cookies]
+  languages: [en, sv]
   estimatedPrepTime: 1 h
 
 ingredients:
@@ -24,3 +25,25 @@ actions:
  - free_text Bake for 30 to 35 minutes until tops are cracked and bottoms are just barely golden (if you are NOT using doubled cookie sheets your cookies will brown much quicker, and will likely only need 25 minutes, so watch them closely). If you prefer crunchier cookies you can give them an extra 5 minutes or so or until the tops begin to brown too.
  - free_text Remove from oven; let cool a few minutes, then transfer to wire racks to cool completely.
  - free_text Cookies will keep at room temperature in an airtight bag or container, for up to 5 days.
+
+translations:
+  sv:
+    name: Amaretti Morbidi
+    estimatedPrepTime: 1 tim
+    ingredients:
+     - 5.6 dl mandelmjöl (200 g) eller mycket finmalen mandel, siktat
+     - 2.5 dl strösocker (200 g)
+     - 1 krm salt
+     - 2 st stora äggvitor (ca 60 gram)
+     - 0.25 tsk citronsaft
+     - 0.5 tsk mandelextrakt
+     - 1 st florsocker, efter behov
+    actions:
+     - free_text Värm ugnen till 150 grader. Ställ två likadana, kraftiga, ljusa till mellanmörka bakplåtar i varandra (två plåtar i varandra gör att kakornas undersida inte blir för brun). Klä med bakplåtspapper eller en bakmatta av silikon.
+     - free_text Vispa ihop 5.6 dl mandelmjöl, 2.5 dl socker och 1 krm salt i en stor skål tills allt är jämnt blandat.
+     - free_text Vispa 2 äggvitor och 0.25 tsk citronsaft för sig tills de bildar mjuka toppar.
+     - free_text Tillsätt de vispade äggvitorna och 0.5 tsk mandelextrakt till de torra ingredienserna och rör tills blandningen blir en mjuk, kladdig deg, knåda med händerna om det behövs. Du behöver inte vara försiktig här, det är inte macarons vi gör.
+     - free_text Pudra händerna lätt med florsocker. Forma kulor på 1 inch (ca 2,5 cm) och rulla dem sedan i florsocker. Lägg dem på plåten med 1 inch (ca 2,5 cm) mellanrum mellan kakorna.
+     - free_text Grädda i 30 till 35 minuter tills ovansidan har spruckit och undersidan precis har fått lite färg (om du INTE använder dubbla plåtar får kakorna färg mycket snabbare och behöver troligen bara 25 minuter, så håll noga koll på dem). Om du föredrar knaprigare kakor kan du ge dem ungefär 5 minuter extra eller tills ovansidan också börjar få färg.
+     - free_text Ta ut ur ugnen, låt svalna några minuter och flytta sedan över till galler för att svalna helt.
+     - free_text Kakorna håller sig i rumstemperatur i en lufttät påse eller burk i upp till 5 dagar.

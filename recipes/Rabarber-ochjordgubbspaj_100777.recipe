@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/LDiUue9_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://www.ica.se/recept/rabarber-och-jordgubbspaj-728116/ 
   types: [Dessert]
+  languages: [sv, en]
 
 ingredients:
  - 150 g kylskåpskallt smör
@@ -25,3 +26,27 @@ actions:
  - free_text Blanda med 200 g jordgubbar, 0.5 dl socker och 1 msk potatismjöl i en bunke.
  - free_text Sprid ut rabarber- och jordgubbsblandningen i en pajform ca 25 cm i diameter (för 8 port).
  - free_text Strö över smuldegen och grädda i mitten av ugnen 25–30 minuter.
+
+translations:
+  en:
+    name: Rhubarb and strawberry crumble pie
+    description: From https://www.ica.se/recept/rabarber-och-jordgubbspaj-728116/
+    ingredients:
+     - 150 g fridge-cold butter
+     - 2 dl plain flour
+     - 3 dl rolled oats
+     - 1 dl caster sugar
+     - 1 tsp vanilla sugar
+     - 400 g rhubarb (about 3-4 stalks)
+     - 200 g strawberries
+     - 0.5 dl caster sugar
+     - 1 tbsp potato flour
+     - 1 dash salt
+    actions:
+     - free_text Set the oven to 200 °C.
+     - free_text Mix together 2 dl plain flour, 3 dl rolled oats, 1 dl caster sugar, 1 dash salt and 1 tsp vanilla sugar.
+     - free_text Dice and add 150 g fridge-cold butter and quickly rub it in to make a crumbly dough.
+     - free_text Trim and rinse 400 g rhubarb. Slice thinly.
+     - free_text Mix with 200 g strawberries, 0.5 dl sugar and 1 tbsp potato flour in a bowl.
+     - free_text Spread the rhubarb and strawberry mixture out in a pie dish about 25 cm in diameter (for 8 servings).
+     - free_text Scatter over the crumble and bake in the middle of the oven for 25–30 minutes.

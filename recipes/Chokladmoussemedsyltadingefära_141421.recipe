@@ -4,6 +4,7 @@ metadata:
     - images/chokladmousse.jpg
   description:
   types: [Dessert]
+  languages: [sv, en]
 
 ingredients:
  - 125 g mörk blockchoklad
@@ -23,3 +24,24 @@ actions:
  - free_text Vänd sist i äggvitorna.
  - free_text Låt stelna på svalt ställe.
  - free_text Garnera med klick vispad grädde & bär el. spån.
+
+translations:
+  en:
+    name: Chocolate mousse with stem ginger
+    ingredients:
+     - 125 g dark cooking chocolate
+     - 2 dl whipping cream
+     - 2 u eggs
+     - 1 tbsp sugar
+     - 1 tbsp milk
+     - 1 dl grated stem ginger (ginger preserved in syrup)
+    actions:
+     - free_text Melt 125 g chocolate over a pan of simmering water.
+     - free_text Whip 2 dl cream & whisk the egg whites from 2 eggs, each separately.
+     - free_text Stir 1 tbsp sugar and 1 tbsp milk into the chocolate.
+     - free_text Grate the ginger coarsely (1 dl) & add it to the chocolate mixture.
+     - free_text Stir in the egg yolks, one at a time.
+     - free_text Stir in the cream, a little at a time.
+     - free_text Finally, fold in the egg whites.
+     - free_text Leave to set in a cool place.
+     - free_text Garnish with a spoonful of whipped cream & berries or shavings.

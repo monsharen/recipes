@@ -4,6 +4,7 @@ metadata:
     - https://images.recept.se/images/recipes/potatissallad-med-sparris-och-senapsdressing_22801.jpg?fit=crop&crop=focalpoint&auto=format&fp-x=0.52548089365036&fp-y=0.57606776055066&fp-z=1.1302832013979&w=600&h=600
   description: From https://recept.se/recept/potatissallad-med-sparris-och-senapsdressing 
   types: [Side, Main]
+  languages: [sv, en]
   estimatedPrepTime: 40 min
   servings: 6 pers
 
@@ -30,3 +31,32 @@ actions:
  - free_text Vispa snabbt ihop 4 msk rapsolja, 2 msk dijonsenap och 1 msk flytande honung i en stor skål.
  - free_text Vänd ner 0.5 dl hackad gräslök och smaka av med salt och peppar.
  - free_text Vänd ihop potatisen, rödlöken, rädisorna, sparrisen, 65 g ruccola, 1 dl kapris och 1 dl hackad gräslök i skålen med dressingen. Servera salladen lätt ljummen eller kall.
+
+translations:
+  en:
+    name: Potato salad with asparagus and mustard dressing
+    description: From https://recept.se/recept/potatissallad-med-sparris-och-senapsdressing
+    estimatedPrepTime: 40 min
+    servings: 6 servings
+    ingredients:
+     - 900 g baby potatoes
+     - 2 tbsp oil for frying
+     - 1 u red onion
+     - 250 g green asparagus
+     - 65 g rocket
+     - 10 u radishes
+     - 1 dl capers
+     - 1 dl chopped chives
+     - 4 tbsp rapeseed oil
+     - 2 tbsp Dijon mustard
+     - 1 tbsp runny honey
+     - 0.5 dl chopped chives
+     - 1 u salt
+     - 1 u pepper
+    actions:
+     - free_text Peel 900 g baby potatoes and boil them until soft in lightly salted water. Leave to cool.
+     - free_text Peel and thinly slice 1 red onion and cut 10 radishes into small wedges.
+     - free_text Trim 250 g green asparagus and cut off the very ends. Heat a frying pan with 2 tbsp oil and fry the pieces until golden brown. Season with salt and pepper to taste.
+     - free_text Quickly whisk together 4 tbsp rapeseed oil, 2 tbsp Dijon mustard and 1 tbsp runny honey in a large bowl.
+     - free_text Fold in 0.5 dl chopped chives and season to taste with salt and pepper.
+     - free_text Toss the potatoes, red onion, radishes, asparagus, 65 g rocket, 1 dl capers and 1 dl chopped chives in the bowl with the dressing. Serve the salad lukewarm or cold.

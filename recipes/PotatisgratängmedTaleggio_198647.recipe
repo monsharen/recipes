@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Gratin_Dauphinoise.JPG/960px-Gratin_Dauphinoise.JPG
   description: From https://homecooking.nu/blog/2024/03/31/kramig-potatisgratang-med-taleggio/ 
   types: [Main, Side]
+  languages: [sv, en]
   estimatedPrepTime: 45 min
   servings: 6 people
 
@@ -32,3 +33,34 @@ actions:
  - free_text Skiva 150 g taleggioost.
  - free_text Häll över allting i en gratängform. Fördela Taleggioskivorna över potatisblandningen.
  - free_text Gratinera i 15-20 minuter tills gratängen har fått fin färg.
+
+translations:
+  en:
+    name: Potato gratin with Taleggio
+    description: From https://homecooking.nu/blog/2024/03/31/kramig-potatisgratang-med-taleggio/
+    estimatedPrepTime: 45 min
+    servings: 6 servings
+    ingredients:
+     - 1 kg potatoes, preferably floury
+     - 1 u 2 dm piece of leek
+     - 6 u garlic cloves
+     - 5 dl whipping or cooking cream
+     - 2 dl milk
+     - 100 g full-flavoured cheese, for example Präst, parmesan or Västerbotten cheese
+     - 150 g Taleggio cheese
+     - 1 tsp salt
+     - 1 tbsp chanterelle stock concentrate
+     - 1 tsp black pepper, a couple of turns of the pepper mill
+     - 1 u butter
+    actions:
+     - free_text Heat the oven to 250 °C fan.
+     - free_text Peel 1 kg potatoes and slice them thinly, for example 3-4 mm.
+     - free_text Trim 2 dm leek and shred it finely.
+     - free_text Peel and finely chop 6 garlic cloves.
+     - free_text Heat a frying pan with a couple of knobs of butter. Sweat the leek and garlic over medium-high heat for 5-6 minutes. Stir now and then. The leek and garlic should not take on any colour.
+     - free_text Meanwhile, grate 100 g Präst cheese.
+     - free_text Mix the sweated leek and garlic with the potatoes in a heavy-based, "non-stick" saucepan. Add 5 dl cream, 2 dl milk, the grated cheese, 1 tsp salt, 1 tbsp chanterelle stock concentrate and 1 tsp black pepper.
+     - free_text Leave to bubble gently over medium-high heat for 10-15 minutes, stirring. Make sure the cream and milk do not catch on the bottom.
+     - free_text Slice 150 g Taleggio cheese.
+     - free_text Pour everything into a gratin dish. Arrange the Taleggio slices over the potato mixture.
+     - free_text Bake for 15-20 minutes until the gratin is nicely browned.

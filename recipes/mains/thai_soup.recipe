@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/bInE8oc.png
   description:
   types: [Main]
+  languages: [en, sv]
 
 ingredients:
 - 200 g chicken
@@ -30,3 +31,30 @@ actions:
   - free_text Add 1 red/green pepper and 2 tbsp turmeric
   - free_text Add 2 cans coconut milk, 1 celery, the fish sauce, 1 chili and let it simmer for 10 mins
   - free_text Add 1 lime and the coriander. Serve!
+
+translations:
+  sv:
+    name: Thaisoppa
+    ingredients:
+     - 200 g kyckling
+     - 1 st currypasta
+     - 1 st citrongräs
+     - 5 st vitlöksklyftor
+     - 2 st skedar olja
+     - 1 st chili
+     - 1 st färsk ingefära
+     - 1 st lime
+     - 1 st lök
+     - 1 st selleri
+     - 1 st fisksås
+     - 2 st burkar kokosmjölk
+     - 1 st koriander
+     - 1 st röd/grön paprika
+     - 2 msk gurkmeja för färgens skull
+    actions:
+     - free_text Stek 200 g kyckling i 2 skedar olja i en panna
+     - free_text Skär 1 lök och lägg i pannan tills den är lätt genomskinlig
+     - free_text Tillsätt currypastan, 5 mosade vitlöksklyftor, 1 stjälk citrongräs och den färska ingefäran och låt det fräsa i 2 min
+     - free_text Tillsätt 1 röd/grön paprika och 2 msk gurkmeja
+     - free_text Tillsätt 2 burkar kokosmjölk, 1 selleri, fisksåsen och 1 chili och låt det sjuda i 10 min
+     - free_text Tillsätt 1 lime och koriandern. Servera!

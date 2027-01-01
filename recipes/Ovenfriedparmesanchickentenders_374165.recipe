@@ -4,6 +4,7 @@ metadata:
     - images/chicken-tenders.jpg
   description:
   types: [Main]
+  languages: [en, sv]
   estimatedPrepTime: 35 min
 
 ingredients:
@@ -45,3 +46,46 @@ actions:
  - divider Ranch dipping sauce
  - free_text Mix 0.25 cups each mayonnaise and sour cream with 2 tbsp milk, 1 tsp lemon juice, 0.25 tsp each dried parsley, dill and chives, 0.5 tsp garlic powder, salt and black pepper.
  - free_text Serve immediately with Ranch or Honey Mustard Dip.
+
+translations:
+  sv:
+    name: Ugnsbakade kycklinginnerfiléer med parmesanpanering
+    estimatedPrepTime: 35 min
+    ingredients:
+     - divider Panering
+     - 1 kopp pankoströbröd
+     - 1 st olivolja på sprejflaska
+     - 0.5 kopp riven parmesanost, färdigriven
+     - divider Smet
+     - 1 st ägg
+     - 1 msk majonnäs (jag använder majonnäs gjord på hela ägg)
+     - 1.5 msk dijonsenap (eller valfri annan senap)
+     - 1 klyfta vitlök, finhackad
+     - 2 msk vetemjöl
+     - 1 st salt & peppar
+     - divider Kyckling
+     - 500 g kycklinginnerfiléer (eller kycklingbröst skuret på längden i 1.5 cm tjocka skivor)
+     - divider Ranchdipp
+     - 0.25 kopp majonnäs (helst gjord på hela ägg)
+     - 0.25 kopp gräddfil
+     - 2 msk mjölk
+     - 1 tsk citronsaft eller vitvinsvinäger (eller någon annan ljus vinäger)
+     - 0.25 tsk torkad persilja
+     - 0.25 tsk torkad dill
+     - 0.25 tsk torkad gräslök
+     - 0.5 tsk vitlökspulver
+     - 0.125 tsk salt + svartpeppar
+    actions:
+     - divider Panering
+     - free_text Värm ugnen till 200 °C/390 °F.
+     - free_text Bred ut 1 kopp pankoströbröd på en plåt. Spreja lätt med olja. Rosta i ugnen i 3 till 5 minuter eller tills ströbrödet är LJUST gyllene.
+     - free_text Skrapa ner i en skål. Tillsätt 0.5 kopp parmesan och blanda.
+     - divider Kyckling
+     - free_text Vispa ihop ingredienserna till smeten med en gaffel i en annan skål (1 ägg, 1 msk majonnäs, 1.5 msk dijonsenap, 1 finhackad vitlöksklyfta, 2 msk vetemjöl, salt & peppar).
+     - free_text Tillsätt 500 g kyckling och blanda så att den täcks av smeten.
+     - free_text Valfritt - ställ ett galler på plåten.
+     - free_text Ta upp kyckling med vänster hand och lägg i ströbrödet. Strö över ströbröd med höger hand och tryck till så att det fastnar. Flytta över till plåten med höger hand. Upprepa med resten av kycklingen. Spreja lätt med olja.
+     - free_text Grädda i 15 minuter för små filéer, 18 minuter för stora. Inte längre än 20 minuter, annars börjar de tappa saftighet.
+     - divider Ranchdipp
+     - free_text Blanda 0.25 kopp vardera av majonnäs och gräddfil med 2 msk mjölk, 1 tsk citronsaft, 0.25 tsk vardera av torkad persilja, dill och gräslök, 0.5 tsk vitlökspulver, salt och svartpeppar.
+     - free_text Servera genast med ranchdipp eller honungs- och senapsdipp.

@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/Z6ZFaER.png
   description: Från https://malarchark.se/recept/
   types: [Sausage,Stew,Main]
+  languages: [sv, en]
 
 ingredients:
 - 800 g MälarCharks Falukorv
@@ -24,3 +25,25 @@ actions:
   - free_text Häll i 6 dl creme fraiche och 3 dl mjölk och rör om.
   - free_text Tillsätt 2 msk tomatpuré och 1 msk strimlad färsk basilika.
   - free_text Låt allt sjuda i några minuter, salta och peppra.
+
+translations:
+  en:
+    name: Falukorv sausage stew with shiitake
+    description: From https://malarchark.se/recept/
+    ingredients:
+     - 800 g MälarChark's falukorv sausage
+     - 6 dl crème fraîche with tomato and basil
+     - 100 g shiitake mushrooms
+     - 4 u shallots
+     - 3 dl milk
+     - 2 tbsp tomato purée
+     - 1 tbsp shredded fresh basil
+    actions:
+     - free_text Cut 800 g falukorv into 1 cm thick slices. Cut each slice into four pieces.
+     - free_text Cut 4 u shallots into wedges.
+     - free_text Cut 100 g shiitake mushrooms into pieces.
+     - free_text Brown the onion and the sausage in olive oil.
+     - free_text Add the mushrooms and let them fry for about half a minute.
+     - free_text Pour in 6 dl crème fraîche and 3 dl milk and stir.
+     - free_text Add 2 tbsp tomato purée and 1 tbsp shredded fresh basil.
+     - free_text Let everything simmer for a few minutes, then season with salt and pepper.

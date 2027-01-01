@@ -4,6 +4,7 @@ metadata:
     - https://mojo.generalmills.com/api/public/content/QdQ9AU1brE2-x_X-0PKStg_gmi_hi_res_jpeg.jpeg?v=3a8229b6&t=466b54bb264e48b199fc8e83ef1136b4
   description: From  
   types: [Drink]
+  languages: [en, sv]
   estimatedPrepTime: 5 mins
   servings: 1 drink
 
@@ -18,3 +19,20 @@ ingredients:
 actions:
  - free_text Mix 30 ml vodka, 30 ml cranberry juice, 15 ml St. Germain, 15 ml lemon juice and 5 ml simple syrup in a shaker and shake well
  - free_text Garnish with 1 lemon wheel
+
+translations:
+  sv:
+    name: St Germain Cosmopolitan
+    description: Från
+    estimatedPrepTime: 5 min
+    servings: 1 drink
+    ingredients:
+     - 30 ml vodka
+     - 30 ml 100% tranbärsjuice
+     - 15 ml St. Germain
+     - 15 ml citronsaft
+     - 5 ml sockerlag (eller ren lönnsirap)
+     - 1 st citronskiva, till garnering
+    actions:
+     - free_text Blanda 30 ml vodka, 30 ml tranbärsjuice, 15 ml St. Germain, 15 ml citronsaft och 5 ml sockerlag i en shaker och skaka ordentligt
+     - free_text Garnera med 1 citronskiva

@@ -4,6 +4,7 @@ metadata:
     - https://assets.icanet.se/e_sharpen:80,q_auto,dpr_1.25,w_718,h_718,c_lfill/imagevaultfiles/id_231370/cf_259/klassisk_vasterbottenpaj.jpg
   description: From https://www.ica.se/recept/klassisk-vasterbottenpaj-725368/
   types: [Main,Pie]
+  languages: [sv, en]
   estimatedPrepTime: 1 tim 45 min
   servings: 8 port
 
@@ -35,3 +36,37 @@ actions:
  - divider Grädda pajen
  - free_text Häll fyllningen i pajskalet och grädda mitt i ugnen ca 50 minuter eller tills fyllningen har stannat och pajen har fått fin färg.
  - free_text Servera med gräddfil, löjrom eller stenbitsrom och hackad gräslök.
+
+translations:
+  en:
+    name: Classic Västerbotten cheese pie (västerbottenpaj)
+    description: From https://www.ica.se/recept/klassisk-vasterbottenpaj-725368/
+    estimatedPrepTime: 1 h 45 min
+    servings: 8 servings
+    ingredients:
+     - 2 dl plain flour
+     - 1 dl graham flour (coarse wholemeal flour)
+     - 125 g butter
+     - 1 u egg, for the pastry
+     - 4 u eggs, for the filling
+     - 2.5 dl whipping cream (40%)
+     - 1 dl milk
+     - 300 g Västerbotten cheese
+     - 2 pinch salt
+     - 1 pinch black pepper
+     - 1 u soured cream, to garnish
+     - 1 u vendace roe or lumpfish roe, to garnish
+     - 1 u chives, chopped, to garnish
+    actions:
+     - divider Make the pastry
+     - free_text Mix 2 dl plain flour, 1 dl graham flour and 125 g butter. Add 1 egg and quickly work it together into a dough.
+     - free_text Press the dough into a pie dish, about 25 cm in diameter (for 8 servings). Leave to rest in the fridge for 30 minutes.
+     - free_text Heat the oven to 200 °C, conventional heat (top and bottom).
+     - free_text Prick the base with a fork and pre-bake the pastry case in the middle of the oven for 10-15 minutes.
+     - divider Make the filling
+     - free_text Lower the oven to 175 °C, conventional heat (top and bottom).
+     - free_text Whisk together 4 eggs, 2.5 dl whipping cream and 1 dl milk.
+     - free_text Grate 300 g Västerbotten cheese. Mix the cheese into the egg mixture together with 2 pinches of salt and 1 pinch of black pepper.
+     - divider Bake the pie
+     - free_text Pour the filling into the pastry case and bake in the middle of the oven for about 50 minutes, or until the filling has set and the pie has a nice colour.
+     - free_text Serve with soured cream, vendace roe or lumpfish roe and chopped chives.

@@ -1,4 +1,4 @@
-<html lang="sv">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,11 +14,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Recept">
-    <title th:text="${data.recipe.metadata.name}">Sample recipe</title>
+    <title th:text="${original.recipe.metadata.name}">Sample recipe</title>
 </head>
 <body>
     <!-- A strip of the same cloth, with the way back on a raised label. -->
-    <nav class="site-banner site-banner-slim" aria-label="Navigering">
+    <nav class="site-banner site-banner-slim" aria-label="Navigation">
         <div class="banner-inner">
             <a class="site-label back-link" href="index.html">
                 <svg class="back-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
@@ -33,12 +33,17 @@
                     <path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/>
                 </svg>
                 </span>
-                Recept
+                <span data-i18n="recipes">Recipes</span>
             </a>
+            <div class="site-menu" id="siteMenu"></div>
         </div>
     </nav>
 
     <div class="content recipe-page">
+        <!-- The recipe once per language it is written in. The script below keeps the one the
+             reader chose and removes the rest, so everything after it deals with one copy. -->
+        <article class="recipe-lang" th:each="data : ${variants}" th:lang="${data.lang}"
+                 th:attr="data-lang=${data.lang},data-name=${data.recipe.metadata.name}">
         <header class="recipe-header" th:classappend="${data.hasPresentationImage()} ? 'has-image'">
             <div class="recipe-title-row">
                 <h1 th:text="${data.recipe.metadata.name}">
@@ -46,7 +51,7 @@
                 </h1>
                 <div class="recipe-title-actions">
                     <button type="button" class="share-btn" id="shareRecipe"
-                            aria-label="Dela receptet" title="Dela receptet">
+                            aria-label="Share the recipe" title="Share the recipe">
                         <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M12 15V3.5"/>
                             <path d="M7.5 7.5 12 3l4.5 4.5"/>
@@ -58,7 +63,7 @@
                     </button>
                     <span class="visually-hidden" role="status" id="shareRecipeStatus"></span>
                     <button type="button" class="favorite-btn favorite-btn-lg" id="favoriteToggle"
-                            aria-pressed="false" aria-label="Spara som favorit" title="Spara som favorit">☆</button>
+                            aria-pressed="false" aria-label="Save as favourite" title="Save as favourite">☆</button>
                 </div>
             </div>
 
@@ -67,7 +72,7 @@
                     <circle cx="12" cy="12" r="8.5"/>
                     <path d="M12 7.5V12l3 2"/>
                 </svg>
-                <span class="visually-hidden">Tillagningstid:</span>
+                <span class="visually-hidden" data-i18n="prepTime">Time:</span>
                 <span th:text="${data.recipe.metadata.getEstimatedPrepTime()}">30 min</span>
             </p>
 
@@ -80,7 +85,7 @@
                     A fragrant creamy chicken soup with tarragon and fresh vegetables.
                 </p>
                 <p class="recipe-notes" th:if="${data.recipe.metadata.notes}">
-                    <b>Tips:</b> <span th:text="${data.recipe.metadata.notes}">Kolla undersidan, den ska vara gyllenbrun.</span>
+                    <b data-i18n="tip">Tip:</b> <span th:text="${data.recipe.metadata.notes}">Kolla undersidan, den ska vara gyllenbrun.</span>
                 </p>
             </div>
         </header>
@@ -88,9 +93,9 @@
         <div class="recipe-columns">
             <section class="recipe-ingredients" aria-labelledby="ingredientsTitle">
                 <div class="section-title-row">
-                    <h2 id="ingredientsTitle">Ingredienser</h2>
+                    <h2 id="ingredientsTitle" data-i18n="ingredients">Ingredients</h2>
                     <button type="button" class="icon-btn" id="copyIngredients"
-                            aria-label="Kopiera ingredienslistan" title="Kopiera ingredienslistan">
+                            aria-label="Copy the ingredient list" title="Copy the ingredient list">
                         <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <rect x="8.5" y="8.5" width="11" height="12" rx="2"/>
                             <path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
@@ -108,18 +113,18 @@
                 <div class="recipe-controls">
                     <div class="control portions-control" th:if="${data.recipe.metadata.getServings()}"
                          th:attr="data-servings=${data.recipe.metadata.getServings()}">
-                        <span class="control-label">Portioner</span>
-                        <button type="button" class="stepper-btn" data-step="-1" aria-label="Färre portioner">−</button>
+                        <span class="control-label" data-i18n="portions">Servings</span>
+                        <button type="button" class="stepper-btn" data-step="-1" aria-label="Fewer servings" data-i18n-label="fewerPortions">−</button>
                         <span class="portions-value" aria-live="polite">1</span>
-                        <button type="button" class="stepper-btn" data-step="1" aria-label="Fler portioner">+</button>
-                        <button type="button" class="reset-btn" data-reset aria-label="Återställ portioner" title="Återställ portioner">↺</button>
+                        <button type="button" class="stepper-btn" data-step="1" aria-label="More servings" data-i18n-label="morePortions">+</button>
+                        <button type="button" class="reset-btn" data-reset aria-label="Reset servings" title="Reset servings" data-i18n-label="resetPortions">↺</button>
                     </div>
                     <div class="control unit-control">
-                        <label class="control-label" for="unitSelect">Visa mängd i</label>
+                        <label class="control-label" for="unitSelect" data-i18n="showAmountIn">Show amounts in</label>
                         <select id="unitSelect">
-                            <option value="original">Som receptet</option>
-                            <option value="gram">Gram (våg)</option>
-                            <option value="ml">Milliliter</option>
+                            <option value="original" data-i18n="asRecipe">As the recipe</option>
+                            <option value="gram" data-i18n="grams">Grams (scale)</option>
+                            <option value="ml" data-i18n="millilitres">Millilitres</option>
                         </select>
                     </div>
                 </div>
@@ -142,11 +147,11 @@
 
             <section class="recipe-instructions" aria-labelledby="instructionsTitle">
                 <div class="section-title-row">
-                    <h2 id="instructionsTitle">Instruktioner</h2>
-                    <button type="button" class="text-btn" id="resetProgress" hidden>Börja om</button>
+                    <h2 id="instructionsTitle" data-i18n="instructions">Instructions</h2>
+                    <button type="button" class="text-btn" id="resetProgress" data-i18n="startOver" hidden>Start over</button>
                 </div>
 
-                <div class="actions" th:attr="data-recipe=${data.recipe.metadata.name}">
+                <div class="actions" th:attr="data-recipe=${data.progressKey}">
                     <div th:each="action : ${data.recipe.actions}" th:class="${data.getActionClass(action)}">
                         <th:block th:if="${data.isNumberedAction(action)}">
                             <button type="button" class="step-number" aria-pressed="false">
@@ -160,8 +165,90 @@
                 </div>
             </section>
         </div>
+        </article>
     </div>
+    <script src="settings.js"></script>
     <script th:inline="none">
+        // Language. The page holds the recipe in every language it is written in; keep the
+        // one the reader chose (English unless they picked otherwise) and remove the others,
+        // so every script below works on a single copy. Changing language reloads the page.
+        var LANG_KEY = 'recipeLang';
+        var LANGUAGES = ['en', 'sv'];
+
+        var STRINGS = {
+            en: {
+                recipes: 'Recipes', prepTime: 'Time:', tip: 'Tip:', ingredients: 'Ingredients', instructions: 'Instructions',
+                portions: 'Servings', fewerPortions: 'Fewer servings', morePortions: 'More servings', resetPortions: 'Reset servings',
+                showAmountIn: 'Show amounts in', asRecipe: 'As the recipe', grams: 'Grams (scale)', millilitres: 'Millilitres',
+                startOver: 'Start over',
+                step: 'Step', stepDone: ', done. Press to undo', stepTodo: '. Press to mark as done',
+                ingredient: 'ingredient', ingredientDone: ', ticked off. Press to undo', ingredientTodo: '. Press to tick off',
+                favoriteAdd: 'Save as favourite', favoriteRemove: 'Remove from favourites',
+                share: 'Share the recipe', linkCopied: 'Link copied', linkFailed: 'Could not copy the link',
+                copyIngredients: 'Copy the ingredient list', ingredientsCopied: 'Ingredient list copied', copyFailed: 'Could not copy',
+                notInLanguage: 'This recipe is not available in English.'
+            },
+            sv: {
+                recipes: 'Recept', prepTime: 'Tillagningstid:', tip: 'Tips:', ingredients: 'Ingredienser', instructions: 'Instruktioner',
+                portions: 'Portioner', fewerPortions: 'Färre portioner', morePortions: 'Fler portioner', resetPortions: 'Återställ portioner',
+                showAmountIn: 'Visa mängd i', asRecipe: 'Som receptet', grams: 'Gram (våg)', millilitres: 'Milliliter',
+                startOver: 'Börja om',
+                step: 'Steg', stepDone: ', klart. Tryck för att ångra', stepTodo: '. Tryck för att markera som klart',
+                ingredient: 'ingrediens', ingredientDone: ', avbockad. Tryck för att ångra', ingredientTodo: '. Tryck för att bocka av',
+                favoriteAdd: 'Spara som favorit', favoriteRemove: 'Ta bort från favoriter',
+                share: 'Dela receptet', linkCopied: 'Länken kopierad', linkFailed: 'Kunde inte kopiera länken',
+                copyIngredients: 'Kopiera ingredienslistan', ingredientsCopied: 'Ingredienslistan kopierad', copyFailed: 'Kunde inte kopiera',
+                notInLanguage: 'Det här receptet finns inte på svenska.'
+            }
+        };
+
+        // The language the reader chose for the interface...
+        var uiLang = 'en';
+        try {
+            var storedLang = localStorage.getItem(LANG_KEY);
+            if (LANGUAGES.indexOf(storedLang) !== -1) uiLang = storedLang;
+        } catch (e) { /* storage unavailable, keep the default */ }
+
+        // ...and the language this recipe is shown in: the same, unless the recipe is not
+        // written in it, in which case its own first language.
+        var contentLang = uiLang;
+
+        function T(key) {
+            return (STRINGS[uiLang] && STRINGS[uiLang][key]) || STRINGS.en[key] || key;
+        }
+
+        (function () {
+            var versions = Array.prototype.slice.call(document.querySelectorAll('.recipe-lang'));
+            var chosen = versions.filter(function (version) {
+                return version.getAttribute('data-lang') === uiLang;
+            })[0] || versions[0];
+
+            versions.forEach(function (version) {
+                if (version !== chosen && version.parentNode) version.parentNode.removeChild(version);
+            });
+
+            if (chosen) {
+                contentLang = chosen.getAttribute('data-lang') || uiLang;
+                document.title = chosen.getAttribute('data-name') || document.title;
+            }
+            document.documentElement.lang = uiLang;
+
+            Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+                el.textContent = T(el.getAttribute('data-i18n'));
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-label]'), function (el) {
+                var text = T(el.getAttribute('data-i18n-label'));
+                el.setAttribute('aria-label', text);
+                if (el.hasAttribute('title')) el.setAttribute('title', text);
+            });
+
+            // The language is chosen under Settings in the menu (settings.js). A recipe page
+            // is built for one language at load, so a change reloads it.
+            window.addEventListener('recipelangchange', function () {
+                location.reload();
+            });
+        })();
+
         // Tick off steps and ingredients while cooking (persisted per recipe). Only the
         // number / ring on the left toggles, so the text itself can be scrolled, selected
         // and tapped without marking anything by accident.
@@ -237,15 +324,15 @@
                 '.step-number',
                 function (row, button, done) {
                     var number = button.textContent.replace(/\s+/g, '');
-                    return 'Steg ' + number + (done ? ', klart. Tryck för att ångra' : '. Tryck för att markera som klart');
+                    return T('step') + ' ' + number + (done ? T('stepDone') : T('stepTodo'));
                 });
 
             track('recipe-ingredients:' + recipeName,
                 Array.prototype.slice.call(document.querySelectorAll('ul.ingredients .ingredient')),
                 '.ingredient-check',
                 function (row, button, done) {
-                    var name = row.getAttribute('data-desc') || 'ingrediens';
-                    return name + (done ? ', avbockad. Tryck för att ångra' : '. Tryck för att bocka av');
+                    var name = row.getAttribute('data-desc') || T('ingredient');
+                    return name + (done ? T('ingredientDone') : T('ingredientTodo'));
                 });
 
             if (resetButton) {
@@ -290,7 +377,7 @@
 
             function paint() {
                 var isFavorite = favorites.indexOf(url) !== -1;
-                var label = isFavorite ? 'Ta bort från favoriter' : 'Spara som favorit';
+                var label = isFavorite ? T('favoriteRemove') : T('favoriteAdd');
                 button.textContent = isFavorite ? '★' : '☆';
                 button.classList.toggle('active', isFavorite);
                 button.setAttribute('aria-pressed', isFavorite ? 'true' : 'false');
@@ -341,7 +428,9 @@
             var status = document.getElementById('shareRecipeStatus');
             if (!button) return;
 
-            var LABEL = 'Dela receptet';
+            var LABEL = T('share');
+            button.setAttribute('title', LABEL);
+            button.setAttribute('aria-label', LABEL);
             var resetTimer = null;
 
             function recipeUrl() {
@@ -374,7 +463,7 @@
             }
 
             function feedback(copied) {
-                var message = copied ? 'Länken kopierad' : 'Kunde inte kopiera länken';
+                var message = copied ? T('linkCopied') : T('linkFailed');
                 button.classList.toggle('copied', copied);
                 button.classList.toggle('failed', !copied);
                 button.setAttribute('title', message);
@@ -427,7 +516,9 @@
             var list = document.querySelector('ul.ingredients');
             if (!button || !list) return;
 
-            var LABEL = 'Kopiera ingredienslistan';
+            var LABEL = T('copyIngredients');
+            button.setAttribute('title', LABEL);
+            button.setAttribute('aria-label', LABEL);
             var resetTimer = null;
 
             function ingredientText() {
@@ -480,7 +571,7 @@
             }
 
             function feedback(copied) {
-                var message = copied ? 'Ingredienslistan kopierad' : 'Kunde inte kopiera';
+                var message = copied ? T('ingredientsCopied') : T('copyFailed');
                 button.classList.toggle('copied', copied);
                 button.classList.toggle('failed', !copied);
                 button.setAttribute('title', message);
@@ -552,28 +643,40 @@
             var items = Array.prototype.slice.call(list.querySelectorAll('.ingredient'));
             if (!items.length) return;
 
-            // Unit metadata mirroring the server-side Swedish translator.
-            // ml: volume per 1 unit; g: grams per 1 unit; one/many: singular/plural name.
-            var UNITS = {
-                TABLESPOON:  { ml: 15,   one: 'matsked',     many: 'matskedar' },
-                TEASPOON:    { ml: 5,    one: 'tesked',      many: 'teskedar' },
-                LITRE:       { ml: 1000, one: 'liter',       many: 'liter' },
-                MILLILITRE:  { ml: 1,    one: 'milliliter',  many: 'milliliter' },
-                DECILITRE:   { ml: 100,  one: 'deciliter',   many: 'deciliter' },
-                CENTILITRE:  { ml: 10,   one: 'centiliter',  many: 'centiliter' },
-                CUPS:        { ml: 250,  one: 'kopp',        many: 'koppar' },
-                PINCH:       { ml: 0.3,  one: 'kryddmått',   many: 'kryddmått' },
-                GRAM:        { g: 1,     one: 'gram',        many: 'gram' },
-                KILOGRAM:    { g: 1000,  one: 'kilogram',    many: 'kilogram' },
-                QUANTITY:    { one: 'st',     many: 'st' },
-                PIECE:       { one: 'bit',    many: 'bitar' },
-                CLOVE:       { one: 'klyfta', many: 'klyftor' },
-                CAN:         { one: 'burk',   many: 'burkar' },
-                JAR:         { one: 'burk',   many: 'burkar' },
-                PACKET:      { one: 'paket',  many: 'paket' },
-                DASH:        { one: 'nypa',   many: 'droppar' },
-                BOTTLE:      { one: 'flaska', many: 'flaskor' }
+            // Unit metadata mirroring the server-side unit translators, in the language the
+            // recipe is shown in. ml: volume per 1 unit; g: grams per 1 unit; one/many:
+            // singular/plural name (an empty name is a plain count: "2 eggs").
+            var UNIT_SIZES = {
+                TABLESPOON: { ml: 15 }, TEASPOON: { ml: 5 }, LITRE: { ml: 1000 }, MILLILITRE: { ml: 1 },
+                DECILITRE: { ml: 100 }, CENTILITRE: { ml: 10 }, CUPS: { ml: 250 }, PINCH: { ml: 0.3 },
+                GRAM: { g: 1 }, KILOGRAM: { g: 1000 }
             };
+            var UNIT_NAMES = {
+                sv: {
+                    TABLESPOON: ['matsked', 'matskedar'], TEASPOON: ['tesked', 'teskedar'], LITRE: ['liter', 'liter'],
+                    MILLILITRE: ['milliliter', 'milliliter'], DECILITRE: ['deciliter', 'deciliter'],
+                    CENTILITRE: ['centiliter', 'centiliter'], CUPS: ['kopp', 'koppar'], PINCH: ['kryddmått', 'kryddmått'],
+                    GRAM: ['gram', 'gram'], KILOGRAM: ['kilogram', 'kilogram'], QUANTITY: ['st', 'st'], PIECE: ['bit', 'bitar'],
+                    CLOVE: ['klyfta', 'klyftor'], CAN: ['burk', 'burkar'], JAR: ['burk', 'burkar'], PACKET: ['paket', 'paket'],
+                    DASH: ['nypa', 'droppar'], BOTTLE: ['flaska', 'flaskor']
+                },
+                en: {
+                    TABLESPOON: ['tbsp', 'tbsp'], TEASPOON: ['tsp', 'tsp'], LITRE: ['l', 'l'], MILLILITRE: ['ml', 'ml'],
+                    DECILITRE: ['dl', 'dl'], CENTILITRE: ['cl', 'cl'], CUPS: ['cup', 'cups'], PINCH: ['pinch', 'pinches'],
+                    GRAM: ['g', 'g'], KILOGRAM: ['kg', 'kg'], QUANTITY: ['', ''], PIECE: ['piece', 'pieces'],
+                    CLOVE: ['clove', 'cloves'], CAN: ['can', 'cans'], JAR: ['jar', 'jars'], PACKET: ['packet', 'packets'],
+                    DASH: ['dash', 'dashes'], BOTTLE: ['bottle', 'bottles']
+                }
+            };
+            var NAMES = UNIT_NAMES[contentLang] || UNIT_NAMES.en;
+            var UNITS = {};
+            Object.keys(NAMES).forEach(function (key) {
+                var size = UNIT_SIZES[key] || {};
+                UNITS[key] = { ml: size.ml, g: size.g, one: NAMES[key][0], many: NAMES[key][1] };
+            });
+            // What a converted amount is labelled with.
+            var GRAM_LABEL = contentLang === 'sv' ? 'gram' : 'g';
+            var ML_LABEL = contentLang === 'sv' ? 'milliliter' : 'ml';
 
             // Approximate weight of common (baking) ingredients, grams per decilitre.
             var DENSITY = {
@@ -582,7 +685,14 @@
                 'maizena': 60, 'mjöl': 60, 'havregryn': 35, 'kokosflingor': 35, 'kokos': 35,
                 'ströbröd': 45, 'kakao': 40, 'bakpulver': 90, 'salt': 120,
                 'smör': 90, 'margarin': 90, 'olja': 92, 'grädde': 100, 'mjölk': 103, 'filmjölk': 103,
-                'vatten': 100, 'vinäger': 100, 'honung': 140, 'sirap': 140, 'russin': 65, 'mandel': 60
+                'vatten': 100, 'vinäger': 100, 'honung': 140, 'sirap': 140, 'russin': 65, 'mandel': 60,
+                // The same ingredients as an English recipe writes them.
+                'icing sugar': 60, 'powdered sugar': 60, 'confectioners': 60, 'brown sugar': 85, 'vanilla sugar': 85, 'sugar': 85,
+                'rye flour': 55, 'spelt flour': 55, 'almond flour': 45, 'potato starch': 80, 'potato flour': 80,
+                'cornstarch': 60, 'cornflour': 60, 'flour': 60, 'rolled oats': 35, 'oats': 35, 'desiccated coconut': 35,
+                'coconut flakes': 35, 'breadcrumbs': 45, 'cocoa': 40, 'baking powder': 90,
+                'butter': 90, 'margarine': 90, 'oil': 92, 'cream': 100, 'milk': 103,
+                'water': 100, 'vinegar': 100, 'honey': 140, 'syrup': 140, 'raisins': 65, 'almonds': 60
             };
             // Longest keys first so "strösocker" wins over "socker".
             var DENSITY_KEYS = Object.keys(DENSITY).sort(function (a, b) { return b.length - a.length; });
@@ -598,12 +708,14 @@
             }
 
             function fmt(n) {
-                // Swedish decimal comma, matching the amounts written into the steps.
+                // Decimal comma in Swedish and decimal point in English, matching the amounts
+                // written into the steps.
+                var mark = contentLang === 'sv' ? ',' : '.';
                 var r = Math.round(n * 100) / 100;
                 if (r === 0) return '0';
                 if (Math.round(r) === r) return String(Math.round(r));
-                if (Math.round(r * 10) / 10 === r) return String(Math.round(r * 10) / 10).replace('.', ',');
-                return r.toFixed(2).replace('.', ',');
+                if (Math.round(r * 10) / 10 === r) return String(Math.round(r * 10) / 10).replace('.', mark);
+                return r.toFixed(2).replace('.', mark);
             }
 
             function name(unitKey, amount) {
@@ -612,28 +724,30 @@
                 return (amount >= 2) ? u.many : u.one;
             }
 
-            // Returns the display string for one ingredient given scale factor and target mode.
+            // The amount of one ingredient as text, given scale factor and target mode, and
+            // whether it could be converted to that mode.
             function render(qty, unitKey, desc, scale, mode) {
                 var amount = qty * scale;
                 var u = UNITS[unitKey] || {};
 
                 if (mode === 'gram') {
-                    if (u.g != null) return fmt(amount * u.g) + ' gram';
+                    if (u.g != null) return { text: fmt(amount * u.g) + ' ' + GRAM_LABEL, converted: true };
                     if (u.ml != null) {
                         var dens = densityFor(desc);
-                        if (dens != null) return fmt(amount * u.ml / 100 * dens) + ' gram';
+                        if (dens != null) return { text: fmt(amount * u.ml / 100 * dens) + ' ' + GRAM_LABEL, converted: true };
                     }
                 } else if (mode === 'ml') {
-                    if (u.ml != null) return fmt(amount * u.ml) + ' milliliter';
+                    if (u.ml != null) return { text: fmt(amount * u.ml) + ' ' + ML_LABEL, converted: true };
                     if (u.g != null) {
                         var dens2 = densityFor(desc);
-                        if (dens2 != null) return fmt(amount * u.g / dens2 * 100) + ' milliliter';
+                        if (dens2 != null) return { text: fmt(amount * u.g / dens2 * 100) + ' ' + ML_LABEL, converted: true };
                     }
                 }
 
                 // 'original', or a conversion that isn't possible for this ingredient.
-                if (amount === 0) return name(unitKey, amount);
-                return fmt(amount) + ' ' + name(unitKey, amount);
+                var unitName = name(unitKey, amount);
+                if (amount === 0) return { text: unitName, converted: false };
+                return { text: unitName ? fmt(amount) + ' ' + unitName : fmt(amount), converted: false };
             }
 
             function apply() {
@@ -644,13 +758,11 @@
                     var span = li.querySelector('.quantity');
                     if (!span || isNaN(qty)) return;
 
-                    var text = render(qty, unitKey, desc, state.scale, state.mode);
-                    span.textContent = text;
+                    var result = render(qty, unitKey, desc, state.scale, state.mode);
+                    span.textContent = result.text;
 
                     // Flag amounts that could not be converted to the chosen unit.
-                    var wanted = (state.mode !== 'original');
-                    var converted = wanted && (text.indexOf(state.mode === 'gram' ? 'gram' : 'milliliter') !== -1);
-                    li.classList.toggle('not-converted', wanted && !converted);
+                    li.classList.toggle('not-converted', state.mode !== 'original' && !result.converted);
                 });
             }
 

@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/-2019-12-22_Venison%2C_beef_and_lamb_Yule_Pie_with_onions%2C_herbs_and_mushrooms_topped_with_short_crust_pastry.JPG/960px--2019-12-22_Venison%2C_beef_and_lamb_Yule_Pie_with_onions%2C_herbs_and_mushrooms_topped_with_short_crust_pastry.JPG
   description: From https://www.godare.se/recept/a/76WGEw/kottfarspaj 
   types: [Main,Pie]
+  languages: [sv, en]
   estimatedPrepTime: 60 mins
   servings: 6
 
@@ -36,3 +37,38 @@ actions:
  - free_text Smaka av med 1 nypa salt och peppar. 
  - free_text Häll köttfärsfyllningen i pajskalet och strö över 2 dl riven ost. 
  - free_text Sätt in i ugnen i cirka 30-40 minuter.
+
+translations:
+  en:
+    name: Minced beef pie
+    description: From https://www.godare.se/recept/a/76WGEw/kottfarspaj
+    estimatedPrepTime: 60 min
+    servings: 6
+    ingredients:
+     - 150 g butter + 2 tbsp butter
+     - 3 dl plain flour
+     - 2 tbsp water
+     - 1 u onion, large
+     - 2 u garlic cloves
+     - 400 g beef mince, or mixed beef and pork mince
+     - 2 tbsp tomato purée
+     - 1 u beef stock cube
+     - 2 tbsp plain flour
+     - 2.5 dl water
+     - 1 dash salt and black pepper
+     - 2 dl grated cheese
+    actions:
+     - free_text Heat the oven to 200 °C.
+     - free_text Rub together 150 g butter, 3 dl plain flour and 2 tbsp water into a smooth shortcrust pastry.
+     - free_text Line a pie dish with the pastry and prick the base with a fork.
+     - free_text Blind bake the pastry for about 10 minutes.
+     - free_text Peel and finely chop 1 u onion and 2 u garlic cloves.
+     - free_text Fry the onion in butter over a medium heat until soft, then set aside.
+     - free_text Melt 2 tbsp butter in a frying pan and brown 400 g beef mince, a little at a time, until it is all cooked through.
+     - free_text Return the fried onion to the pan and mix well.
+     - free_text Add 2 tbsp tomato purée and fry for about 1 minute.
+     - free_text Crumble in 1 u stock cube. Dust over 2 tbsp plain flour and pour in 2.5 dl water.
+     - free_text Leave to simmer for 5 minutes.
+     - free_text Season with 1 dash salt and pepper.
+     - free_text Pour the mince filling into the pastry case and sprinkle over 2 dl grated cheese.
+     - free_text Put in the oven for about 30-40 minutes.

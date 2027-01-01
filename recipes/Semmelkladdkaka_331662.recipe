@@ -4,6 +4,7 @@ metadata:
     - images/semmelkladdkaka.jpg
   description:
   types: [Dessert]
+  languages: [sv, en]
 
 ingredients:
  - 2.5 dl mjöl
@@ -21,3 +22,22 @@ actions:
  - free_text Häll över i en form med avtagbar kant (smörad och mandelspån alt. klädd med bakpapper i botten).
  - free_text In i ugnen 180 C ca 20-22 minuter.
  - free_text Låt kallna. Serveras kylskåpskall med vispad grädde.
+
+translations:
+  en:
+    name: Semla sticky cake (semmelkladdkaka)
+    ingredients:
+     - 2.5 dl flour
+     - 2.75 dl sugar
+     - 0.5 tbsp vanilla sugar
+     - 0.5 tsp salt
+     - 0.5 tbsp freshly crushed cardamom
+     - 150 g melted butter
+     - 3 u eggs
+     - 100 g almond paste, coarsely grated
+    actions:
+     - free_text Mix the dry ingredients thoroughly (2.5 dl flour, 2.75 dl sugar, 0.5 tbsp vanilla sugar, 0.5 tsp salt and 0.5 tbsp cardamom).
+     - free_text Add 150 g melted butter, 3 eggs and 100 g almond paste and stir to a batter.
+     - free_text Pour into a springform tin (buttered and coated with flaked almonds, or lined with baking paper on the base).
+     - free_text Into the oven at 180 °C for about 20-22 minutes.
+     - free_text Leave to cool. Serve fridge-cold with whipped cream.

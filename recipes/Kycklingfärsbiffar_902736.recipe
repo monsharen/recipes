@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/zp1acaF_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://fredriksfika.allas.se/fredriks-middagstips/kycklingfarsbiffar/ 
   types: [Main]
+  languages: [sv, en]
 
 ingredients:
  - 500 g kycklingfärs
@@ -21,3 +22,23 @@ actions:
  - free_text Blanda sist i 500 g kycklingfärs och blanda väl. Smeten ska vara lite lös.
  - free_text Värm en stekpanna till medelvarmt.
  - free_text Klicka ut smeten och forma till biffar med baksidan på en sked som du doppar i vatten mellan varven. Stek 3-4 minuter per sida tills de är genomstekta.
+
+translations:
+  en:
+    name: Chicken mince patties
+    description: From https://fredriksfika.allas.se/fredriks-middagstips/kycklingfarsbiffar/
+    ingredients:
+     - 500 g chicken mince
+     - 0.5 dl rolled oats
+     - 0.5 dl milk
+     - 1 u egg
+     - 0.5 u lemon, juice and zest
+     - 0.5 tsp dried thyme
+     - 0.5 tsp salt
+     - 1 pinch black pepper
+    actions:
+     - free_text Mix 0.5 dl rolled oats, 0.5 dl milk and 1 u egg in a bowl and leave to swell for 5 minutes.
+     - free_text Mix in the juice and zest of 0.5 u lemon, 0.5 tsp dried thyme, 0.5 tsp salt and 1 pinch black pepper.
+     - free_text Finally add 500 g chicken mince and mix well. The mixture should be a little loose.
+     - free_text Heat a frying pan to medium heat.
+     - free_text Spoon out the mixture and shape into patties with the back of a spoon that you dip in water between each one. Fry for 3-4 minutes per side until cooked through.

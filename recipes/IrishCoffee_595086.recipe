@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Irish_Coffee_1.jpg/960px-Irish_Coffee_1.jpg
   description: From
   types: [Drink]
+  languages: [sv, en]
 
 ingredients:
  - 2 dl kaffe
@@ -16,3 +17,18 @@ actions:
  - free_text Blanda 4 cl whiskey och 2 tsk farinsocker i ett glas som tål värme.
  - free_text Häll i de 2 dl kaffe, blanda och klicka försiktigt på grädden så att den bildar ett lock ovanpå kaffet.
  - free_text Pudra eventuellt över lite kanel.
+
+translations:
+  en:
+    name: Irish Coffee
+    description: From
+    ingredients:
+     - 2 dl coffee
+     - 3 tbsp cream
+     - 4 cl whiskey
+     - 2 tsp soft brown sugar
+    actions:
+     - free_text Brew 2 dl coffee and lightly whip 3 tbsp cream.
+     - free_text Mix 4 cl whiskey and 2 tsp soft brown sugar in a heatproof glass.
+     - free_text Pour in the 2 dl coffee, stir and carefully spoon the cream on top so that it forms a lid over the coffee.
+     - free_text Dust with a little cinnamon if you like.

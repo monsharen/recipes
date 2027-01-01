@@ -4,6 +4,7 @@ metadata:
     - https://drinkoteket.se/wp-content/uploads/campari-sour.jpg
   description: From https://drinkoteket.se/recept/campari-sour/ 
   types: [Drink]
+  languages: [sv, en]
   estimatedPrepTime: 5 min
   servings: 1 drink
 
@@ -20,3 +21,22 @@ actions:
  - free_text Fyll shakern med is och skaka drinken kall.
  - free_text Sila upp drinken i ett glas.
  - free_text Garnera med apelsin, citron eller ett maraschinokörsbär.
+
+translations:
+  en:
+    name: Campari Sour
+    description: From https://drinkoteket.se/recept/campari-sour/
+    estimatedPrepTime: 5 min
+    servings: 1 drink
+    ingredients:
+     - 5 cl Campari
+     - 2.5 cl lemon juice
+     - 1 cl orange juice
+     - 1.5 cl sugar syrup
+     - 2 cl egg white
+    actions:
+     - free_text Pour 5 cl Campari, 2.5 cl lemon juice, 1 cl orange juice, 1.5 cl sugar syrup and 2 cl egg white into a shaker.
+     - free_text Shake the drink without ice so that the egg white froths up.
+     - free_text Fill the shaker with ice and shake the drink until cold.
+     - free_text Strain the drink into a glass.
+     - free_text Garnish with orange, lemon or a maraschino cherry.

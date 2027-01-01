@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/AHjtN01.png
   description: From https://www.google.com 
   types: [Main]
+  languages: [sv, en]
   estimatedPrepTime: 2 h
   servings: 6
 
@@ -36,3 +37,38 @@ actions:
  - free_text Skala och skiva 4 st potatisar i kuber.
  - free_text Lägg i potatisen och de större paprikabitarna och sjud i ytterligare 30 minuter.
  - free_text Smaka av med salt och svartpeppar.
+
+translations:
+  en:
+    name: Goulash
+    description: From https://www.google.com
+    estimatedPrepTime: 2 h
+    servings: 6
+    ingredients:
+     - 700 g boneless beef such as chuck or shoulder
+     - 3 u onions
+     - 4 u garlic cloves
+     - 3 u celery sticks
+     - 3 u celeriac (parsnip)
+     - 1 u fresh chilli
+     - 2 tsp caraway seeds
+     - 1.5 tbsp paprika
+     - 2 tbsp tomato purée
+     - 600 ml stock
+     - 400 g chopped tomatoes
+     - 5 u red peppers
+     - 4 u potatoes
+     - 1 u olive oil for frying
+     - 1 u salt
+     - 1 u black pepper
+     - 2 u bay leaves
+    actions:
+     - free_text Cut 700 g beef into <b>3 cm</b> cubes.
+     - free_text Roughly chop 3 onions, 4 garlic cloves, 3 celery sticks, 3 celeriac and 1 fresh chilli (keep the seeds if you want an extra hot stew).
+     - free_text Fry everything together with the pieces of meat in olive oil in a heavy-based casserole.
+     - free_text Once the meat has browned and the onion has softened, add 2 tsp caraway seeds, 2 bay leaves, 1.5 tbsp paprika and 2 tbsp tomato purée, then dilute with 600 ml stock and 400 g chopped tomatoes.
+     - free_text Deseed 5 red peppers and cut half into small dice and half into slightly larger pieces.
+     - free_text Add the small dice to the casserole and let it all simmer, covered, for 1 hour.
+     - free_text Peel 4 potatoes and cut them into cubes.
+     - free_text Add the potatoes and the larger pieces of pepper and simmer for a further 30 minutes.
+     - free_text Season to taste with salt and black pepper.

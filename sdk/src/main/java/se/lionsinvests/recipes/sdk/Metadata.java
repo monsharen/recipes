@@ -16,6 +16,8 @@ public class Metadata {
     private String servings;
     private String estimatedPrepTime;
     private String language;
+    /** Languages the recipe is written in, the language of the main body first ("sv", "en"). */
+    private List<String> languages;
     private List<String> types;
     private List<String> images;
 }

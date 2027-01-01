@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/skoEzB2.png
   description: From https://www.dn.se/mat-dryck/recept/prinsesstarta-med-choklad-pistasch-kardemumma-och-hallon/ 
   types: [Dessert]
+  languages: [sv, en]
   estimatedPrepTime: 1 tim 30 min
   servings: 10 bitar
 
@@ -44,3 +45,46 @@ actions:
  - free_text Skär med en vass kniv längst ner runt hela tårtan och skjut in kanterna på marsipanen. 
  - free_text Hacka pistaschnötterna och strö dem över marsipantäcket.
  - free_text Låt tårtan stå kallt tills servering.
+
+translations:
+  en:
+    name: Princess cake (prinsesstårta) with chocolate, pistachio, cardamom and raspberries
+    description: From https://www.dn.se/mat-dryck/recept/prinsesstarta-med-choklad-pistasch-kardemumma-och-hallon/
+    estimatedPrepTime: 1 h 30 min
+    servings: 10 slices
+    ingredients:
+     - 4 u egg whites
+     - 4 u egg yolks
+     - 1 u egg
+     - 1.5 dl sugar
+     - 1.5 dl plain flour
+     - 1 tsp crushed cardamom
+     - 150 g dark chocolate
+     - 4 dl cream
+     - 300 g fresh or thawed raspberries
+     - 2 dl cream
+     - 250 g white marzipan and possibly 1 tsp icing sugar
+     - 1 u Chopped pistachios
+    actions:
+     - divider Make the sponge
+     - free_text Heat the oven to 200 °C
+     - free_text Whisk 4 egg yolks, 1 whole egg and 1.5 dl sugar in a separate bowl until the batter is light and airy.
+     - free_text Mix in 1.5 dl plain flour, then 1 tsp crushed cardamom.
+     - free_text Whisk the 4 egg whites to stiff peaks.
+     - free_text Fold the egg whites into the mixture and stir gently. Not too hard and not for too long.
+     - free_text Bake for 20 minutes in a greased, round tin (about 20 centimetres in diameter).
+     - free_text Turn out the cake and leave it to cool under a tea towel.
+     - divider Make the mousse
+     - free_text Melt 150 g dark chocolate over a bain-marie or in the microwave.
+     - free_text Heat 1.5 dl cream to 65 °C and mix in the chocolate. Leave the mixture to cool.
+     - free_text Whip 2.5 dl cream until stiff.
+     - free_text Mix the cooled chocolate cream into the stiffly whipped cream and keep it in the fridge until you are ready to use it.
+     - divider Assemble the cake
+     - free_text Cut the cooled cake in half so that you get two layers.
+     - free_text Cover the whole of the first layer with 150 g fresh or thawed raspberries.
+     - free_text Spread on a thick layer of chocolate mousse.
+     - free_text Put on the next layer and cover again with the remaining 150 g raspberries. Top with 2 dl fairly stiffly whipped cream.
+     - free_text Roll out 150 g marzipan, using icing sugar so that the marzipan does not stick to the table or rolling pin. Cover the whole cake with marzipan.
+     - free_text Cut with a sharp knife around the base of the whole cake and tuck in the edges of the marzipan.
+     - free_text Chop the pistachios and scatter them over the marzipan covering.
+     - free_text Keep the cake chilled until serving.

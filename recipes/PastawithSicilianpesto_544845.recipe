@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/m9ctrbW.png
   description: From  
   types: [Pasta,Main]
+  languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 4
 
@@ -25,3 +26,26 @@ actions:
  - free_text Rosta 1 vitlöksklyfta i stekpanna
  - free_text Blanda 50 g soltorkade tomater, 2 st färska tomater, 40 g basilika, 70 g olivolja, mandlarna, 0.5 handfull russin, vitlöken, 200 g ricotta och 40 g parmesan väl i en bunke.
  - free_text Smaka av med salt o peppar
+
+translations:
+  en:
+    name: Pasta with Sicilian pesto
+    estimatedPrepTime: 30 min
+    servings: 4
+    ingredients:
+     - 50 g sliced sundried tomatoes
+     - 2 u fresh tomatoes
+     - 40 g basil
+     - 70 g of extra virgin olive oil
+     - 1 u handful of toasted almonds
+     - 0.5 u handful of raisins
+     - 1 u clove of garlic
+     - 200 g ricotta
+     - 40 g parmesan cheese
+     - 400 g pasta Strozzapreti or similar
+    actions:
+     - free_text Bring the pasta water to the boil and cook 400 g pasta
+     - free_text Toast 1 handful of almonds in a frying pan
+     - free_text Toast 1 garlic clove in a frying pan
+     - free_text Mix 50 g sundried tomatoes, 2 u fresh tomatoes, 40 g basil, 70 g olive oil, the almonds, 0.5 handful of raisins, the garlic, 200 g ricotta and 40 g parmesan well in a bowl.
+     - free_text Season with salt and pepper

@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Julbord_sill.jpg/960px-Julbord_sill.jpg
   description: Från handskrivet familjerecept
   types: [Starter, Side]
+  languages: [sv, en]
   estimatedPrepTime: 30 min + 2 dygn
   servings: 6
 
@@ -31,3 +32,33 @@ actions:
  - divider Currysillröra
  - free_text Blanda 0.75 dl majonnäs, 1.5 dl gräddfil, 1 tsk curry, 0.5 dl hackad syltlök och 0.5 dl finskuren purjolök. Smaka av med salt och svartpeppar.
  - free_text Blanda sillen med majonnäsröran. Låt den vila ytterligare 1 dygn innan servering.
+
+translations:
+  en:
+    name: Charlotte's curry herring (currysill)
+    description: From a handwritten family recipe
+    estimatedPrepTime: 30 min + 2 days
+    servings: 6
+    ingredients:
+     - 0.5 dl spirit vinegar 12% (ättiksprit)
+     - 1.5 dl water
+     - 1.5 dl caster sugar
+     - 1 u bay leaf
+     - 5 u cloves
+     - 0.5 tbsp crushed allspice
+     - 1 can salted herring fillets for pickling (inläggningssill)
+     - 0.75 dl mayonnaise
+     - 1.5 dl soured cream (gräddfil)
+     - 1 tsp curry powder
+     - 0.5 dl chopped pickled pearl onions
+     - 0.5 dl finely sliced leek
+     - 1 u salt
+     - 1 u black pepper
+    actions:
+     - divider Pickling liquid
+     - free_text Mix 0.5 dl spirit vinegar 12%, 1.5 dl water, 1.5 dl caster sugar, 1 bay leaf, 5 cloves and 0.5 tbsp crushed allspice in a saucepan.
+     - free_text Bring the liquid to the boil so that the sugar dissolves. Leave to cool.
+     - free_text Leave the herring fillets from 1 can of pickling herring to steep in the pickling liquid for 24 hours. Then let them drain.
+     - divider Curry herring mixture
+     - free_text Mix 0.75 dl mayonnaise, 1.5 dl soured cream, 1 tsp curry powder, 0.5 dl chopped pickled pearl onions and 0.5 dl finely sliced leek. Season to taste with salt and black pepper.
+     - free_text Mix the herring with the mayonnaise mixture. Leave it to rest for another 24 hours before serving.

@@ -4,6 +4,7 @@ metadata:
     - images/kaldolmar.jpg
   description:
   types: [Main]
+  languages: [sv, en]
 
 ingredients:
  - divider Kål
@@ -46,3 +47,47 @@ actions:
  - free_text Lägg upp dolmarna på varma tallrikar och red av 4 dl sky med 2 msk mjöl och 0.5 dl vatten.
  - free_text Koka upp och smaka av med soja och grädde. Du har gjort en brunsås, bravo!
  - free_text Servera med 900 g kokt potatis och lingonsylt.
+
+translations:
+  en:
+    name: Swedish cabbage rolls (kåldolmar)
+    ingredients:
+     - divider Cabbage
+     - 1 u head of white cabbage
+     - 1 u water
+     - 1 tsp salt, per litre of cooking water
+     - divider Filling
+     - 3 dl rice, long-grain, cooked, cold
+     - 350 g pork mince
+     - 1.5 dl milk
+     - 2 tsp salt
+     - 2 pinch pepper
+     - divider Frying
+     - 2 tbsp margarine
+     - 3 tbsp golden syrup
+     - divider Gravy
+     - 4 dl pan juices
+     - 2 tbsp plain flour
+     - 0.5 dl water
+     - 1 u soy sauce
+     - 1 u cream
+     - 1 u stock
+     - divider To serve
+     - 900 g potatoes, boiled
+     - 1 u lingonberry jam
+    actions:
+     - divider Cabbage
+     - free_text Bring plenty of water to the boil and salt it, one teaspoon per litre.
+     - free_text Cut around the core of the cabbage so that the leaves can be loosened. Boil the cabbage with the core facing up. Loosen and lift out the leaves as they soften.
+     - free_text Leave the leaves to drain and cut away the coarse “leaf rib” – that makes the leaves easier to roll.
+     - divider Filling
+     - free_text Mix 3 dl cooked rice with 350 g pork mince, 1.5 dl milk, 2 tsp salt and 2 pinch pepper.
+     - free_text Put a heaped tablespoon of the fairly loose filling on a cabbage leaf, fold in the sides and roll up into a parcel. Repeat with the next leaf and carry on until you have as many as you want.
+     - divider Frying
+     - free_text Now it is time to fry. Heat a little fat (2 tbsp margarine) in a pan. Add a few rolls when the fat starts to brown; they should lie seam side down to begin with.
+     - free_text Drizzle over a little golden syrup (3 tbsp) and fry the rolls nicely golden brown all over. Move them to a saucepan or casserole with a lid.
+     - free_text Loosen the juices in the pan with a little water and pour this over the rolls. Finish cooking in the saucepan over a low heat for half an hour.
+     - divider Gravy
+     - free_text Lift the rolls onto warm plates and thicken 4 dl pan juices with 2 tbsp flour and 0.5 dl water.
+     - free_text Bring to the boil and season with soy sauce and cream. You have made a brown gravy, bravo!
+     - free_text Serve with 900 g boiled potatoes and lingonberry jam.

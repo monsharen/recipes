@@ -4,6 +4,7 @@ metadata:
     - https://receptfavoriter.se/sites/default/files/loksill_ver2_1200_8.jpg
   description: Från https://receptfavoriter.se/recept/loeksill.html
   types: [Starter, Side]
+  languages: [sv, en]
   estimatedPrepTime: 20 min + 5 tim
   servings: 4 portioner
 
@@ -30,3 +31,32 @@ actions:
  - free_text Varva sill och lök i en eller två glasburkar och häll över lagen.
  - free_text Låt sillen stå i kylen i minst 5 timmar, gärna 1-2 dygn för bästa smak.
  - free_text Löksillen håller flera veckor om den förvaras svalt.
+
+translations:
+  en:
+    name: Pickled herring with onion (löksill)
+    description: From https://receptfavoriter.se/recept/loeksill.html
+    estimatedPrepTime: 20 min + 5 h
+    servings: 4 servings
+    ingredients:
+     - 1 can salted herring fillets for pickling (inläggningssill), 420 grams
+     - 0.5 dl spirit vinegar 12% (ättiksprit)
+     - 1 dl sugar
+     - 1.5 dl water
+     - 0.5 tsp coarsely crushed white pepper
+     - 2 tsp coarsely crushed allspice
+     - 1 u bay leaf
+     - 5 u cloves
+     - 1 u red or yellow onion
+    actions:
+     - divider Pickling liquid
+     - free_text Measure 0.5 dl spirit vinegar 12%, 1 dl sugar and 1.5 dl water into a saucepan. Add 2 tsp coarsely crushed allspice, 0.5 tsp coarsely crushed white pepper, 1 u bay leaf and 5 u cloves and bring to the boil.
+     - free_text Stir so that the sugar dissolves.
+     - free_text Set the pickling liquid aside to cool down completely.
+     - divider The herring
+     - free_text Drain and rinse 1 can of salted herring fillets (420 grams).
+     - free_text Cut or snip the herring into suitable pieces - about a centimetre wide, say.
+     - free_text Peel and chop or shred 1 u red or yellow onion.
+     - free_text Layer herring and onion in one or two glass jars and pour over the liquid.
+     - free_text Leave the herring in the fridge for at least 5 hours, preferably 1-2 days for the best flavour.
+     - free_text The herring keeps for several weeks if stored somewhere cool.

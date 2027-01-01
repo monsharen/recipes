@@ -5,6 +5,7 @@ metadata:
   description: "Riviera Lemon Sorbet. Riviera-style sorbetto al limone — sharp, perfumed, and unapologetically lemony, built on a heavy zest infusion."
   notes: "Needs an ice cream machine. The juice goes in raw and cold at the end, never heated."
   types: [Dessert, Ice Cream]
+  languages: [en, sv]
   estimatedPrepTime: 30 min + 4 h
   servings: 6
 
@@ -30,3 +31,32 @@ actions:
  - free_text Refrigerate the base until completely cold, at least 120 minutes or overnight.
  - free_text Churn until soft-serve consistency, typically 20–25 minutes. It can be served straight from the machine.
  - free_text If not serving immediately, transfer to a chilled container, press parchment against the surface, and freeze until scoopable, about 120 minutes.
+
+translations:
+  sv:
+    name: Sorbetto al Limone Intenso
+    description: Citronsorbet från Rivieran. Sorbetto al limone i rivierastil – syrlig, doftande och ogenerat citronig, byggd på en kraftig infusion av citronskal.
+    notes: Kräver glassmaskin. Saften tillsätts rå och kall på slutet och värms aldrig.
+    estimatedPrepTime: 30 min + 4 tim
+    servings: 6
+    ingredients:
+     - 300 ml färskpressad citronsaft (ca 6-8 citroner)
+     - 230 g strösocker
+     - 400 ml vatten
+     - 5 st citroner, skalet (bara det gula skalet, inget av det vita)
+     - 0.1 tsk fint salt
+    actions:
+     - divider Gör basen
+     - free_text Skrubba citronerna i varmt vatten.
+     - free_text Riv skalet av alla 5 st citroner ner i en kastrull med ett fint rivjärn eller en skalare. Ta bara den gula ytan, inget av det vita.
+     - free_text Pressa så många citroner som behövs för att få 300 ml färskpressad citronsaft och ställ sedan saften i kylen.
+     - free_text Tillsätt 230 g strösocker och 400 ml vatten i kastrullen med skalet.
+     - free_text Värm på medelvärme under omrörning, bara tills sockret har löst sig — låt det inte sjuda.
+     - free_text Ta av från värmen, lägg på lock och låt dra i 30 minuter medan det svalnar.
+     - free_text Sila sockerlagen och tryck hårt på skalet för att pressa ur oljorna, släng sedan skalet. Sockerlagen ska dofta intensivt av citronskal.
+     - free_text När sockerlagen är rumstempererad eller svalare rör du ner den kalla saften och 0.1 tsk fint salt.
+     - free_text Smaka av och justera med mer socker eller en skvätt mer saft — den ska vara uppfriskande syrlig av citron och lite för söt när den är kall.
+     - divider Kyl, kör i glassmaskin och frys
+     - free_text Ställ basen i kylen tills den är helt kall, minst 120 minuter eller över natten.
+     - free_text Kör i glassmaskinen tills konsistensen är som mjukglass, oftast 20–25 minuter. Den kan serveras direkt ur maskinen.
+     - free_text Om den inte ska serveras direkt, för över till en kyld burk, tryck bakplåtspapper mot ytan och frys tills den går att skopa, ca 120 minuter.

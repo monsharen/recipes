@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/iEaZ9s6_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://www.juligen.se/ultimata-lussebullarna-med-fordeg/ 
   types: [Bread]
+  languages: [sv, en]
   estimatedPrepTime: 10 h
   servings: 30
 
@@ -50,3 +51,51 @@ actions:
  - free_text Grädda i ca 6-8 minuter i nedre delen av ugnen. Temperaturen kan skilja från ugn till ugn så håll gärna koll på bullarna.
  - free_text Pensla direkt med ägget uppvispat med vatten och en liten nypa salt. Ta bort bullarna från plåten så att de inte eftergräddas. Frys in så snart bullarna har kallnat.
  - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullar_galler.jpg
+
+translations:
+  en:
+    name: Saffron buns (lussebullar)
+    description: From https://www.juligen.se/ultimata-lussebullarna-med-fordeg/
+    estimatedPrepTime: 10 h
+    servings: 30
+    ingredients:
+     - 5 dl milk (for the pre-ferment)
+     - 1 g saffron (ground in a mortar with a little sugar and 1.5 tbsp rum or other spirit)
+     - 40 g fresh yeast (the blue kind, for ordinary doughs)
+     - 600 g strong white bread flour (or other good-quality wheat flour) (for the pre-ferment)
+     - 1 tbsp sugar or vanilla sugar
+     - 4 tbsp raisins
+     - 1 dl glögg (Swedish mulled wine)
+     - 400 g strong white bread flour (or other good-quality wheat flour)
+     - 200 g butter (at room temperature)
+     - 1 u egg (at room temperature)
+     - 200 g sugar
+     - 5 g salt (0.75-1 tsp)
+     - 1 u egg + 2 tbsp water and a dash of salt for brushing
+    actions:
+     - divider Day 1
+     - free_text Grind 1 g saffron in a mortar with a little sugar and leave it to steep in rum or cognac to dissolve it even more.
+     - free_text Stir 40 g yeast together with the saffron mixture, 1 tbsp vanilla sugar and 2 dl milk.
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullar_fordeg1.jpg
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullar_fordeg2.jpg
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullar_fordeg3.jpg
+     - free_text Add 3 dl milk and 600 g flour. Stir for a few minutes.
+     - free_text Leave to rise, preferably overnight in the fridge. Bear in mind that the dough expands, so use a fairly large bowl.
+     - free_text Take 200 g butter and 2 eggs out of the fridge so that they are at room temperature the next day.
+     - divider Day 2
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullsdeg_jasning.jpg, On day 2 the dough looks roughly like this
+     - free_text Bring 1 dl glögg to the boil, take it off the heat and add 4 tbsp raisins.
+     - free_text Work 200 g butter, 1 egg, 200 g sugar and 400 g flour (a little at a time) into the dough. The dough should feel sticky but come away from the sides reasonably well. You may not need all the flour.
+     - free_text Knead the dough for at least 20-30 minutes by hand or 15-20 minutes in a mixer. Run it more slowly at the start.
+     - free_text Add 5 g salt towards the end of the kneading.
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Glutentest.jpg, Do the gluten test to find out whether the dough is ready. See the video for instructions.
+     - youtube https://www.youtube.com/embed/0CFXLJpTPb0?si=bh60sx3nyH-UaYau
+     - free_text Leave the dough to rest for 30 minutes under cling film or a tea towel.
+     - free_text Set the oven to 220 °C, top and bottom heat.
+     - free_text Tip out onto a work surface, ideally using a dough scraper. Divide into pieces of about 60 grams. Shape into saffron buns (lussekatter).
+     - free_text Decorate with raisins, pressing them down a little so that they do not come loose when the buns grow in the oven.
+     - free_text Leave to rise, covered, for at least 1 hour until doubled in size. The rising time depends, among other things, on how warm the room is. Avoid draughts from windows and the like.
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussekatter_pa_plat.jpg
+     - free_text Bake for about 6-8 minutes in the lower part of the oven. The temperature can differ from oven to oven, so keep an eye on the buns.
+     - free_text Brush straight away with the egg beaten with water and a small dash of salt. Take the buns off the tray so that they do not carry on baking. Freeze as soon as the buns have cooled.
+     - image https://www.juligen.se/wp-content/uploads/2019/10/Lussebullar_galler.jpg

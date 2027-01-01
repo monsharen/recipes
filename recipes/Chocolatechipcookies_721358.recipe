@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chocolate_chip_cookies_fresh_from_the_oven%2C_July_2024.jpg/960px-Chocolate_chip_cookies_fresh_from_the_oven%2C_July_2024.jpg
   description: From https://fridasbakblogg.se/2017/03/31/amerikanska-chocolate-chip-cookies/ 
   types: [Cookies]
+  languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 20 st
 
@@ -27,3 +28,29 @@ actions:
  - free_text Rulla 10 stora bollar av kakdegen, drag sedan isär alla bollar så att de delar sig på mitten och lägg med den ojämna sidan uppåt på en plåt.
  - free_text Grädda kakorna mitt i ugnen i ca. 9-10 minuter, tag ut och lägg på resterande 1 dl chokladknappar.
  - free_text Låt svalna på plåten innan du flyttar dem.
+
+translations:
+  en:
+    name: Chocolate chip cookies
+    description: From https://fridasbakblogg.se/2017/03/31/amerikanska-chocolate-chip-cookies/
+    estimatedPrepTime: 30 min
+    servings: 20 pcs
+    ingredients:
+     - 200 g butter, at room temperature
+     - 1.5 dl caster sugar
+     - 1.5 dl soft brown sugar
+     - 1 tbsp vanilla sugar
+     - 1 u egg
+     - 1 u egg yolk
+     - 4 dl plain flour
+     - 1 tsp baking powder
+     - 0.5 tsp salt
+     - 3 dl chocolate chips
+    actions:
+     - free_text Start by setting the oven to 200 °C and lining a baking tray with baking parchment, then set it aside.
+     - free_text Beat 200 g room-temperature butter with 1.5 dl caster sugar, 1.5 dl soft brown sugar and 1 tbsp vanilla sugar until creamy. Add 1 egg and 1 egg yolk and stir until the mixture comes together.
+     - free_text Then work in 4 dl plain flour, 1 tsp baking powder and 0.5 tsp salt. Knead into a smooth cookie dough.
+     - free_text Add 2 dl of the chocolate chips (2/3 of 3 dl) and work them into the dough.
+     - free_text Roll the dough into 10 large balls, then pull each ball apart so that it splits in the middle and place the halves rough side up on a baking tray.
+     - free_text Bake the cookies in the middle of the oven for about 9-10 minutes, take them out and top with the remaining 1 dl chocolate chips.
+     - free_text Leave to cool on the tray before moving them.

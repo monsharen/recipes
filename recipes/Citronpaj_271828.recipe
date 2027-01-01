@@ -4,6 +4,7 @@ metadata:
     - images/citronpaj.jpg
   description:
   types: [Dessert, Pie]
+  languages: [sv, en]
 
 ingredients:
  - divider Botten
@@ -29,3 +30,30 @@ actions:
  - free_text 2 ägg som vispas lätt, blandas med 2 dl socker och saften av en stor citron (eller 2 små) och 75 g smält margarin (eller smör).
  - free_text Häll fyllningen på botten och fortsätt grädda i 12-15 minuter i samma temperatur.
  - free_text Servera med vispgrädde.
+
+translations:
+  en:
+    name: Lemon pie
+    ingredients:
+     - divider Base
+     - 1.5 dl plain flour
+     - 1.5 tbsp sugar
+     - 50 g butter or margarine, fridge-cold (I use margarine)
+     - 1.5 tbsp cold water
+     - divider Filling
+     - 2 u eggs
+     - 2 dl sugar
+     - 1 u large lemon or 2 small
+     - 75 g melted margarine (or butter)
+     - divider To serve
+     - 1 u whipped cream
+    actions:
+     - divider Base
+     - free_text First mix 1.5 dl flour, 1.5 tbsp sugar and 50 g fridge-cold margarine, e.g. with a fork (the margarine gets sticky when it warms up, e.g. from your fingers).
+     - free_text Then pour in 1.5 tbsp cold water and mix a little.
+     - free_text Shape into a ball and put it in the pie dish. Flatten it out there with your fingers and hand so that it covers the base + comes about 1 - 1.5 cm up the sides.
+     - free_text Bake at 200 °C for 15 minutes.
+     - divider Filling
+     - free_text Lightly whisk 2 eggs and mix with 2 dl sugar, the juice of one large lemon (or 2 small) and 75 g melted margarine (or butter).
+     - free_text Pour the filling onto the base and carry on baking for 12-15 minutes at the same temperature.
+     - free_text Serve with whipped cream.

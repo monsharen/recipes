@@ -4,6 +4,7 @@ metadata:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Melanzane_alla_parmigiana_finished.jpg/960px-Melanzane_alla_parmigiana_finished.jpg
   description: From https://www.insidetherustickitchen.com/parmigiana-di-melanzane-aubergine-parmigana/ 
   types: [Main]
+  languages: [en, sv]
   estimatedPrepTime: 2 h
   servings: 4 people
 
@@ -27,3 +28,29 @@ actions:
  - free_text Spoon a small amount of tomato sauce into the bottom of a baking dish and spread it around, this will stop the eggplant from sticking.
  - free_text Next add one layer of eggplant to the dish followed by a sprinkling of the 0.75 cups grated Parmigiano Reggiano, cubes of the 250 g mozzarella, a sprinkling of pepper and couple spoons of tomato sauce (save 1/3 of the sauce for the final layer). Continue with the next layer until you have one top layer left.
  - free_text For the top layer, spoon over the remaining tomato sauce and top with parmesan and mozzarella. Cover loosely with foil and bake for 20 minutes, remove the foil and bake for another 20 minutes until nice and golden and bubbling on top. Let it rest for 5 minutes before serving.
+
+translations:
+  sv:
+    name: Parmigiano di Melanzane (auberginegratäng med parmesan)
+    description: Från https://www.insidetherustickitchen.com/parmigiana-di-melanzane-aubergine-parmigana/
+    estimatedPrepTime: 2 tim
+    servings: 4 personer
+    ingredients:
+     - 2 st stora auberginer, cirka (700g/ 1.5 lbs)
+     - 700 g passerade tomater (passata), grov eller slät konsistens
+     - 1 st vit lök
+     - 1 st knippe basilika
+     - 250 g mozzarella, skuren i tärningar
+     - 0.75 kopp Parmigiano Reggiano, nyriven (70g)
+     - 0.5 msk olivolja
+     - 1 dl vetemjöl, att pudra med
+     - 1 dl solrosolja, till stekning (cirka 1/2 cup/125ml)
+     - 1 st salt och peppar, att krydda med
+    actions:
+     - free_text Skiva de 2 stora auberginerna (cirka 700 g) tunt och lägg dem i ett durkslag. Strö lite salt över dem och låt stå i 1 timme. Då dras överflödig vätska ur, vilket gör dem lättare att steka.
+     - free_text Gör under tiden den enkla tomatsåsen. Finhacka 1 vit lök och fräs i en panna med 0.5 msk olivolja tills den är genomskinlig och mjuk men inte har fått färg. Tillsätt 700 g passerade tomater (passata) och 1 litet knippe basilika som du river med händerna. Tillsätt 1 krm salt och peppar, rör om och låt sjuda försiktigt i 10-15 minuter. Ställ åt sidan.
+     - free_text Skölj aubergineskivorna i kallt vatten och torka dem torra med en kökshandduk eller hushållspapper. Pudra dem lätt med 1 dl vetemjöl, skaka av överflödet och stek dem sedan i 1 dl solrosolja några sekunder på varje sida. Låt rinna av på hushållspapper så att överflödig olja försvinner.
+     - free_text Värm ugnen till 180 °C/350 °F/gasugn läge 4. Jag använde en oval form på 11×8 tum, men en rektangulär eller fyrkantig form i ungefär samma storlek går också bra, t.ex. 10×8 tum.
+     - free_text Skeda lite tomatsås i botten av en ugnsform och bred ut den, så fastnar inte auberginen.
+     - free_text Lägg sedan ett lager aubergine i formen, följt av lite av den rivna Parmigiano Reggianon (0.75 kopp), tärningar av mozzarellan (250 g), lite peppar och ett par skedar tomatsås (spara 1/3 av såsen till det sista lagret). Fortsätt med nästa lager tills du har ett översta lager kvar.
+     - free_text Till det översta lagret skedar du över resten av tomatsåsen och toppar med parmesan och mozzarella. Täck löst med folie och grädda i 20 minuter, ta bort folien och grädda i ytterligare 20 minuter tills ytan är fint gyllene och bubblar. Låt vila i 5 minuter före servering.

@@ -4,6 +4,7 @@ metadata:
     - images/fisksoppa.jpg
   description:
   types: [Main, Soup]
+  languages: [sv, en]
 
 ingredients:
  - 1 st purjolök
@@ -32,3 +33,33 @@ actions:
  - free_text Häll i 3 dl grädde, 1 dl crème fraiche, 2 dl vatten och 1 paket saffran. Sjud i 15 minuter.
  - free_text Skär 400 g torskfilé och 300 g laxfilé i mindre bitar, ca 5 cm. Sjud i ca 7 min till fisken blivit fast.
  - free_text Tillsätt 300 g räkor, hetta upp snabbt och servera genast.
+
+translations:
+  en:
+    name: Fish soup with saffron
+    ingredients:
+     - 1 u leek
+     - 1 u onion
+     - 1 tbsp butter
+     - 1 u garlic clove
+     - 1 tsp tomato purée
+     - 1 tsp salt, or to taste
+     - 1 tsp thyme
+     - 1 tsp dried basil
+     - 2 dl dry white wine
+     - 2 u fish stock cubes
+     - 3 dl cooking cream
+     - 1 dl crème fraîche
+     - 2 dl water
+     - 1 packet saffron
+     - 400 g cod fillet
+     - 300 g salmon fillet
+     - 300 g fresh shell-on prawns
+    actions:
+     - free_text Rinse and shred 1 leek. Peel and chop 1 onion.
+     - free_text Gently fry the leek and onion in 1 tbsp butter in a frying pan until soft. Crush 1 garlic clove into the pan.
+     - free_text Mix in 1 tsp tomato purée, 1 tsp salt, 1 tsp thyme and 1 tsp basil. Fry briefly.
+     - free_text Add 2 dl wine and 2 stock cubes and boil for a couple of minutes.
+     - free_text Pour in 3 dl cream, 1 dl crème fraîche, 2 dl water and 1 packet saffron. Simmer for 15 minutes.
+     - free_text Cut 400 g cod fillet and 300 g salmon fillet into smaller pieces, about 5 cm. Simmer for about 7 min until the fish is firm.
+     - free_text Add 300 g prawns, heat through quickly and serve immediately.
