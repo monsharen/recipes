@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/BDsWfz4.png
   description: From https://recept.se/recept/oxfile-med-sherrysas-och-ostronskivling 
   types: [Sauce]
+  languages: [sv, en]
   estimatedPrepTime: 15 min
   servings: 4
 
@@ -23,3 +24,25 @@ actions:
  - free_text Tillsätt 1.5 dl sherry, 2 dl grädde, 1 msk kalvfond och koka ihop i 5 minuter.
  - free_text Tillsätt 2 dl grädde och koka ihop till en krämig sås. 
  - free_text Smaka av med 1 tsk soja, salt och peppar.
+
+translations:
+  en:
+    name: Sherry sauce
+    description: From https://recept.se/recept/oxfile-med-sherrysas-och-ostronskivling
+    estimatedPrepTime: 15 min
+    servings: 4
+    ingredients:
+     - 1 tbsp green peppercorns in brine
+     - 1 u shallot
+     - 2 tbsp butter
+     - 1 tsp tomato purée
+     - 1.5 dl sherry, e.g. Bristol Cream
+     - 4 dl whipping cream
+     - 1 tbsp veal stock concentrate
+     - 1 tsp Chinese soy sauce
+    actions:
+     - free_text Chop 1 tbsp green peppercorns, peel and chop 1 shallot, and sweat the shallot and peppercorns in 2 tbsp butter.
+     - free_text Add 1 tsp tomato purée and fry for one minute.
+     - free_text Add 1.5 dl sherry, 2 dl cream and 1 tbsp veal stock concentrate and boil to reduce for 5 minutes.
+     - free_text Add 2 dl cream and reduce to a creamy sauce.
+     - free_text Season to taste with 1 tsp soy sauce, salt and pepper.

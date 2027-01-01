@@ -4,6 +4,7 @@ metadata:
     - images/kycklingpate.jpg
   description:
   types: [Starter]
+  languages: [sv, en]
 
 ingredients:
  - 0.5 kg kycklinglever
@@ -27,3 +28,28 @@ actions:
  - free_text Salt o peppar efter smak.
  - divider Servering
  - free_text Servera med rostat bröd, rödlök, crème fraiche, pinjenötter och basilika.
+
+translations:
+  en:
+    name: Chicken liver pâté
+    ingredients:
+     - 0.5 kg chicken liver
+     - 1 u olive oil
+     - 1 can anchovies
+     - 1 can small capers, small jar
+     - 3 cloves garlic (3-4)
+     - 1 u pine nuts
+     - 1 u salt and pepper
+     - divider To serve
+     - 1 u toasted bread
+     - 1 u red onion
+     - 1 u crème fraîche
+     - 1 u pine nuts
+     - 1 u basil
+    actions:
+     - divider Cooking
+     - free_text Fry 0.5 kg chicken liver in olive oil.
+     - free_text Blend everything in a blender and add a little olive oil until the consistency is good.
+     - free_text Salt and pepper to taste.
+     - divider To serve
+     - free_text Serve with toasted bread, red onion, crème fraîche, pine nuts and basil.

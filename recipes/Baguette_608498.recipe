@@ -4,6 +4,7 @@ metadata:
     - https://overgarden.files.wordpress.com/2021/11/baguette4.jpg
   description: From https://overgarden.wordpress.com/2021/11/03/traditionell-fransk-baguette/ 
   types: [Bread]
+  languages: [sv, en]
   estimatedPrepTime: 12 h
   servings: 3 baguettes
 
@@ -23,3 +24,25 @@ actions:
  - free_text Rulla över baguetterna på bakplåten. Låt dem vila i två timmar.
  - free_text Skär djupa snitt i baguetterna.
  - free_text Grädda i 250 grader i 16 minuter eller tills de har önskvärd färg.
+
+translations:
+  en:
+    name: Baguette
+    description: From https://overgarden.wordpress.com/2021/11/03/traditionell-fransk-baguette/
+    estimatedPrepTime: 12 h
+    servings: 3 baguettes
+    ingredients:
+     - 9 dl flour, preferably strong white bread flour (Vetemjöl Special) or similar
+     - 4.5 dl water
+     - 4 g fresh yeast
+     - 2 tsp salt
+    actions:
+     - free_text Mix 9 dl flour and 4.5 dl water thoroughly in a bowl. The dough should be wet enough to stick to the bowl a little but still come away when you pull it from the side, so fairly loose.
+     - free_text Wait 1 hour.
+     - free_text Crumble 4 g fresh yeast into the dough. Knead the dough thoroughly.
+     - free_text Mix 2 tsp salt into the dough. Knead the dough thoroughly.
+     - free_text Leave to rise in the bowl in the fridge for more than 10 hours.
+     - free_text Divide the dough into three pieces and shape them by stretching them out into squares. Roll the squares up into baguettes.
+     - free_text Roll the baguettes over onto the baking tray. Leave them to rest for two hours.
+     - free_text Cut deep slashes in the baguettes.
+     - free_text Bake at 250 °C for 16 minutes or until they have the colour you want.

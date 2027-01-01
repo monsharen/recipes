@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/iycHWeF_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From  
   types: [Main]
+  languages: [sv, en]
 
 ingredients:
  - 2 dl vetemjöl
@@ -22,3 +23,24 @@ actions:
  - free_text Låt smeten vila tills den tjocknat en aning.
  - free_text Ta formen ur ugnen och häll i smeten. Blanda försiktigt ihop allt i formen så att baconen blir jämnt fördelat.
  - free_text Ställ tillbaka formen i ugnen i ytterligare 30 min.
+
+translations:
+  en:
+    name: Swedish oven pancake (ugnspannkaka)
+    description: From
+    ingredients:
+     - 2 dl plain flour
+     - 1 dl rågsikt (sifted rye and wheat flour blend)
+     - 4 u eggs
+     - 1 u bacon
+     - 6 dl milk
+     - 50 g butter
+    actions:
+     - free_text Set the oven to 225 °C.
+     - free_text Slice 1 packet bacon and put it in an ovenproof dish together with 50 g butter.
+     - free_text Put the dish in the oven for 10 min.
+     - free_text Whisk 4 eggs, 2 dl flour, 1 dl rågsikt and 1 dl milk into a lump-free batter.
+     - free_text Whisk in the rest (5 dl) of the milk.
+     - free_text Let the batter rest until it has thickened slightly.
+     - free_text Take the dish out of the oven and pour in the batter. Gently mix everything together in the dish so that the bacon is evenly distributed.
+     - free_text Put the dish back in the oven for another 30 min.

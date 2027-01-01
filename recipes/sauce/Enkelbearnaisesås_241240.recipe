@@ -7,6 +7,7 @@ metadata:
   estimatedPrepTime: 15 min
   servings: 2
   types: [Sauce]
+  languages: [sv, en]
 
 ingredients:
  - 75 g smör
@@ -27,3 +28,29 @@ actions:
  - free_text Om såsen blir för tunn kan du värma den försiktigt samtidigt som du vispar för att få den lite tjockare.
  - free_text Tillsätt 1 tsk dragon i vinäger och 1 krm salt. Smaka av.
  - free_text Har du cayennepeppar hemma kan du dofta över ett uns. Har du inte det går det bra ändå. Såsen blir underbart god!
+
+translations:
+  en:
+    name: Easy Bearnaise sauce
+    description: From https://www.matmalin.se/enkel-bearnaisesas-recept-pa-liten-sats/
+    notes: A recipe for a delicious Bearnaise sauce for two people, but you can easily double the recipe.
+    estimatedPrepTime: 15 min
+    servings: 2
+    ingredients:
+     - 75 g butter
+     - 0.5 u shallot, chopped
+     - 0.5 dl water
+     - 1.5 tbsp white wine vinegar
+     - 2 u egg yolks, at room temperature
+     - 1 tsp tarragon in vinegar
+     - 1 pinch salt
+     - 1 dash cayenne pepper, optional
+    actions:
+     - free_text Melt 75 g butter in a saucepan and set aside.
+     - free_text Bring 0.5 dl water, 1.5 tbsp white wine vinegar and 0.5 u chopped shallot to the boil. Reduce until about 1 tbsp remains.
+     - free_text Strain into a cup through a tea strainer.
+     - free_text Pour back into the saucepan and add 2 u egg yolks. Whisk vigorously over low heat until it becomes a fluffy foam and starts to thicken.
+     - free_text Take the saucepan off the hob and whisk in the melted butter, a little at a time. Pour in a thin stream while whisking thoroughly.
+     - free_text If the sauce is too thin, you can heat it gently while whisking to make it a little thicker.
+     - free_text Add 1 tsp tarragon in vinegar and 1 pinch salt. Taste and adjust.
+     - free_text If you have cayenne pepper at home, you can dust a tiny pinch over it. If you don't, it is fine anyway. The sauce is wonderfully good!

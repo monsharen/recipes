@@ -37,8 +37,8 @@ metadata:
   `images.get(0)` unconditionally (`Main.map()`), so a missing `images:` key or an empty list
   throws a `NullPointerException` and fails the pipeline. If you have no photo yet, use a
   placeholder: `- empty.png` (a bundled fallback image). A recipe whose first image is
-  `empty.png` is shown without an image: the recipe page and the front-page card leave out
-  the image area instead of reserving space for it. An empty list item (`- ` with no
+  `empty.png` has no photo: its recipe page leaves the image area out, and the front page
+  shows a placeholder tile of the same size so cards and list rows stay aligned. An empty list item (`- ` with no
   value) counts as one entry but renders as a broken card — prefer `empty.png`.
   An entry is either a full web address or a photo kept in this repository: put the file
   in the top-level `images/` folder and refer to it as `images/<file>` (for example

@@ -105,9 +105,11 @@
         <div class="recipe-grid" v-if="viewMode === 'card' && filteredRecipes.length">
             <article class="recipe-card" v-for="recipe in filteredRecipes" :key="recipe.url">
                 <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-card-img" alt="" loading="lazy">
+                <!-- No photo: a placeholder of the same size, so the cards stay aligned. -->
+                <div v-else class="recipe-card-img recipe-placeholder"><svg class="hat-mark" viewBox="244 230 536 558" aria-hidden="true" focusable="false"><g class="hat-crown"><circle cx="512" cy="392" r="146"/><circle cx="372" cy="474" r="112"/><circle cx="652" cy="474" r="112"/><path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/></g><path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/></svg></div>
                 <div class="recipe-card-body">
                     <div class="recipe-card-text">
-                        <h2 class="recipe-card-title"><a class="recipe-card-link" :href="recipe.url">{{ text(recipe, 'name') }}</a></h2>
+                        <h2 class="recipe-card-title" :lang="textLang(recipe)"><a class="recipe-card-link" :href="recipe.url">{{ text(recipe, 'name') }}</a></h2>
                         <p class="recipe-card-meta" v-if="metaLine(recipe)">{{ metaLine(recipe) }}</p>
                         <p class="recipe-card-desc" v-if="cardDescription(recipe)">{{ cardDescription(recipe) }}</p>
                     </div>
@@ -121,7 +123,8 @@
             <li v-for="recipe in filteredRecipes" :key="recipe.url" class="recipe-list-item">
                 <a :href="recipe.url" class="recipe-list-link">
                     <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-list-thumb" alt="" loading="lazy">
-                    <span class="recipe-list-name">{{ text(recipe, 'name') }}</span>
+                    <span v-else class="recipe-list-thumb recipe-placeholder"><svg class="hat-mark" viewBox="244 230 536 558" aria-hidden="true" focusable="false"><g class="hat-crown"><circle cx="512" cy="392" r="146"/><circle cx="372" cy="474" r="112"/><circle cx="652" cy="474" r="112"/><path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/></g><path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/></svg></span>
+                    <span class="recipe-list-name" :lang="textLang(recipe)">{{ text(recipe, 'name') }}</span>
                 </a>
                 <span class="recipe-list-meta" v-if="text(recipe, 'estimatedPrepTime')">{{ text(recipe, 'estimatedPrepTime') }}</span>
                 <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="favoriteLabel(recipe)" :title="isFavorite(recipe) ? t.favoriteRemove : t.favoriteAdd">{{ isFavorite(recipe) ? '★' : '☆' }}</button>

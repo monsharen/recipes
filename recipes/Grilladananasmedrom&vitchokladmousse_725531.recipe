@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/Y8uxwxS.png
   description: From  
   types: [Dessert]
+  languages: [sv, en]
   estimatedPrepTime: 1 h
   servings: 4 st
 
@@ -34,3 +35,36 @@ actions:
  - free_text Lägg dem på ett fat och ringla över romsirapen. 
  - free_text Strö på myntasockret. 
  - free_text Servera med den vita chokladmoussen.
+
+translations:
+  en:
+    name: Grilled pineapple with rum & white chocolate mousse
+    description: From
+    estimatedPrepTime: 1 h
+    servings: 4 pcs
+    ingredients:
+     - 1 u pineapple, or tinned pineapple
+     - 1 dl golden syrup
+     - 2 tbsp dark rum
+     - 100 g white chocolate
+     - 1.5 dl whipping cream
+     - 0.5 u pot of mint
+     - 2 tbsp caster sugar
+     - 10 u skewers
+    actions:
+     - divider Chocolate mousse
+     - free_text Chop 100 g white chocolate and melt it over a bain-marie or in the microwave.
+     - free_text Whip 1.5 dl cream and fold 0.5 dl of the whipped cream into the melted chocolate.
+     - free_text Then fold in the rest of the cream and mix.
+     - free_text Put the mousse in the fridge for about 1 hour.
+     - divider Rum sauce
+     - free_text Mix 1 dl golden syrup and 2 tbsp dark rum.
+     - free_text Mint sugar
+     - free_text Pound 0.5 pot of mint and 2 tbsp caster sugar together in a pestle and mortar.
+     - divider Grilled pineapple
+     - free_text Peel 1 pineapple and cut away the tough core in the middle. Cut the pineapple into wedges.
+     - free_text Thread them onto 10 skewers.
+     - free_text Grill the pineapple skewers for about 2-3 min on each side, until they have taken on some colour.
+     - free_text Put them on a platter and drizzle over the rum syrup.
+     - free_text Sprinkle over the mint sugar.
+     - free_text Serve with the white chocolate mousse.

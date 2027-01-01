@@ -4,6 +4,7 @@ metadata:
     - https://d2emrwntfjrhkd.cloudfront.net/content/uploads/2016/04/141_003090-e1459968014322.jpg
   description: From https://ekoladan.se/recept/pasta-med-kramig-zucchini 
   types: [Main,Pasta]
+  languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 2 portioner
 
@@ -25,3 +26,27 @@ actions:
  - free_text Värm och smaksätt med 1 nypa salt och 1 nypa peppar.
  - free_text Vänd ner såsen i den avrunna pastan.
  - free_text Servera med 1 dl riven parmesanost.
+
+translations:
+  en:
+    name: Pasta with creamy courgette
+    description: From https://ekoladan.se/recept/pasta-med-kramig-zucchini
+    estimatedPrepTime: 30 min
+    servings: 2 servings
+    ingredients:
+     - 400 g pasta, e.g. penne or spaghetti
+     - 1 u large courgette
+     - 1 u garlic clove
+     - 1 tbsp butter
+     - 2 tbsp crème fraîche or cream
+     - 1 dash salt
+     - 1 dash pepper
+     - 1 dl grated Parmesan cheese
+    actions:
+     - free_text Cook 400 g pasta “al dente” according to the instructions on the packet.
+     - free_text Coarsely grate 1 large courgette on a grater and chop 1 garlic clove.
+     - free_text Fry the grated courgette and the garlic in 1 tbsp butter until soft and lightly coloured.
+     - free_text Fold in 2 tbsp crème fraîche, or enough to bind the courgette into a creamy sauce.
+     - free_text Heat through and season with 1 dash salt and 1 dash pepper.
+     - free_text Fold the sauce into the drained pasta.
+     - free_text Serve with 1 dl grated Parmesan cheese.

@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/HvJ7UXb.png
   description: From https://www.onceuponachef.com/recipes/key-lime-pie.html 
   types: [Dessert]
+  languages: [en, sv]
 
 ingredients:
  - 3.5 dl finely crushed graham cracker crumbs, from about 12 whole graham crackers
@@ -33,3 +34,35 @@ actions:
  - divider Make the topping
  - free_text In the bowl of an electric mixer fitted with the whisk attachment (or beaters), beat 2.36 dl cold heavy cream until soft peaks form. Add 2 tbsp confectioners’ sugar and beat until medium peaks form. (Alternatively, the cream can be beaten by hand with a whisk.)
  - free_text Top the chilled pie with whipped cream and decorate with 10 thin lime slices and 1 tsp grated lime zest.
+
+translations:
+  sv:
+    name: Key Lime Pie
+    description: Från https://www.onceuponachef.com/recipes/key-lime-pie.html
+    ingredients:
+     - 3.5 dl finkrossade grahamskex, från ca 12 hela grahamskex
+     - 0.75 dl hårt packat ljust farinsocker
+     - 4 msk osaltat smör, smält
+     - 8 dl sötad kondenserad mjölk
+     - 2.36 dl grekisk yoghurt (2 % eller helfet)
+     - 1 msk rivet limeskal
+     - 1.75 dl färskpressad limejuice
+     - 2.36 dl kall vispgrädde
+     - 2 msk florsocker
+     - 1 tsk rivet limeskal
+     - 10 st tunna limeskivor
+    actions:
+     - free_text Sätt ugnen på 190 °C och placera ett galler i mitten av ugnen.
+     - divider Gör pajbottnen
+     - free_text Blanda 3.5 dl grahamskexsmulor, 0.75 dl hårt packat ljust farinsocker och 4 msk smält osaltat smör i en medelstor skål; rör först med en gaffel och sedan med händerna tills allt är väl blandat.
+     - free_text Använd fingrarna och botten på ett decilitermått eller ett glas och tryck ut smulorna ordentligt i botten och upp längs kanterna på en djup pajform på 9 tum. Pajbottnen ska vara ungefär 1/4 tum tjock. Gör kanterna först.
+     - free_text Grädda pajbottnen i 10 minuter, eller tills den fått lätt färg. Låt den sedan svalna lite medan du gör fyllningen.
+     - divider Gör fyllningen
+     - free_text Riv skalet och pressa saften ur limefrukterna med en citruspress, blanda sedan 1.75 dl juice och 1 msk skal med 8 dl sötad kondenserad mjölk och 2.36 dl grekisk yoghurt. Vispa ihop.
+     - free_text Häll fyllningen i den gräddade pajbottnen.
+     - divider Grädda pajen
+     - free_text Grädda i ca 15 minuter, eller tills fyllningen nästan har stannat.
+     - free_text Låt pajen svalna i rumstemperatur i 30 minuter och ställ den sedan i kylen tills den är ordentligt kall, ca 3 timmar.
+     - divider Gör toppingen
+     - free_text Vispa 2.36 dl kall vispgrädde i skålen till en köksmaskin med ballongvisp (eller med elvisp) tills mjuka toppar bildas. Tillsätt 2 msk florsocker och vispa tills grädden är halvfast. (Grädden kan också vispas för hand med en visp.)
+     - free_text Toppa den kylda pajen med vispgrädde och dekorera med 10 tunna limeskivor och 1 tsk rivet limeskal.

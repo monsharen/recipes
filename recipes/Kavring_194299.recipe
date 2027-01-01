@@ -4,6 +4,7 @@ metadata:
     - https://images.recept.se/images/recipes/lattbakat-kavring_7780.jpg?fit=crop&crop=focalpoint&auto=format&fp-x=0.5&fp-y=0.59088165030992&fp-z=1&w=800&h=570&auto=format
   description: From Https://www.google.se 
   types: [Bread]
+  languages: [sv, en]
   estimatedPrepTime: 1 h
   servings: 1 bröd
 
@@ -23,3 +24,25 @@ actions:
  - free_text Häll över smeten i formen och jämna ut
  - free_text Ställ in formen mitt i ugnen och grädda i 55 min
  - free_text Låt svalna innan det äts
+
+translations:
+  en:
+    name: Swedish dark rye bread (kavring)
+    description: From Https://www.google.se
+    estimatedPrepTime: 1 h
+    servings: 1 loaf
+    ingredients:
+     - 100 g fine rye flour
+     - 240 g plain flour
+     - 2 tsp bicarbonate of soda
+     - 0.5 tsp salt
+     - 3 dl plain filmjölk (Swedish soured milk)
+     - 2 dl dark syrup
+    actions:
+     - free_text Heat the oven to 175 °C, conventional heat (top and bottom)
+     - free_text Mix 100 g fine rye flour, 240 g plain flour, 2 tsp bicarbonate of soda and 0.5 tsp salt in a bowl
+     - free_text Add 3 dl filmjölk and 2 dl dark syrup and stir to a thick batter
+     - free_text Line a long loaf tin that holds at least 1.2 litres with baking parchment
+     - free_text Pour the batter into the tin and level it out
+     - free_text Place the tin in the middle of the oven and bake for 55 min
+     - free_text Leave to cool before eating

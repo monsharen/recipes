@@ -4,6 +4,7 @@ metadata:
     - https://www.bjarefagel.se/wp-content/uploads/2020/07/Pollo-alla-Cacciatora-%E2%80%93-Toscanajagarens-kyckling_web.jpg
   description:  Servera med bred bandpasta, parmesan och bröd. From https://www.bjarefagel.se/recept/pollo-alla-cacciatora/ 
   types: [Main]
+  languages: [sv, en]
   estimatedPrepTime: 1 h
   servings: 4
 
@@ -37,3 +38,39 @@ actions:
  - free_text Rör ner 1 knippa finhackad bladpersilja och salta och peppra efter behag.
  - divider Servering
  - free_text Servera med bred bandpasta. Riv parmesan över och servera med bröd.
+
+translations:
+  en:
+    name: Pollo alla cacciatora
+    description: Serve with wide ribbon pasta, parmesan and bread. From https://www.bjarefagel.se/recept/pollo-alla-cacciatora/
+    estimatedPrepTime: 1 h
+    servings: 4
+    ingredients:
+     - 1 kg bone-in chicken thighs from Bjärefågel
+     - 1 u pot of fresh rosemary
+     - 2 u garlic cloves
+     - 1 u lemon
+     - 2 tbsp tomato purée
+     - 1.5 dl dry white wine
+     - 1 tbsp anchovy paste
+     - 1 dl black olives
+     - 2 tbsp capers
+     - 1 u small bunch of flat-leaf parsley
+     - 4 tbsp olive oil. 2 tbsp for the marinade + 2 tbsp for frying
+     - 1 dash salt
+     - 5 u black peppercorns
+     - 1 tsp harissa
+     - 1 u grated parmesan to serve
+    actions:
+     - divider Marinate the chicken
+     - free_text Take 3 good-sized sprigs of rosemary and pound them together with 2 garlic cloves and 5 black peppercorns
+     - free_text Pour 2 tbsp olive oil into the paste, mix in the grated zest of 1 lemon and season with salt.
+     - free_text Rub the paste into the chicken thighs and leave to rest at room temperature for 30 minutes.
+     - divider Cooking
+     - free_text Heat 2 tbsp olive oil in the pan and fry 1 kg chicken thighs until the skin is crisp.
+     - free_text Stir together 2 tbsp lemon juice with 2 tbsp tomato purée, 1 tsp harissa and 1.5 dl white wine.
+     - free_text Pour the mixture over the chicken and leave to simmer for about 15 minutes.
+     - free_text Add 1 tbsp anchovy paste, 2 tbsp capers and 1 dl black olives and simmer for another 5 minutes.
+     - free_text Stir in 1 bunch of finely chopped flat-leaf parsley and season with salt and pepper to taste.
+     - divider Serving
+     - free_text Serve with wide ribbon pasta. Grate parmesan over the top and serve with bread.

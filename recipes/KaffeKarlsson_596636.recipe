@@ -4,6 +4,7 @@ metadata:
     - https://assets.icanet.se/t_ICAseAbsoluteUrl/imagevaultfiles/id_193093/cf_259/kaffe_karlsson.jpg
   description: From
   types: [Drink]
+  languages: [sv, en]
 
 ingredients:
  - 3 cl Baileys
@@ -19,3 +20,21 @@ actions:
  - free_text Tillsätt 15 cl kaffe och lämna ett par centimeter upp till kanten
  - free_text Häll försiktigt vispgrädden på en sked över ytan så att den lägger sig ovanpå drinken
  - free_text Garnera med riven choklad och rivet apelsinskal
+
+translations:
+  en:
+    name: Coffee Karlsson (Kaffe Karlsson)
+    description: From
+    ingredients:
+     - 3 cl Baileys
+     - 3 cl Orange liqueur (Triple sec)
+     - 15 cl Coffee
+     - 1 u Cream
+     - 1 u Orange (for grating over)
+     - 1 u Dark chocolate (for grating over)
+    actions:
+     - free_text Brew coffee and whip cream until soft and airy
+     - free_text Pour 3 cl Baileys and 3 cl orange liqueur into a glass
+     - free_text Add 15 cl coffee, leaving a couple of centimetres below the rim
+     - free_text Carefully pour the whipped cream over a spoon onto the surface so that it settles on top of the drink
+     - free_text Garnish with grated chocolate and grated orange zest

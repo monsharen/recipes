@@ -5,6 +5,7 @@ metadata:
   description: "Italian Raspberry Sorbet. A classic Italian-style sorbet — pure raspberry flavor, silky texture, no dairy or eggs."
   notes: "Needs an ice cream machine. The base must be fully chilled before churning."
   types: [Dessert, Ice Cream]
+  languages: [en, sv]
   estimatedPrepTime: 30 min + 4 h
   servings: 6
 
@@ -25,3 +26,27 @@ actions:
  - free_text <b>Chill thoroughly:</b> Refrigerate the base until completely cold, at least 120 minutes (or overnight). A cold base churns faster and gives smaller ice crystals.
  - free_text <b>Churn:</b> Pour the base into your ice cream machine and churn until it reaches a thick, soft-serve consistency, typically 20–25 minutes depending on the machine.
  - free_text <b>Firm up in the freezer:</b> Transfer to a chilled, lidded container, press a piece of parchment against the surface, and freeze until scoopable, about 120 minutes. Let it sit at room temperature for 5 minutes before serving if it's been frozen longer.
+
+translations:
+  sv:
+    name: Sorbetto di Lamponi
+    description: Italiensk hallonsorbet. En klassisk sorbet i italiensk stil — ren hallonsmak, silkeslen konsistens, utan mejeriprodukter och ägg.
+    notes: Kräver glassmaskin. Basen måste vara helt genomkyld innan den körs i maskinen.
+    estimatedPrepTime: 30 min + 4 tim
+    servings: 6
+    ingredients:
+     - 550 g färska hallon
+     - 160 g strösocker
+     - 120 ml vatten
+     - 1 msk färskpressad citronsaft
+     - 0.1 tsk fint salt
+    actions:
+     - divider Gör basen
+     - free_text <b>Gör sockerlagen:</b> Blanda 160 g strösocker och 120 ml vatten i en liten kastrull. Värm på medelvärme under omrörning, bara tills sockret har löst sig helt — det behöver inte koka. Ta av från värmen och låt svalna.
+     - free_text <b>Mixa hallonen:</b> Mixa 550 g färska hallon tills de är helt släta, ca 30–60 sekunder.
+     - free_text <b>Sila bort kärnorna:</b> Pressa purén genom en finmaskig sil med en slickepott eller baksidan av en slev och tryck ordentligt för att få ut allt fruktkött. Släng kärnorna. Det är det här som ger italiensk sorbetto dess silkeslena konsistens — hoppa inte över det.
+     - free_text <b>Blanda basen:</b> Rör ner den svalnade sockerlagen i hallonpurén tillsammans med 1 msk färskpressad citronsaft och 0.1 tsk fint salt. Smaka av — den ska kännas lite för söt i rumstemperatur, eftersom kyla dämpar sötman.
+     - divider Kyl, kör i glassmaskin och frys
+     - free_text <b>Kyl ordentligt:</b> Ställ basen i kylen tills den är helt kall, minst 120 minuter (eller över natten). En kall bas blir klar snabbare i maskinen och ger mindre iskristaller.
+     - free_text <b>Kör i glassmaskinen:</b> Häll basen i glassmaskinen och kör tills den får en tjock konsistens som mjukglass, oftast 20–25 minuter beroende på maskin.
+     - free_text <b>Låt stelna i frysen:</b> För över till en kyld burk med lock, tryck en bit bakplåtspapper mot ytan och frys tills den går att skopa, ca 120 minuter. Låt den stå i rumstemperatur i 5 minuter före servering om den har varit fryst längre.

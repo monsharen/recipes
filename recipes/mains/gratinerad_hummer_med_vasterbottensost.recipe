@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/xNfwB6s.png
   description: En gratinerad hummer med Västerbottensost sätter guldkant på vilken nyårsmiddag som helst. Med några enkla knep tar du ut det delikata hummerköttet och fyller sedan skalen med hummer, gräslök och ostsås gjord på den smakrika Västerbottensosten.
   types: [Starter]
+  languages: [sv, en]
 
 ingredients:
 - 1 tbsp smör
@@ -26,3 +27,28 @@ actions:
   - free_text Skär 0.5 kruka gräslök fint. Blanda ner gräslöken i ostsåsen.
   - free_text Fördela ostsåsen på hummerköttet i skalen och strö på resterande 1 dl ost.
   - free_text Sätt in formen högt upp i ugnen och gratinera i ca 10 minuter eller tills det fått fin färg.
+
+translations:
+  en:
+    name: Gratinated lobster with Västerbotten cheese
+    description: A gratinated lobster with Västerbotten cheese adds a touch of luxury to any New Year's Eve dinner. With a few simple tricks you take out the delicate lobster meat and then fill the shells with lobster, chives and a cheese sauce made with the flavourful Västerbotten cheese.
+    ingredients:
+     - 1 tbsp butter
+     - 1 tbsp plain flour
+     - 2 dl milk
+     - 2 dl grated Västerbotten cheese
+     - 1 u egg yolk
+     - 2 u whole lobsters
+     - 0.5 u pot of chives
+    actions:
+     - free_text Thaw 2 whole lobsters if they are frozen.
+     - free_text Set the oven to 225 °C, grill setting.
+     - free_text Melt 1 tbsp butter in a saucepan and whisk in 1 tbsp plain flour. Add 2 dl milk a little at a time while whisking so that no lumps form. Let the sauce simmer for about 2 minutes without a lid, stirring now and then.
+     - free_text Grate 2 dl Västerbotten cheese.
+     - free_text Take the sauce off the heat and whisk 1 dl of the cheese into the sauce. When the cheese has melted, whisk in 1 u egg yolk and season to taste with salt and pepper.
+     - free_text Split the 2 lobsters lengthways. Make sure the tail and the carapace stay together.
+     - free_text Pick the meat out of the tail, joints and claws. Remove the stomach sac from the shell halves; it sits at the very top of the head, closest to the antennae.
+     - free_text Cut the lobster meat into pieces of about 1 cm. Put the lobster shells in an ovenproof dish. Divide the meat between the lobster shells.
+     - free_text Finely chop 0.5 pot of chives. Stir the chives into the cheese sauce.
+     - free_text Spread the cheese sauce over the lobster meat in the shells and sprinkle over the remaining 1 dl cheese.
+     - free_text Put the dish high up in the oven and gratinate for about 10 minutes or until nicely coloured.

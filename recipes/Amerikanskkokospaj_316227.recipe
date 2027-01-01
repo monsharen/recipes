@@ -4,6 +4,7 @@ metadata:
     - images/amerikansk-kokospaj.jpg
   description:
   types: [Dessert, Pie]
+  languages: [sv, en]
   servings: 6 portioner
 
 ingredients:
@@ -32,3 +33,33 @@ actions:
  - free_text Grädda pajen i 175 C ca 25 min (Pajen ska ha ungefär samma konsistens som en mazarin).
  - free_text Strö ev över 1 msk kokosflingor efter halva gräddningstiden.
  - free_text Vispa grädde!
+
+translations:
+  en:
+    name: American coconut pie
+    servings: 6 servings
+    ingredients:
+     - divider Pastry
+     - 2.5 dl plain flour
+     - 100 g butter
+     - 1 u egg yolk + 1 tbsp water
+     - divider Filling
+     - 3 u eggs
+     - 3 dl sugar
+     - 150 g melted, cooled butter (1.5 dl)
+     - 1.5 dl plain flour
+     - 3.75 dl desiccated coconut
+     - divider To serve
+     - 2 dl whipping cream (2-3 dl)
+    actions:
+     - divider Pastry
+     - free_text Put 2.5 dl flour and 100 g butter in a wide bowl. Break up the butter with a fork until the mixture is crumbly.
+     - free_text Add 1 egg yolk and 1 tbsp water and work together into a dough. Leave the dough in the fridge for an hour.
+     - free_text Roll out the dough on a floured worktop with light strokes.
+     - free_text Butter a shallow pie dish, put in the dough and shape it so that it covers the whole dish.
+     - divider Filling
+     - free_text Whisk 3 eggs and 3 dl sugar until pale and fluffy. Add 150 g melted butter, 1.5 dl flour and 3.75 dl desiccated coconut alternately.
+     - free_text Pour the mixture into the pie dish.
+     - free_text Bake the pie at 175 °C for about 25 min (the pie should have roughly the same texture as a mazarin, the Swedish almond tart).
+     - free_text If you like, sprinkle over 1 tbsp desiccated coconut halfway through the baking time.
+     - free_text Whip the cream!

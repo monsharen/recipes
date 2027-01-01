@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/ZZYo2QX.png
   description: From  
   types: [Marinade]
+  languages: [sv, en]
   estimatedPrepTime: 2 h
   servings: Till 1 kg kyckling
 
@@ -17,3 +18,18 @@ ingredients:
 actions:
  - free_text Blanda 2 st vitlöksklyftor, 1 msk riven ingefära, 0.5 dl japansk soja, 0.5 dl flytande honung och 2 msk olja
  - free_text Låt stå i minst 2 timmar
+
+translations:
+  en:
+    name: Chicken marinade
+    estimatedPrepTime: 2 h
+    servings: For 1 kg chicken
+    ingredients:
+     - 2 u garlic cloves
+     - 1 tbsp grated ginger
+     - 0.5 dl Japanese soy sauce
+     - 0.5 dl runny honey
+     - 2 tbsp oil
+    actions:
+     - free_text Mix 2 u garlic cloves, 1 tbsp grated ginger, 0.5 dl Japanese soy sauce, 0.5 dl runny honey and 2 tbsp oil
+     - free_text Leave to stand for at least 2 hours

@@ -4,6 +4,7 @@ metadata:
     - https://ik.imagekit.io/bhug69xts/tr:h-1200,w-1200/cosmopolitan.png
   description: From https://www.callmepmc.com/gin-cosmopolitan/ 
   types: [Drink]
+  languages: [en, sv]
   estimatedPrepTime: 5 mins
   servings: 1 serving
 
@@ -20,3 +21,22 @@ actions:
  - free_text Shake until outside of shaker gets cold. Strain into chilled martini glass
  - free_text Twist citrus peel over glass and dip rim in salt.
  - free_text Garnish the glass with 1 lime wheel
+
+translations:
+  sv:
+    name: Gin Cosmopolitan
+    description: Från https://www.callmepmc.com/gin-cosmopolitan/
+    estimatedPrepTime: 5 min
+    servings: 1 portion
+    ingredients:
+     - 45 ml St. Giles gin
+     - 30 ml Cointreau
+     - 15 ml limejuice
+     - 30 ml tranbärsjuice
+     - 1 st limeskiva till garnering
+     - 1 st salt till glasen
+    actions:
+     - free_text Blanda 15 ml limejuice, 30 ml tranbärsjuice, 45 ml gin och 30 ml Cointreau i en shaker fylld med is
+     - free_text Skaka tills shakerns utsida blir kall. Sila upp i ett kylt martiniglas
+     - free_text Vrid citrusskal över glaset och doppa kanten i salt.
+     - free_text Garnera glaset med 1 limeskiva

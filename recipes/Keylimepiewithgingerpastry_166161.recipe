@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/AiEGgwk.jpg
   description: From Great British Bake-off https://www.bbc.co.uk/food/recipes/key_lime_pie_53484 
   types: [Dessert]
+  languages: [sv, en]
 
 ingredients:
  - 400 g mjöl
@@ -48,3 +49,49 @@ actions:
  - free_text När pajen har svalnat, strö det reserverade limeskalet och riven choklad över toppen av pajen. 
  - free_text Sprid marängen runt kanten på pajen i generösa virvlar. Använd en köksbrännare och karamellisera försiktigt marängen så att toppen blir ljust gyllenbrun.
  - free_text Avsluta med att lägga limeskivorna och myntakvistarna på marängen och pudra över lite florsocker.
+
+translations:
+  en:
+    name: Key lime pie with ginger pastry
+    description: From Great British Bake-off https://www.bbc.co.uk/food/recipes/key_lime_pie_53484
+    ingredients:
+     - 400 g plain flour
+     - 80 g icing sugar
+     - 1 u icing sugar (extra if needed)
+     - 4 tsp grated ginger
+     - 3 u stem ginger, sliced
+     - 1 dash salt
+     - 250 g unsalted butter, cubed
+     - 3 u egg yolks
+     - 50 ml ice-cold water
+     - 1 tbsp olive oil (if needed)
+     - 800 g condensed milk
+     - 240 ml freshly squeezed lime juice (about 7 limes)
+     - 4 tsp grated lime zest (about 7 limes), plus extra to decorate
+     - 1 u lime, thinly sliced
+     - 4 u egg whites
+     - 225 g sugar
+     - 1 tsp grated chocolate
+     - 6 u mint, sprigs with leaves
+    actions:
+     - divider Pastry case
+     - free_text Sift 400 g flour, 80 g icing sugar, 4 tsp grated ginger and a dash of salt into a large mixing bowl. Mix in 250 g cubed unsalted butter until the mixture resembles breadcrumbs.
+     - free_text Mix 3 egg yolks into 50 ml ice-cold water and add to the flour mixture. Stir with your hands until the mixture just comes together as a dough. Add 1 tbsp olive oil if the dough is a little dry. Wrap the dough in cling film and chill in the fridge for 20-30 minutes.
+     - free_text Heat the oven to 200 °C.
+     - free_text Roll out the pastry on a lightly floured surface to a thickness of about 3 mm. Drape the pastry over the rolling pin and use it to transfer the pastry to a 30 cm tart tin. Press the pastry into the tin, making sure there are no gaps in the corner. Leave the excess pastry hanging over the tin.
+     - free_text Cover with cling film and chill for 20 minutes.
+     - free_text Prick the base of the tin with a fork. Line the tin with baking parchment and weigh it down with baking beans, rice or lentils. Bake blind for 15 minutes, then remove the baking beans and paper and bake for a further 5-10 minutes. Set aside to cool on a wire rack.
+     - free_text Lower the oven temperature to 170 °C.
+     - divider Filling
+     - free_text In a large bowl, whisk 800 g condensed milk with 240 ml lime juice, 4 tsp grated lime zest and 4 egg yolks until the mixture thickens. Stir in 4 tsp grated ginger. Taste the filling and fold in a little icing sugar if needed.
+     - divider Assemble the base
+     - free_text Pour the mixture into the pastry case, level the top with a palette knife and bake for 15-20 minutes. The pie is ready when the filling has a slight wobble or when the temperature in the centre has reached 70 °C when checked with a probe thermometer.
+     - free_text Set aside to cool for 30 min in the tin. Then chill the pie in the fridge for as long as possible.
+     - divider Meringue
+     - free_text Pour 225 g sugar into a deep, heavy-based saucepan with 6 tbsp water and heat over a medium-high heat. Bring the mixture to the boil without stirring, brushing down any sugar crystals on the side of the pan with a wet pastry brush. Take the syrup off the heat when it reaches 120 °C (the firm-ball stage).
+     - free_text Whisk 4 egg whites in a stand mixer until stiff peaks form when the whisk is removed. While whisking, pour the boiling syrup onto the egg whites in a thin, steady stream. Keep whisking the egg whites until the mixture is stiff, glossy and stable.
+     - free_text Put the meringue in a piping bag fitted with a 1.5 cm round nozzle.
+     - divider Assemble the pie
+     - free_text Once the pie has cooled, sprinkle the reserved lime zest and grated chocolate over the top of the pie.
+     - free_text Pipe the meringue around the edge of the pie in generous swirls. Using a cook's blowtorch, carefully caramelise the meringue so that the top turns light golden brown.
+     - free_text Finish by placing the lime slices and mint sprigs on the meringue and dusting with a little icing sugar.

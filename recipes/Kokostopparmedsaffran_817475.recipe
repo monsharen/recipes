@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/mm0n4NM.png
   description: Fantastiskt goda kokostoppar med smak av saffran och apelsin! Välj om du vill doppa dem i ljus eller mörk choklad. Tänk på att gräddningstiden i ugnen beror på hur stora toppar du gör. Från https://www.juligen.se/kokostoppar-med-saffran/ 
   types: [Pastry,Dessert]
+  languages: [sv, en]
   estimatedPrepTime: 1 h
   servings: 15-20
 
@@ -31,3 +32,33 @@ actions:
  - free_text Smält 200 g choklad försiktigt på låg värme i tjockbottnad kastrull alternativt i varmt vattenbad. Låt chokladen svalna något så att den tjocknar lite.
  - free_text Doppa kokostopparna och låt svalna. Doppa igen om du vill ha ett tjockare lager med choklad.
  - image https://i.imgur.com/O0xt8XN.png
+
+translations:
+  en:
+    name: Saffron coconut macaroons (kokostoppar)
+    description: Wonderfully tasty coconut macaroons flavoured with saffron and orange! Choose whether to dip them in milk or dark chocolate. Bear in mind that the baking time in the oven depends on how big you make them. From https://www.juligen.se/kokostoppar-med-saffran/
+    estimatedPrepTime: 1 h
+    servings: 15-20
+    ingredients:
+     - 60 g butter
+     - 0.5 g saffron
+     - 2 u eggs
+     - 1 dl sugar
+     - 200 g desiccated coconut
+     - 0.5 tsp vanilla sugar
+     - 1 u orange (grated zest and 2-3 tbsp juice)
+     - 200 g dark or milk chocolate
+     - 1 tbsp Cointreau
+     - 1 tbsp cognac or rum
+    actions:
+     - free_text Grind 0.5 g saffron with a little sugar in a pestle and mortar and let it steep in 1 tbsp rum or cognac to dissolve it even more.
+     - free_text Melt 60 g butter and add the saffron. Leave to cool a little.
+     - free_text Stir together 2 eggs, 1 dl sugar, 0.5 tsp vanilla sugar, 200 g desiccated coconut and the orange zest plus 2-3 tbsp orange juice in a bowl.
+     - free_text Stir in the butter and saffron mixture. Leave the mixture to swell for 20-30 minutes.
+     - image https://i.imgur.com/Buml5aU.png
+     - free_text Shape into peaks with your hands and place on baking parchment.
+     - image https://i.imgur.com/gnPv4Ro.png
+     - free_text Bake in the middle of the oven at 165-175 °C for about 12-16 minutes depending on size. Take out of the oven and leave to cool.
+     - free_text Melt 200 g chocolate gently over a low heat in a heavy-based saucepan, or over a warm bain-marie. Let the chocolate cool slightly so that it thickens a little.
+     - free_text Dip the coconut macaroons and leave to set. Dip again if you want a thicker layer of chocolate.
+     - image https://i.imgur.com/O0xt8XN.png

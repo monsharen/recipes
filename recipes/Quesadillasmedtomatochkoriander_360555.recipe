@@ -4,6 +4,7 @@ metadata:
     - images/quesadillas.jpg
   description:
   types: [Main]
+  languages: [sv, en]
 
 ingredients:
  - divider Quesadillas
@@ -50,3 +51,51 @@ actions:
  - divider Tillbehör
  - free_text Skölj 70 g sallad och ringla över 0.5 msk olja och 1 tsk vinäger.
  - free_text Skär varje quesadilla i 4 delar och servera tillsammans med guacamole och sallad.
+
+translations:
+  en:
+    name: Quesadillas with tomato and coriander
+    ingredients:
+     - divider Quesadillas
+     - 280 g minced meat
+     - 1 u brown onion
+     - 125 g cherry tomatoes
+     - 1 u pot of coriander
+     - 380 g kidney beans
+     - 2 pinch black pepper
+     - 0.5 tsp salt
+     - 230 g taco sauce, 1 jar
+     - 320 g tortillas, 8 pcs
+     - 150 g cheese, grated
+     - 1 tbsp rapeseed oil
+     - divider Guacamole
+     - 2 u avocados
+     - 1 u tomato
+     - 1 clove garlic
+     - 0.5 u lemon, the juice
+     - 1 pinch salt, to taste
+     - 1 pinch black pepper, to taste
+     - 1 tbsp tomato purée
+     - 3 u sprigs of coriander
+     - 1 dl soured cream
+     - divider Sides
+     - 70 g mixed salad leaves
+     - 0.5 tbsp olive oil
+     - 1 tsp balsamic vinegar
+     - 2 dl soured cream
+    actions:
+     - divider Quesadillas
+     - free_text Fry 280 g minced meat with 1 brown onion.
+     - free_text Rinse and coarsely chop 125 g tomatoes and 1 pot of coriander.
+     - free_text Drain 380 g beans and rinse them in cold water.
+     - free_text Mix the tomatoes, coriander, beans, 2 pinch pepper and 0.5 tsp salt in a bowl. Mash together lightly with a fork so that some of the beans are crushed.
+     - free_text Add the minced meat and mix.
+     - free_text Spread taco salsa over 4 tortillas. Sprinkle over 150 g cheese and spread the mince and tomato mixture out evenly.
+     - free_text Put the other 4 tortillas on top as a lid and press together firmly.
+     - free_text Heat 1 tbsp oil in a frying pan and fry each tortilla for about 2 min on each side over medium heat so that they get a nice golden-brown surface.
+     - divider Guacamole
+     - free_text Blend the flesh of 2 avocados, 1 clove garlic and the juice of 0.5 lemon to a paste using a stick blender.
+     - free_text Season to taste with salt and pepper.
+     - divider Sides
+     - free_text Rinse 70 g salad leaves and drizzle over 0.5 tbsp oil and 1 tsp vinegar.
+     - free_text Cut each quesadilla into 4 pieces and serve with the guacamole and salad.

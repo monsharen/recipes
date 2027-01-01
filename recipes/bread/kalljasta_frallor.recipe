@@ -7,6 +7,7 @@ metadata:
     estimatedPrepTime: 30 min
     servings: 10-12 st
     types: [Bread]
+    languages: [sv, en]
 
 ingredients:
     - 25 g jäst
@@ -31,3 +32,33 @@ actions:
     - free_text Ta bunken ur kylen, häll ut lite mjöl på bänken. Stjälp ut degen och skär med degskrapa eller kniv lite oregelbundna bitar, ca 10x10 cm. Lägg på bakplåtspapper på plåt.
     - free_text Grädda i ugn ca 12-15 min.
     - free_text Låt svalna på galler och sedan är det bara till att hugga in!
+
+translations:
+  en:
+    name: Overnight bread rolls (kalljästa frallor)
+    description: Easy to make, with a fantastic result. The choice of flour matters, of course; preferably use a high-protein flour such as Manitoba Cream (the purple flour bag on the shelf) or at least strong white flour (vetemjöl special) - I like Starke, which also comes from Ramlösa Kvarn. The dough is worked together by hand, no machine needed. The result is crisp, rustic, fluffy yet chewy rolls that are perfect as breakfast rolls. From http://smorosocker.se/kalljasta-frallor/
+    notes: Tip for checking whether they are done - look at the underside, it should be golden brown.
+    estimatedPrepTime: 30 min
+    servings: 10-12 pcs
+    ingredients:
+     - 25 g yeast
+     - 5 dl cold water
+     - 2 tsp salt
+     - 1 tbsp honey
+     - 2 tbsp olive oil
+     - 10 dl flour
+     - 1 dl flour (extra if needed)
+    actions:
+     - divider In the evening
+     - free_text Use a large bowl and dissolve 25 g yeast in 2 dl cold water. Then add another 3 dl cold water.
+     - free_text Add 2 tsp salt, 1 tbsp honey and 2 tbsp olive oil and stir.
+     - free_text Then add 7 dl flour and stir together
+     - free_text Gradually add more flour (3-4 dl) until it becomes a dough. The dough should be quite stretchy & sticky but start to come away from the sides.
+     - free_text Dust a little flour over the dough and cover the bowl with cling film.
+     - free_text Leave at room temperature for about 30-45 min. Check that you can see it starting to rise.
+     - free_text Put the bowl in the fridge overnight (8-12 h).
+     - divider In the morning
+     - free_text Set the oven to 250 °C
+     - free_text Take the bowl out of the fridge and sprinkle a little flour on the worktop. Tip out the dough and cut it with a dough scraper or knife into slightly irregular pieces, about 10x10 cm. Place on baking paper on a baking tray.
+     - free_text Bake in the oven for about 12-15 min.
+     - free_text Leave to cool on a wire rack, and then all that is left is to tuck in!

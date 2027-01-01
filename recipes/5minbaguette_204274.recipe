@@ -4,6 +4,7 @@ metadata:
     - https://i.ytimg.com/vi/Z-husjZkxHw/maxresdefault.jpg
   description: From https://youtu.be/Z-husjZkxHw?si=86ULK5AQLAmTr8Mu 
   types: [Bread]
+  languages: [sv, en]
   estimatedPrepTime: 10 h
   servings: 4 Baguettes
 
@@ -26,3 +27,28 @@ actions:
  - free_text Gör 4 snitt på ovansidan av varje baguette med degkniv eller rakblad.
  - free_text Lägg 2 isbitar på botten av ugnen.
  - free_text Grädda baguetterna i nedre delen av ugnen i 25 min.
+
+translations:
+  en:
+    name: 5-minute baguette
+    description: From https://youtu.be/Z-husjZkxHw?si=86ULK5AQLAmTr8Mu
+    estimatedPrepTime: 10 h
+    servings: 4 baguettes
+    ingredients:
+     - 950 g flour
+     - 2.5 tsp salt
+     - 15 g yeast
+     - 730 ml water
+    actions:
+     - divider Make the dough
+     - free_text Mix 950 g flour, 2.5 tsp salt, 15 g yeast and 730 ml water with the handle of a wooden spoon. Do not knead.
+     - free_text Leave to rise for 10 hours at room temperature.
+     - divider Bake the bread
+     - free_text Set the oven to 250 °C.
+     - free_text Flour the worktop or another surface.
+     - free_text Carefully tip the dough out onto the floured surface.
+     - free_text Divide the dough into 4 pieces.
+     - free_text Gently stretch one piece of dough at a time into a baguette and place on a baking tray.
+     - free_text Make 4 slashes on top of each baguette with a dough knife or a razor blade.
+     - free_text Put 2 ice cubes on the bottom of the oven.
+     - free_text Bake the baguettes in the lower part of the oven for 25 min.

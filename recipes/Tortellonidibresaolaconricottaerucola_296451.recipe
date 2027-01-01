@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/v53Dgf9.jpeg
   description: From https://blog.giallozafferano.it/rossellainpadella/ricetta-tortelloni-di-bresaola-con-ricotta-e-rucola/ 
   types: [Starter]
+  languages: [sv, en]
   estimatedPrepTime: 20 min
   servings: 12 portioner
 
@@ -25,3 +26,27 @@ actions:
  - free_text Lägg en sked smet på varje skiva av de 100 g bresaola, stäng skivan i två delar genom att trycka på kanterna så att de fäster. Stäng sedan inåt på fyllningssidan och försegla förslutningen. Det ska se ut som en tortellino/tortellone.
  - free_text Lägg upp all tortellon på ett fat, dekorera med 20 g grovriven grana padano, en näve hackad rucola, rivet citronskal och en klick extra virgin olivolja.
  - free_text Låt den om möjligt vila några minuter i kylen innan servering.
+
+translations:
+  en:
+    name: Tortelloni di bresaola con ricotta e rucola
+    description: From https://blog.giallozafferano.it/rossellainpadella/ricetta-tortelloni-di-bresaola-con-ricotta-e-rucola/
+    estimatedPrepTime: 20 min
+    servings: 12 servings
+    ingredients:
+     - 100 g bresaola (sliced)
+     - 40 g rocket
+     - 1 u salt
+     - 1 u nutmeg
+     - 1 u grated lemon zest
+     - 500 g ricotta
+     - 30 g finely grated Grana Padano
+     - 20 g coarsely grated Grana Padano for decoration
+     - 1 u pepper
+     - 1 u olive oil
+    actions:
+     - free_text Wash 40 g rocket and pat it dry with kitchen paper, then finally chop it with a knife.
+     - free_text Mix 500 g ricotta with 30 g finely grated Parmesan, a pinch of salt, pepper and nutmeg and the chopped rocket in a bowl.
+     - free_text Put a spoonful of the mixture on each slice of the 100 g bresaola and fold the slice in half, pressing the edges so that they stick. Then fold inwards on the filling side and seal the join. It should look like a tortellino/tortellone.
+     - free_text Arrange all the tortelloni on a serving dish and decorate with 20 g coarsely grated Grana Padano, a handful of chopped rocket, grated lemon zest and a drizzle of extra virgin olive oil.
+     - free_text If possible, let them rest in the fridge for a few minutes before serving.

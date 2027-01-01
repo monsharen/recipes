@@ -4,6 +4,7 @@ metadata:
     - empty.png
   description: Thanksgiving
   types: [Side]
+  languages: [en, sv]
   estimatedPrepTime: 1 h
 
 ingredients:
@@ -29,3 +30,31 @@ actions:
  - free_text In a large measuring cup add the 2 cups broth, 1 egg and 4 tbsp butter and whisk together before adding to the bowl and tossing.
  - free_text Put into 9x13 pan, press down slightly.
  - free_text Bake for 40-45 minutes or until crispy on top.
+
+translations:
+  sv:
+    name: Enkel brödfyllning med äpple och korv (stuffing)
+    description: Thanksgiving
+    estimatedPrepTime: 1 tim
+    ingredients:
+     - 6 kopp tärnat franskbröd, som fått ligga framme i 2 dagar och torka
+     - 450 g fläskkorvar av typen breakfast sausage (1 pound)
+     - 1 st gul lök
+     - 0.5 kopp selleri, hackad
+     - 2 st äpplen, Fuji eller Granny Smith, hackade
+     - 2 tsk torkad salvia
+     - 1 tsk torkad timjan
+     - 0.25 kopp finhackad färsk persilja
+     - 2 kopp kycklingbuljong
+     - 1 st ägg
+     - 4 msk osaltat smör, smält
+    actions:
+     - free_text Värm ugnen till 190 grader.
+     - free_text Om du inte har låtit brödet torka, rosta de 6 kopparna brödtärningar på bakplåtar i 10-12 minuter.
+     - free_text Stek korven i en stekpanna tills den fått färg och ta sedan upp den ur pannan.
+     - free_text Låt svalna och skär i skivor på 1/2 inch (drygt 1 cm).
+     - free_text Lägg i löken, 0.5 kopp selleri och 2 äpplen och stek i 3-4 minuter.
+     - free_text Lägg allt bröd, korv, äpple, lök, selleri, 2 tsk salvia, 1 tsk timjan och 0.25 kopp persilja i en stor skål.
+     - free_text Häll 2 koppar buljong, 1 ägg och 4 msk smör i ett stort måttglas och vispa ihop innan du häller det i skålen och blandar om.
+     - free_text Lägg i en form på 9x13 inch (ca 23x33 cm) och tryck till lätt.
+     - free_text Grädda i 40-45 minuter eller tills ytan är knaprig.

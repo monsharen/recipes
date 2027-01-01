@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/c5KrgGw_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://www.matmalin.se/enkel-bearnaisesas-recept-pa-liten-sats/
   types: [Sauce]
+  languages: [sv, en]
 
 ingredients:
  - 150 g smör
@@ -24,3 +25,26 @@ actions:
  - free_text Om såsen blir för tunn kan du värma den försiktigt samtidigt som du vispar för att få den lite tjockare.
  - free_text Tillsätt 2 tsk dragon i vinäger och 2 krm salt. Smaka av.
  - free_text Har du cayennepeppar hemma kan du dofta över ett uns.
+
+translations:
+  en:
+    name: Bearnaise
+    description: From https://www.matmalin.se/enkel-bearnaisesas-recept-pa-liten-sats/
+    ingredients:
+     - 150 g butter
+     - 1 u shallot, chopped
+     - 1 dl water
+     - 3 tbsp white wine vinegar
+     - 4 u egg yolks, at room temperature
+     - 2 tsp tarragon in vinegar
+     - 2 pinch salt
+     - 1 dash cayenne pepper, optional
+    actions:
+     - free_text Melt 150 g butter in a saucepan and set aside.
+     - free_text Bring 1 dl water, 3 tbsp vinegar and 1 shallot to the boil. Reduce until about 1 tbsp remains.
+     - free_text Strain into a cup through a tea strainer.
+     - free_text Pour back into the saucepan and add 4 egg yolks. Whisk vigorously over a low heat until it becomes a fluffy foam and starts to thicken.
+     - free_text Take the saucepan off the hob and whisk in the 150 g melted butter, a little at a time. Pour it in a thin stream while whisking thoroughly.
+     - free_text If the sauce turns out too thin, you can warm it gently while whisking to thicken it a little.
+     - free_text Add 2 tsp tarragon in vinegar and 2 pinches of salt. Taste and adjust the seasoning.
+     - free_text If you have cayenne pepper at home, you can dust a tiny pinch over the top.

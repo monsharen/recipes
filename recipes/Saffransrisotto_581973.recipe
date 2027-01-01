@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/t5xt0vV_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://receptfavoriter.se/recept/saffransrisotto.html 
   types: [Side,Main]
+  languages: [sv, en]
 
 ingredients:
  - 1 tbsp olivolja
@@ -27,3 +28,29 @@ actions:
  - free_text Blanda 0.5 g saffran i 3 msk buljong i ett glas eller skål. Tillsätt i risotton.
  - free_text Risotton tjocknar något av osten och smöret men ska vara likt lös och krämig likt risgrynsgröt i konsistensen. Tillsätt ev. mer buljong.
  - free_text Smaka av risotton om det behövs med salt.
+
+translations:
+  en:
+    name: Saffron risotto
+    description: From https://receptfavoriter.se/recept/saffransrisotto.html
+    ingredients:
+     - 1 tbsp olive oil
+     - 1 tbsp butter
+     - 0.5 u brown onion or 2 small shallots
+     - 3 dl short-grain rice, avorio or carnaroli rice, risotto rice
+     - 2 dl neutral white wine
+     - 10 dl vegetable stock, chicken stock or water with 2 stock cubes
+     - 0.5 dl grated parmesan or Grana Padano
+     - 0.5 g saffron, one packet
+    actions:
+     - free_text Peel, halve and finely chop 0.5 brown onion.
+     - free_text Measure 10 dl stock into a jug. If you are using water and stock cubes, dissolve the stock in hot water.
+     - free_text Sweat the onion and 3 dl risotto rice in 1 tbsp olive oil and 1 tbsp butter in a large saucepan.
+     - free_text Add 2 dl white wine, stir and bring to the boil.
+     - free_text Cook the risotto over medium heat for 20 minutes, stirring now and then and adding stock gradually as the risotto cooks down. Save 3 tbsp stock for later.
+     - free_text Make sure the risotto always has liquid that is bubbling.
+     - free_text Meanwhile, finely grate 0.5 dl parmesan or Grana Padano.
+     - free_text Fold in 0.5 dl grated cheese and 1 knob of butter.
+     - free_text Mix 0.5 g saffron into 3 tbsp stock in a glass or bowl. Add to the risotto.
+     - free_text The risotto thickens a little from the cheese and butter but should be loose and creamy, like rice porridge in consistency. Add more stock if needed.
+     - free_text Season the risotto with salt if it needs it.

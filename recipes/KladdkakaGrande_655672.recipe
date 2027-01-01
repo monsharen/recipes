@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.io/6pUW8Gr_d.webp?maxwidth=640&shape=thumb&fidelity=medium
   description: From https://www.mathem.se/recept/kladdkaka-grande?storeId=23&gclid=Cj0KCQiAofieBhDXARIsAHTTldrzLsPgSbXBKkUMHCIm4odjQRAir-YZ9Shpi-KfeqEYcC6S9wb7r4YaAv6oEALw_wcB 
   types: [Dessert]
+  languages: [sv, en]
 
 ingredients:
  - 150 g smör
@@ -21,3 +22,23 @@ actions:
  - free_text Vispa ihop 3 st ägg och 3 dl strösocker lätt och rör ner det smälta smöret.
  - free_text Blanda 3.5 dl vetemjöl, 1 dl kakao, 1 tsk vaniljsocker och 1 nypa salt och rör ner i äggsmeten.
  - free_text Häll smeten i formen och grädda kakan i nedre delen av ugnen i 200 grader i cirka 12 minuter
+
+translations:
+  en:
+    name: Swedish sticky chocolate cake (Kladdkaka Grande)
+    description: From https://www.mathem.se/recept/kladdkaka-grande?storeId=23&gclid=Cj0KCQiAofieBhDXARIsAHTTldrzLsPgSbXBKkUMHCIm4odjQRAir-YZ9Shpi-KfeqEYcC6S9wb7r4YaAv6oEALw_wcB
+    ingredients:
+     - 150 g butter
+     - 3 u Eggs
+     - 3 dl Caster sugar
+     - 3.5 dl Plain flour
+     - 1 dl Cocoa powder
+     - 1 tsp Vanilla sugar
+     - 1 dash Fine salt
+    actions:
+     - free_text Heat the oven to 200 °C
+     - free_text Grease a tin, about 22 cm in diameter, with butter and coat it with desiccated coconut
+     - free_text Melt 150 g butter
+     - free_text Lightly whisk together 3 eggs and 3 dl caster sugar and stir in the melted butter.
+     - free_text Mix 3.5 dl plain flour, 1 dl cocoa powder, 1 tsp vanilla sugar and 1 dash salt and stir into the egg mixture.
+     - free_text Pour the batter into the tin and bake the cake in the lower part of the oven at 200 °C for about 12 minutes

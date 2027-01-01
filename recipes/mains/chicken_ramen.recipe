@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/Dmzj0mI.png
   description:
   types: [Soup,Noodles,Main]
+  languages: [sv, en]
 
 ingredients:
 - 2 u kycklinglårfilé
@@ -28,3 +29,29 @@ actions:
   - free_text Tillsätt champinjonerna och stek några minuter till. Lägg över i en kastrull.
   - free_text Tillsätt 3 tsk sesamolja, 1.5 msk soja, 2 tsk torkat citrongräs, 1 l vatten, 2 st smulade hönsbuljongtärningar, 1 msk färsk riven ingefära och 150 g nudlar. Koka i 5 minuter.
   - free_text Servera i djupa skålar toppat med 0.5 st kokt ägg, 1 st limeskiva och koriander.
+
+translations:
+  en:
+    name: Chicken Ramen
+    ingredients:
+     - 2 u chicken thigh fillets
+     - 2 u chicken stock cube(s)
+     - 150 g noodles, any kind
+     - 1 tbsp freshly grated ginger
+     - 1 u garlic clove(s)
+     - 1 tsp rapeseed oil
+     - 3 tsp sesame oil
+     - 1.5 tbsp soy sauce
+     - 2 pinch black pepper
+     - 2 tsp lemongrass, dried
+     - 1 l water
+     - 6 u mushrooms
+     - 0.5 u boiled egg
+     - 1 u slice of lime
+     - 1 u coriander
+    actions:
+     - free_text Cut 2 u chicken thigh fillets into pieces and slice 6 u mushrooms.
+     - free_text Fry the chicken thigh fillets in a frying pan in 1 tsp rapeseed oil with 2 pinch black pepper and 1 u crushed garlic clove.
+     - free_text Add the mushrooms and fry for a few more minutes. Transfer to a saucepan.
+     - free_text Add 3 tsp sesame oil, 1.5 tbsp soy sauce, 2 tsp dried lemongrass, 1 l water, 2 u crumbled chicken stock cubes, 1 tbsp freshly grated ginger and 150 g noodles. Boil for 5 minutes.
+     - free_text Serve in deep bowls topped with 0.5 u boiled egg, 1 u slice of lime and coriander.

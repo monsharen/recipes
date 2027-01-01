@@ -4,6 +4,7 @@ metadata:
     - images/flygande-jakob.jpg
   description:
   types: [Main]
+  languages: [sv, en]
 
 ingredients:
  - 400 g kyckling
@@ -28,3 +29,29 @@ actions:
  - free_text Bred över kycklingen.
  - free_text Grädda i ugnen i 15–20 minuter tills rätten fått fin färg.
  - free_text Strö över en näve hackade jordnötter (0.5 dl) vid servering.
+
+translations:
+  en:
+    name: Flying Jacob (Flygande Jakob)
+    ingredients:
+     - 400 g chicken
+     - 2 tbsp butter
+     - 200 g mushrooms
+     - 200 g diced bacon
+     - 1 u salt and pepper
+     - 1 u banana
+     - 4 dl whipping cream
+     - 3 tbsp unsweetened chilli sauce, ketchup or tomato purée (3 – 4 tbsp)
+     - 1 tsp yellow curry powder
+     - 0.5 dl salted peanuts
+    actions:
+     - free_text Heat the oven to 200 °C.
+     - free_text Fry 400 g chicken in 2 tbsp butter.
+     - free_text Cut 200 g mushrooms into smaller pieces and brown them together with 200 g diced bacon and the chicken.
+     - free_text Season with salt and pepper to taste.
+     - free_text Peel 1 banana and slice it thinly.
+     - free_text Put everything in a greased ovenproof dish.
+     - free_text Whip 4 dl cream fairly loosely and stir in 3 – 4 tbsp chilli sauce, 1 tsp curry powder and, if you like, a little salt and pepper.
+     - free_text Spread over the chicken.
+     - free_text Bake in the oven for 15–20 minutes until the dish has a nice colour.
+     - free_text Scatter over a handful of chopped peanuts (0.5 dl) when serving.

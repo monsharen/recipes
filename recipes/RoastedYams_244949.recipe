@@ -4,6 +4,7 @@ metadata:
     - images/roasted-yams.jpg
   description: Thanksgiving
   types: [Side]
+  languages: [en, sv]
   estimatedPrepTime: 1 h
 
 ingredients:
@@ -18,3 +19,20 @@ actions:
  - free_text Place yams on aluminum foil in tray.
  - free_text Bake for 45 to 50 minutes, or until tender.
  - free_text Season with salt and pepper if desired.
+
+translations:
+  sv:
+    name: Rostad jams
+    description: Thanksgiving
+    estimatedPrepTime: 1 tim
+    ingredients:
+     - 2 kopp tärnad jams (eller sötpotatis)
+     - 1 msk olivolja
+     - 6 st färska rosmarinkvistar, bladen avrepade och finhackade, stjälkarna slängs
+     - 1 st havssalt (eller Himalayasalt) och malen svartpeppar (efter smak, kan uteslutas)
+    actions:
+     - free_text Värm ugnen till 190 grader.
+     - free_text Blanda 2 kopp jams, 1 msk olja och rosmarinen i en stor skål och vänd försiktigt runt så att allt täcks.
+     - free_text Lägg jamsen på aluminiumfolie på en plåt.
+     - free_text Rosta i 45 till 50 minuter, eller tills den är mjuk.
+     - free_text Krydda med salt och peppar om du vill.

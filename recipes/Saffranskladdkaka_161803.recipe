@@ -4,6 +4,7 @@ metadata:
     - empty.png
   description:
   types: [Dessert]
+  languages: [sv, en]
   servings: 12 bitar
 
 ingredients:
@@ -37,3 +38,38 @@ actions:
  - free_text Riv citronskal och blanda med philadelphia och en matsked florsocker.
  - divider Till servering
  - free_text Servera gärna med hallon eller rårörda lingon och citronkräm.
+
+translations:
+  en:
+    name: Saffron sticky cake (saffranskladdkaka)
+    servings: 12 slices
+    ingredients:
+     - divider Cake
+     - 100 g butter + butter for the tin
+     - 0.5 g saffron
+     - 100 g white chocolate
+     - 2 u eggs
+     - 2 dl caster sugar
+     - 2 dl plain flour (2 dl equals 120 g)
+     - 1 u bag of flaked almonds
+     - divider To serve
+     - 1 u lemon
+     - 1 tbsp icing sugar
+     - 1 u Philadelphia or crème fraîche
+     - 1 u raspberries or raw-stirred lingonberries
+    actions:
+     - divider Method
+     - free_text Set the oven to <b>175 °C</b>.
+     - free_text Grease a springform tin, about <b>24 cm</b> in diameter (for 12 slices).
+     - free_text Melt 100 g butter in a saucepan, then take the pan off the heat.
+     - free_text Stir in 0.5 g saffron.
+     - free_text Break 100 g white chocolate into small pieces and add them to the butter, stirring until the chocolate melts.
+     - free_text Mix 2 eggs and 2 dl caster sugar in a bowl.
+     - free_text Stir in the butter mixture and ½ bag of flaked almonds, and fold in 2 dl plain flour.
+     - free_text Pour the batter into the tin. Scatter ½ bag of flaked almonds on top.
+     - free_text Bake the cake in the middle of the oven for about <b>20 minutes</b>.
+     - free_text Leave to cool in the tin on a wire rack. Let the cake get properly cold before serving.
+     - divider Making the lemon cream
+     - free_text Grate the lemon zest and mix with the Philadelphia and one tablespoon of icing sugar.
+     - divider To serve
+     - free_text Serve with raspberries or raw-stirred lingonberries and the lemon cream, if you like.

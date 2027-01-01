@@ -5,6 +5,7 @@ metadata:
   description: "Grapefruit Campari Mint Sorbet. A frozen aperitivo — intensely grapefruity, laced with Campari's bitter depth and lifted by fresh mint."
   notes: "Needs an ice cream machine. Contains alcohol, which softens the freeze — expect a longer churn and a longer firming time than the alcohol-free version."
   types: [Dessert, Ice Cream]
+  languages: [en, sv]
   estimatedPrepTime: 40 min + 5 h
   servings: 6
 
@@ -28,3 +29,30 @@ actions:
  - free_text <b>Chill thoroughly:</b> Refrigerate the base until completely cold, at least 120 minutes or overnight.
  - free_text <b>Churn:</b> Churn until soft-serve consistency, 25–30 minutes — the Campari slows freezing slightly, so it may take longer than the plain version.
  - free_text <b>Firm up in the freezer:</b> Transfer to a chilled container, press parchment against the surface, and freeze until scoopable, about 180 minutes — the alcohol extends the firming time.
+
+translations:
+  sv:
+    name: Sorbetto Pompelmo, Campari e Menta
+    description: Sorbet på grapefrukt, Campari och mynta. En fryst aperitivo — intensiv grapefruktsmak, med Camparins bittra djup och ett lyft av färsk mynta.
+    notes: Kräver glassmaskin. Innehåller alkohol, vilket gör att sorbeten fryser mjukare — räkna med längre körtid i maskinen och längre tid i frysen än för den alkoholfria varianten.
+    estimatedPrepTime: 40 min + 5 tim
+    servings: 6
+    ingredients:
+     - 600 ml färskpressad röd grapefruktjuice (ca 4 grapefrukter)
+     - 190 g strösocker
+     - 2 st röda grapefrukter, skalet (bara det yttersta skalet, inget av det vita)
+     - 15 st färska myntablad
+     - 2.5 msk Campari
+     - 1 msk färskpressad citronsaft
+     - 0.1 tsk fint salt
+    actions:
+     - divider Gör basen
+     - free_text <b>Riv skalet, pressa och dela upp:</b> Riv skalet av 2 st röda grapefrukter (bara det yttersta skalet, inget av det vita) och pressa dem sedan — plus fler vid behov — så att du får 600 ml färskpressad röd grapefruktjuice. Dela upp — 200 ml i en liten kastrull för att kokas ihop, 150 ml sparas till sockerlagen och resterande 250 ml i en skål i kylen.
+     - free_text <b>Koka ihop en del av juicen:</b> Sjud 200 ml juice på medelvärme tills hälften återstår, ca 100 ml, ungefär 8–9 minuter. Håll noga koll mot slutet — koncentrerad citrus bränner lätt vid. Ställ åt sidan och låt svalna.
+     - free_text <b>Gör sockerlagen med skal &amp; mynta:</b> Blanda de sparade 150 ml juice, 190 g strösocker och allt skal i en annan kastrull. Värm försiktigt under omrörning, bara tills sockret har löst sig — det ska inte sjuda. Ta från värmen, slå de 15 st färska myntabladen mellan handflatorna och rör ner dem, lägg på lock och låt dra i 15 minuter.
+     - free_text <b>Sila sockerlagen:</b> Sila sockerlagen och pressa ordentligt på skalet och myntan för att få ut oljorna. Släng det som blir kvar i silen. Sockerlagen ska dofta tydligt av mynta — det mildras när den späds ut i hela basen.
+     - free_text <b>Blanda och smaka av:</b> Blanda den råa juicen, den ihopkokta juicen, sockerlagen, 2.5 msk Campari, 1 msk färskpressad citronsaft och 0.1 tsk fint salt. Camparin tillsätts utan värme så att aromen bevaras. Smaka av — lite för söt när den är kall, kraftig grapefruktsmak, Camparins beska närvarande men rundad och myntan som en sval avslutning. Justera sockret om beskan sticker ut.
+     - divider Kyl, kör och frys
+     - free_text <b>Kyl ordentligt:</b> Ställ basen i kylen tills den är helt kall, minst 120 minuter eller över natten.
+     - free_text <b>Kör i glassmaskinen:</b> Kör tills sorbeten har mjukglasskonsistens, 25–30 minuter — Camparin gör att den fryser lite långsammare, så det kan ta längre tid än för varianten utan.
+     - free_text <b>Låt stelna i frysen:</b> Lägg över i en kyld burk, tryck bakplåtspapper mot ytan och frys tills sorbeten går att skopa, ca 180 minuter — alkoholen förlänger tiden det tar för den att stelna.

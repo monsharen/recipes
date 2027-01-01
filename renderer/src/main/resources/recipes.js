@@ -185,6 +185,13 @@ Promise.all([
           }
           return recipe[field] || '';
         },
+        // The language that text is actually in, so long words hyphenate by the right rules.
+        textLang(recipe) {
+          if (recipe.translations && recipe.translations[this.lang]) {
+            return this.lang;
+          }
+          return (recipe.languages && recipe.languages[0]) || 'sv';
+        },
         favoriteLabel(recipe) {
           const name = this.text(recipe, 'name');
           return this.isFavorite(recipe) ? this.t.favoriteRemoveNamed(name) : this.t.favoriteAddNamed(name);
@@ -232,8 +239,8 @@ Promise.all([
             localStorage.setItem('recipeSort', mode);
           } catch (e) { /* storage unavailable, ignore */ }
         },
-        // Recipes without a photo use the bundled empty.png placeholder; the card
-        // then skips the image column instead of reserving space for it.
+        // Recipes without a photo use the bundled empty.png placeholder; the front page
+        // then shows a placeholder tile of the same size instead.
         hasImage(recipe) {
           const image = (recipe.image || '').trim();
           return image !== '' && image !== 'empty.png';

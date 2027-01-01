@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/eRhZ5BM.png
   description: From  
   types: [Main]
+  languages: [sv, en]
   estimatedPrepTime: 45 min
   servings: 4
 
@@ -26,3 +27,28 @@ actions:
  - free_text Picka pajskalet med en gaffel och förgrädda det mitt i ugnen i ca 10 minuter. Låt svalna.
  - free_text Fördela 200 g västerbottensost i pajskalet.
  - free_text Blanda 2 ägg, 2 dl mjölk, salt och peppar, häll det över osten och grädda pajen mitt i ugnen i ca 30 minuter.
+
+translations:
+  en:
+    name: Per Morberg's Västerbotten cheese pie (västerbottenpaj)
+    description: From
+    estimatedPrepTime: 45 min
+    servings: 4
+    ingredients:
+     - 100 g butter
+     - 100 g plain flour (1 2/3 dl)
+     - 2 tbsp cold water
+     - 200 g Västerbotten cheese, coarsely grated
+     - 2 u eggs
+     - 2 dl milk or whipping cream
+     - 1 u Salt and freshly ground pepper
+    actions:
+     - free_text Heat the oven to 200 °C.
+     - divider Make the pastry
+     - free_text Chop 100 g butter and 100 g flour together into a crumbly mixture, or blitz in a food processor.
+     - free_text Add 2 tbsp water and quickly work it into a dough.
+     - free_text Press the dough out in a pie dish, about 24 cm in diameter, and put it in the fridge for 30 min.
+     - divider Assemble the pie
+     - free_text Prick the pastry case with a fork and blind-bake it in the middle of the oven for about 10 minutes. Leave to cool.
+     - free_text Spread 200 g Västerbotten cheese in the pastry case.
+     - free_text Mix 2 eggs, 2 dl milk, salt and pepper, pour it over the cheese and bake the pie in the middle of the oven for about 30 minutes.

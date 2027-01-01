@@ -784,9 +784,26 @@ input {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
     gap: 1.25rem;
-    /* A card without a photo is only as tall as its text, rather than a blank tile
-       stretched to match its neighbours. */
-    align-items: start;
+}
+
+/* A recipe without a photo gets a tile of the same size with the chef's hat on it, so
+   cards and list rows line up. */
+.recipe-card-img.recipe-placeholder,
+.recipe-list-thumb.recipe-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--brand-tint);
+}
+
+.recipe-placeholder .hat-mark {
+    width: 34%;
+    height: auto;
+    opacity: 0.55;
+}
+
+.recipe-list-thumb.recipe-placeholder .hat-mark {
+    width: 58%;
 }
 
 .recipe-card {

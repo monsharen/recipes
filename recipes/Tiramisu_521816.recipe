@@ -4,6 +4,7 @@ metadata:
     - https://i.imgur.com/0warSBp.png
   description: Från https://www.recepten.se/recept/tiramisu.html. Tänk på att inte doppa kexen för länge i vätskan för då blir de för blöta. Sedan så är det bara att följa instruktionerna, särskilt viktigt att vispa äggvitorna och sedan vända ner dem direkt i smeten och inte låta dem stå för då löses äggviteskummet upp och det blir för mycket vätska som gör att tiramisun flyter ut.
   types: [Dessert]
+  languages: [sv, en]
   estimatedPrepTime: 30 mins + 1 h
   servings: 6 portioner
 
@@ -43,3 +44,45 @@ actions:
  - divider Vid servering
  - free_text Precis innan servering siktar du över resterande 1 msk kakao.
  - image https://i.imgur.com/4OqBUFe.jpeg
+
+translations:
+  en:
+    name: Tiramisu
+    description: From https://www.recepten.se/recept/tiramisu.html. Take care not to dip the biscuits in the liquid for too long, or they will get too soggy. After that, just follow the instructions; it is especially important to whisk the egg whites and then fold them straight into the mixture and not let them stand, because then the egg white foam breaks down and there is too much liquid, which makes the tiramisu run.
+    estimatedPrepTime: 30 mins + 1 h
+    servings: 6 servings
+    ingredients:
+     - 2 u eggs
+     - 4 tbsp caster sugar
+     - 2 tbsp amaretto
+     - 225 g mascarpone
+     - 12 u savoiardi biscuits
+     - 1.5 dl coffee
+     - 1 tbsp cocoa powder
+     - 1 tbsp cocoa powder
+    actions:
+     - divider Mascarpone
+     - free_text Take out a dish that fits 6 u savoiardi biscuits laid side by side (about 15 x 20 cm or larger). The tiramisu mixture should not run if you do everything right, but if it runs anyway it helps to have used a dish that is not too big, because then it does not run as far.
+     - free_text Separate 2 u eggs. Pour the egg whites into a mixing bowl. Put the egg yolks in another mixing bowl and add 4 tbsp caster sugar.
+     - free_text Whisk the egg yolks and sugar into a smooth, pale yellow mixture.
+     - image https://i.imgur.com/C9V27eZ.jpeg
+     - free_text Add 225 g mascarpone and 2 tbsp amaretto and stir gently until evenly combined. Use a spoon or an electric whisk on the lowest speed.
+     - free_text Whisk the egg whites to a firm foam, fold them in gently and stir to a smooth mixture. The mascarpone mixture is now ready.
+     - image https://i.imgur.com/AM4W4O0.jpeg
+     - divider Assemble the cake
+     - free_text Brew 1.5 dl coffee or mix water with instant coffee powder.
+     - free_text Pour the 1.5 dl coffee into a wide, deep plate that is at least as wide as the biscuits, so that you can dip the whole underside of a biscuit.
+     - free_text Dip the underside of the 12 u savoiardi biscuits (about 1-2 seconds, and only the underside of the biscuit) in the coffee one at a time, and then put the wet biscuit in a dish. The coffee should soak up through half the biscuit from the underside. It should not be soaked through. The biscuit absorbs the liquid quickly. (The underside of the biscuit is the least sugary side.) If you dip the biscuits just enough, each biscuit takes up about the same amount of coffee and the amount of coffee is exactly right for all the biscuits.
+     - image https://i.imgur.com/6idDgvu.jpeg
+     - free_text Put the first 6 dipped biscuits (if you are making one batch) in the bottom of the dish.
+     - image https://i.imgur.com/Lora8xm.jpeg
+     - free_text Spread half of the mascarpone mixture on top. Sift over 1 tbsp cocoa powder.
+     - free_text Dip the remaining 6 u biscuits and put them on top.
+     - image https://i.imgur.com/liOfbYH.jpeg
+     - free_text Then spread on the last half of the mascarpone mixture.
+     - image https://i.imgur.com/Vaw8Ykq.jpeg
+     - divider Refrigerate until serving
+     - free_text Leave in the fridge until serving. At least 1 hour, but preferably longer. It only gets better from standing for a while, so making the tiramisu the day before serving works well.
+     - divider When serving
+     - free_text Just before serving, sift over the remaining 1 tbsp cocoa powder.
+     - image https://i.imgur.com/4OqBUFe.jpeg

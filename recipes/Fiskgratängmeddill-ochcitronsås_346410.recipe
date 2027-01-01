@@ -4,6 +4,7 @@ metadata:
     - images/fiskgratang.jpg
   description:
   types: [Main]
+  languages: [sv, en]
   servings: 4 portioner
 
 ingredients:
@@ -37,3 +38,38 @@ actions:
  - free_text Lägg 400 g fisk i mitten av en ugnsform. Salta, peppra och skeda moset runt fisken.
  - free_text Häll såsen över fisken och gratinera mitt i ugnen ca <b>20 min</b>.
  - free_text Toppa med 50 g krispiga sockerärter och 1 dl purjolök vid servering.
+
+translations:
+  en:
+    name: Fish gratin with dill and lemon sauce
+    servings: 4 servings
+    ingredients:
+     - divider Mashed potato
+     - 1 kg floury potatoes
+     - 2 tbsp butter
+     - 2 dl milk
+     - 1 tsp salt
+     - divider Dill and lemon sauce
+     - 2 dl crème fraîche
+     - 1 dl water
+     - 1 u fish stock cube
+     - 1 u lemon, finely grated zest and squeezed juice
+     - 1 dl finely chopped dill
+     - divider Fish
+     - 400 g cod fillet, thawed (or haddock or saithe)
+     - 0.5 tsp salt
+     - 0.5 tsp white pepper
+     - 50 g sugar snap peas, shredded
+     - 1 dl finely sliced leek
+    actions:
+     - free_text Set the oven to <b>200 °C</b>.
+     - divider Mashed potato
+     - free_text Peel 1 kg potatoes and boil them in salted water. Mash with a potato masher or a balloon whisk.
+     - free_text Add 2 tbsp butter, 2 dl milk and 1 tsp salt. Beat vigorously into a fluffy mash.
+     - divider Dill and lemon sauce
+     - free_text Bring 2 dl crème fraîche, 1 dl water and 1 stock cube to the boil.
+     - free_text Season to taste with lemon and stir in 1 dl dill.
+     - divider Bake
+     - free_text Place 400 g fish in the middle of an ovenproof dish. Season with salt and pepper and spoon the mash around the fish.
+     - free_text Pour the sauce over the fish and bake in the middle of the oven for about <b>20 min</b>.
+     - free_text Top with 50 g crisp sugar snap peas and 1 dl leek when serving.

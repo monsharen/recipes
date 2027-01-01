@@ -4,6 +4,7 @@ metadata:
     - https://i.pinimg.com/originals/ec/90/dc/ec90dc2cdc818587bb0f5b8d9883c25b.jpg
   description: Glöggen blir ca 18%
   types: [Drink]
+  languages: [sv, en]
 
 ingredients:
  - 5 u liter svagdricka Pripps
@@ -19,3 +20,21 @@ actions:
  - free_text Rör ner 3 dl socker varje dag tills sockret är slut.
  - free_text Låt stå rumsvarmt i 5 veckor efter att allt sockret är tillsatt.
  - free_text Sila och häll på flaskor.
+
+translations:
+  en:
+    name: Glögg (Swedish mulled wine)
+    description: The glögg ends up at about 18%
+    ingredients:
+     - 5 u litres of Pripps svagdricka (Swedish small beer)
+     - 2 u bags of whole cloves
+     - 1 u bag of cardamom seeds
+     - 3 u cinnamon sticks
+     - 50 g fresh yeast
+     - 300 g raisins
+     - 2 kg sugar
+    actions:
+     - free_text Mix 5 litres of svagdricka, 2 bags of cloves, 1 bag of cardamom seeds, 3 cinnamon sticks, 50 grams of fresh yeast and 300 grams of raisins.
+     - free_text Stir in 3 dl sugar every day until the sugar is used up.
+     - free_text Leave at room temperature for 5 weeks after all the sugar has been added.
+     - free_text Strain and pour into bottles.

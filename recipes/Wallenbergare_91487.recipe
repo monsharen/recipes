@@ -4,6 +4,7 @@ metadata:
     - https://i0.wp.com/media.zeinaskitchen.se/2020/07/havets-wallenbergare-29.jpg?fit=1118%2C1500&ssl=1
   description: From Www.google.com 
   types: [Main]
+  languages: [sv, en]
   estimatedPrepTime: 
   servings: 
 
@@ -29,3 +30,29 @@ actions:
  - free_text Lägg över på en plåt eller ugnsform.
  - free_text Grädda i 20 min i mitten av ugnen.
  - free_text Dags att göra potatismos, brunsås, ärtor etc.
+
+translations:
+  en:
+    name: Wallenbergare (Swedish veal patties)
+    description: From Www.google.com
+    ingredients:
+     - 500 g veal mince, finely ground
+     - 3 u egg yolks
+     - 3 dl whipping cream
+     - 1 dl breadcrumbs, sifted
+     - 2 pinch four-spice mix, known as épice riche (ground dried allspice, white pepper, cloves, nutmeg)
+     - 0.5 tsp salt
+     - 1 pinch white pepper
+    actions:
+     - free_text Mix 3 dl cream with 1 dl breadcrumbs and leave to stand for 10 min.
+     - free_text Set the oven to 175 °C.
+     - free_text Put 500 g finely ground veal mince in a bowl and add 3 u egg yolks.
+     - free_text Add 0.5 tsp salt, 1 pinch white pepper and, if you like, 2 pinch four-spice mix.
+     - free_text Add the breadcrumb mixture and mix thoroughly.
+     - divider Time to fry and bake
+     - free_text Heat a frying pan with butter in it.
+     - free_text Divide the mince into four parts. Shape into round burgers or patties about 2 cm thick. Sprinkle over a layer of breadcrumbs, turn and sprinkle breadcrumbs on the other side.
+     - free_text Brown each side for a few minutes. Be careful when you turn them.
+     - free_text Transfer to a baking tray or ovenproof dish.
+     - free_text Bake for 20 min in the middle of the oven.
+     - free_text Time to make mashed potatoes, gravy, peas etc.
