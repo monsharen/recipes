@@ -3,7 +3,7 @@ metadata:
   images:
     - empty.png
   description: Thanksgiving
-  types: [Side]
+  types: [Side, Meat]
   languages: [en, sv]
   estimatedPrepTime: 1 h
 

@@ -3,7 +3,7 @@ metadata:
   images:
     - images/fiskgratang.jpg
   description:
-  types: [Main]
+  types: [Main, Fish, Swedish]
   languages: [sv, en]
   servings: 4 portioner
 

@@ -3,7 +3,7 @@ metadata:
   images:
     - https://drinkoteket.se/wp-content/uploads/campari-sour.jpg
   description: From https://drinkoteket.se/recept/campari-sour/ 
-  types: [Drink]
+  types: [Drink, Cocktail]
   languages: [sv, en]
   estimatedPrepTime: 5 min
   servings: 1 drink

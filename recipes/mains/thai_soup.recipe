@@ -3,7 +3,7 @@ metadata:
   images:
     - https://i.imgur.com/bInE8oc.png
   description:
-  types: [Main]
+  types: [Main, Soup, Chicken]
   languages: [en, sv]
 
 ingredients:

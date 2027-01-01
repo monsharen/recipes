@@ -3,7 +3,7 @@ metadata:
   images:
     - https://mojo.generalmills.com/api/public/content/QdQ9AU1brE2-x_X-0PKStg_gmi_hi_res_jpeg.jpeg?v=3a8229b6&t=466b54bb264e48b199fc8e83ef1136b4
   description: From  
-  types: [Drink]
+  types: [Drink, Cocktail]
   languages: [en, sv]
   estimatedPrepTime: 5 mins
   servings: 1 drink

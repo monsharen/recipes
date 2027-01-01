@@ -3,7 +3,7 @@ metadata:
   images:
     - https://assets.icanet.se/e_sharpen:80,q_auto,dpr_1.25,w_718,h_718,c_lfill/imagevaultfiles/id_231370/cf_259/klassisk_vasterbottenpaj.jpg
   description: From https://www.ica.se/recept/klassisk-vasterbottenpaj-725368/
-  types: [Main,Pie]
+  types: [Main, Pie, Swedish]
   languages: [sv, en]
   estimatedPrepTime: 1 tim 45 min
   servings: 8 port

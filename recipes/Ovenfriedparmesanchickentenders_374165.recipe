@@ -3,7 +3,7 @@ metadata:
   images:
     - images/chicken-tenders.jpg
   description:
-  types: [Main]
+  types: [Main, Chicken]
   languages: [en, sv]
   estimatedPrepTime: 35 min
 

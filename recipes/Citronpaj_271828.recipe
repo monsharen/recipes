@@ -3,7 +3,7 @@ metadata:
   images:
     - images/citronpaj.jpg
   description:
-  types: [Dessert, Pie]
+  types: [Dessert, Pie, Baking]
   languages: [sv, en]
 
 ingredients:

@@ -3,7 +3,7 @@ metadata:
   images:
     - https://i.ytimg.com/vi/Z-husjZkxHw/maxresdefault.jpg
   description: From https://youtu.be/Z-husjZkxHw?si=86ULK5AQLAmTr8Mu 
-  types: [Bread]
+  types: [Bread, Baking]
   languages: [sv, en]
   estimatedPrepTime: 10 h
   servings: 4 Baguettes

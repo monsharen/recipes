@@ -3,7 +3,7 @@ metadata:
   images:
     - https://receptfavoriter.se/sites/default/files/loksill_ver2_1200_8.jpg
   description: Från https://receptfavoriter.se/recept/loeksill.html
-  types: [Starter, Side]
+  types: [Starter, Side, Fish, Swedish]
   languages: [sv, en]
   estimatedPrepTime: 20 min + 5 tim
   servings: 4 portioner

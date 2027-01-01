@@ -3,7 +3,7 @@ metadata:
   images:
     - https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Julbord_sill.jpg/960px-Julbord_sill.jpg
   description: Från handskrivet familjerecept
-  types: [Starter, Side]
+  types: [Starter, Side, Fish, Swedish]
   languages: [sv, en]
   estimatedPrepTime: 30 min + 2 dygn
   servings: 6

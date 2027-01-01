@@ -3,7 +3,7 @@ metadata:
   images:
     - https://d2emrwntfjrhkd.cloudfront.net/content/uploads/2016/04/141_003090-e1459968014322.jpg
   description: From https://ekoladan.se/recept/pasta-med-kramig-zucchini 
-  types: [Main,Pasta]
+  types: [Main, Pasta, Vegetarian]
   languages: [sv, en]
   estimatedPrepTime: 30 min
   servings: 2 portioner

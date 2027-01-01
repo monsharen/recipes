@@ -48,12 +48,24 @@ metadata:
 Everything else is optional. Every value is
 stored as-is (strings), so `estimatedPrepTime` and `servings` accept any human text.
 
-**types** are free-form tags used for filtering on the front page. Observed values:
-`Bread, Cookies, Dessert, Drink, Ice Cream, Main, Pasta, Pie, Side, Sauce, Marinade, Stew,
-Sausage, Soup, Noodles, Starter, Pastry`. Write them in English exactly like this (`Main`,
-not `Mains`): the front page shows them in Swedish and merges nothing, so a variant
-spelling becomes its own category. Reuse existing tags where possible; multiple allowed:
-`types: [Main, Stew]`.
+**types** are the tags used for filtering on the front page. Give a recipe every tag that
+fits, course first: `types: [Main, Stew, Chicken, Italian]`. Write them in English exactly as
+below; the front page shows them in the reader's language (the names are in `recipes.js`), and
+a tag it does not know is shown as written and becomes its own filter.
+
+| Group | Tags |
+|---|---|
+| Course | `Main`, `Starter`, `Side`, `Dessert`, `Drink`, `Sauce`, `Bread` |
+| Main ingredient | `Chicken`, `Meat`, `Fish` (fish and seafood), `Vegetarian` |
+| Kind of dish | `Soup`, `Stew`, `Pie`, `Pasta`, `Baking`, `Cake`, `Cookies`, `Ice Cream`, `Cocktail` |
+| Cuisine and occasion | `Swedish`, `Italian`, `Christmas` |
+
+- `Baking` is anything baked from a dough or batter: bread, cakes, cookies and sweet pies.
+- `Sauce` also covers marinades and condiments.
+- `Vegetarian` is for savoury dishes without meat, fish or their stock; desserts do not need it.
+- `Cocktail` is a drink with alcohol.
+- Add a new tag when several recipes would share it, and give it a name in both languages
+  in `recipes.js`.
 
 ## ingredients
 

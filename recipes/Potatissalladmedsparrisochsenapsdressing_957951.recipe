@@ -3,7 +3,7 @@ metadata:
   images:
     - https://images.recept.se/images/recipes/potatissallad-med-sparris-och-senapsdressing_22801.jpg?fit=crop&crop=focalpoint&auto=format&fp-x=0.52548089365036&fp-y=0.57606776055066&fp-z=1.1302832013979&w=600&h=600
   description: From https://recept.se/recept/potatissallad-med-sparris-och-senapsdressing 
-  types: [Side, Main]
+  types: [Side, Main, Vegetarian]
   languages: [sv, en]
   estimatedPrepTime: 40 min
   servings: 6 pers

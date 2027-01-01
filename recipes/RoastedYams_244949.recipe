@@ -3,7 +3,7 @@ metadata:
   images:
     - images/roasted-yams.jpg
   description: Thanksgiving
-  types: [Side]
+  types: [Side, Vegetarian]
   languages: [en, sv]
   estimatedPrepTime: 1 h
 

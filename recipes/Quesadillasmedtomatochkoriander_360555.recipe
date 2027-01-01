@@ -3,7 +3,7 @@ metadata:
   images:
     - images/quesadillas.jpg
   description:
-  types: [Main]
+  types: [Main, Meat]
   languages: [sv, en]
 
 ingredients:

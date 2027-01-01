@@ -100,15 +100,25 @@ const STRINGS = {
 
 // Recipe files tag their category with these English words; each has a name per language.
 const TYPE_LABELS = {
-  'main': { en: 'Main', sv: 'Huvudrätt' }, 'mains': { en: 'Main', sv: 'Huvudrätt' },
-  'dessert': { en: 'Dessert', sv: 'Efterrätt' }, 'side': { en: 'Side', sv: 'Tillbehör' },
-  'drink': { en: 'Drink', sv: 'Dryck' }, 'starter': { en: 'Starter', sv: 'Förrätt' },
-  'bread': { en: 'Bread', sv: 'Bröd' }, 'pie': { en: 'Pie', sv: 'Paj' }, 'stew': { en: 'Stew', sv: 'Gryta' },
-  'sauce': { en: 'Sauce', sv: 'Sås' }, 'ice cream': { en: 'Ice cream', sv: 'Glass' },
-  'soup': { en: 'Soup', sv: 'Soppa' }, 'pasta': { en: 'Pasta', sv: 'Pasta' }, 'cookies': { en: 'Cookies', sv: 'Kakor' },
-  'sausage': { en: 'Sausage', sv: 'Korv' }, 'pastry': { en: 'Pastry', sv: 'Bakverk' },
-  'noodles': { en: 'Noodles', sv: 'Nudlar' }, 'marinade': { en: 'Marinade', sv: 'Marinad' }
+  // Course
+  'main': { en: 'Main', sv: 'Huvudrätt' }, 'starter': { en: 'Starter', sv: 'Förrätt' },
+  'side': { en: 'Side', sv: 'Tillbehör' }, 'dessert': { en: 'Dessert', sv: 'Efterrätt' },
+  'drink': { en: 'Drink', sv: 'Dryck' }, 'sauce': { en: 'Sauce', sv: 'Sås' }, 'bread': { en: 'Bread', sv: 'Bröd' },
+  // Main ingredient
+  'chicken': { en: 'Chicken', sv: 'Kyckling' }, 'meat': { en: 'Meat', sv: 'Kött' },
+  'fish': { en: 'Fish & seafood', sv: 'Fisk & skaldjur' }, 'vegetarian': { en: 'Vegetarian', sv: 'Vegetariskt' },
+  // Kind of dish
+  'soup': { en: 'Soup', sv: 'Soppa' }, 'stew': { en: 'Stew', sv: 'Gryta' }, 'pie': { en: 'Pie', sv: 'Paj' },
+  'pasta': { en: 'Pasta', sv: 'Pasta' }, 'baking': { en: 'Baking', sv: 'Bakning' },
+  'cake': { en: 'Cake', sv: 'Tårta & kaka' }, 'cookies': { en: 'Cookies', sv: 'Småkakor' },
+  'ice cream': { en: 'Ice cream', sv: 'Glass' }, 'cocktail': { en: 'Cocktail', sv: 'Cocktail' },
+  // Cuisine and occasion
+  'swedish': { en: 'Swedish', sv: 'Svenskt' }, 'italian': { en: 'Italian', sv: 'Italienskt' },
+  'christmas': { en: 'Christmas', sv: 'Jul' }
 };
+
+// The filters are shown in this order, by group, rather than jumbled by how common they are.
+const TYPE_ORDER = Object.keys(TYPE_LABELS);
 
 function typeLabel(type, lang) {
   const labels = TYPE_LABELS[String(type).toLowerCase()];
@@ -371,8 +381,8 @@ Promise.all([
         },
 
         recipeTypes() {
-          // Most used first, so the categories that matter are reachable without
-          // scrolling the row.
+          // In the order of the list above: courses, main ingredients, kinds of dish, cuisines.
+          // A tag the list does not know comes last, most used first.
           const counts = {};
           this.recipes.forEach(recipe => {
             recipe.types?.forEach(type => {
@@ -380,7 +390,15 @@ Promise.all([
             });
           });
 
+          const rank = type => {
+            const index = TYPE_ORDER.indexOf(String(type).toLowerCase());
+            return index === -1 ? TYPE_ORDER.length : index;
+          };
+
           return Object.keys(counts).sort((a, b) => {
+            if (rank(a) !== rank(b)) {
+              return rank(a) - rank(b);
+            }
             if (counts[a] !== counts[b]) {
               return counts[b] - counts[a];
             }

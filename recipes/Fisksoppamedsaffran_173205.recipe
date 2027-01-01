@@ -3,7 +3,7 @@ metadata:
   images:
     - images/fisksoppa.jpg
   description:
-  types: [Main, Soup]
+  types: [Main, Soup, Fish]
   languages: [sv, en]
 
 ingredients:
