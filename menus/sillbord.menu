@@ -1,0 +1,10 @@
+name:
+  en: Herring table
+  sv: Sillbord
+description:
+  en: Two kinds of pickled herring with dark rye bread, for Midsummer, Christmas or Easter.
+  sv: Två sorters sill med kavring, till midsommar, jul eller påsk.
+recipes:
+  - Loksill_017583
+  - Charlottescurrysill_016836
+  - Kavring_194299

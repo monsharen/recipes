@@ -1,5 +1,6 @@
 package se.lionsinvests.recipes;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.java.Log;
 import se.lionsinvests.recipes.files.DryRunFileManager;
 import se.lionsinvests.recipes.files.FileManager;
@@ -20,16 +21,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Stream;
 
 @Log
 public class Main {
 
     private static final String IMAGES_FOLDER = "images";
+    private static final String MENUS_FOLDER = "menus";
 
     public static void main(String[] args) throws Exception {
         Objects.requireNonNull(args);
@@ -75,6 +79,7 @@ public class Main {
         fileManager.exportResource("/favicon.png");
 
         List<RecipeDTO> recipeList = new ArrayList<>();
+        Set<String> recipeFileNames = new HashSet<>();
 
         Interpreter interpreter = new Interpreter();
 
@@ -112,6 +117,7 @@ public class Main {
 
                 RecipeDTO recipeDto = map(recipe, targetFileName);
                 recipeList.add(recipeDto);
+                recipeFileNames.add(recipeFile.toFile().getName());
             });
         }
 
@@ -120,6 +126,13 @@ public class Main {
         String json = jsonRenderer.render();
         fileManager.writeToFile("recipes.json", json);
         log.info("created recipes.json containing " + recipeList.size() + " recipes");
+
+        // Menus - recipes that are served together - live in a "menus" folder next to the
+        // recipes folder. The file is always written, so the pages can rely on it.
+        File menusFolder = new File(recipesFolder.getAbsoluteFile().getParentFile(), MENUS_FOLDER);
+        List<Map<String, Object>> menus = Menus.load(menusFolder, recipeFileNames);
+        fileManager.writeToFile("menus.json", new ObjectMapper().writeValueAsString(menus));
+        log.info("created menus.json containing " + menus.size() + " menus");
     }
 
     private static FileManager getFileManager(String[] args) throws IOException {

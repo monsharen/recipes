@@ -558,6 +558,138 @@ input {
     margin-bottom: 0.9rem;
 }
 
+/* Recipes | Menus: a segmented control above the search field. */
+.section-switch {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 0.65rem;
+    padding: 2px;
+    border-radius: 0.7rem;
+    background-color: var(--fill);
+}
+
+.section-switch button {
+    flex: 1 1 0;
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    border: none;
+    border-radius: 0.6rem;
+    background: none;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.section-switch button.active {
+    background-color: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 14%), 0 0 0 0.5px rgb(0 0 0 / 4%);
+    font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+    .section-switch button.active {
+        background-color: #636366;
+    }
+}
+
+@media (min-width: 40.01rem) {
+    .section-switch {
+        max-width: 22rem;
+    }
+}
+
+/* A menu: its name, a line about it, and its recipes as a grouped list. */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.5rem 1.25rem;
+    align-items: start;
+}
+
+.collection-head {
+    padding: 0 0.25rem 0.6rem;
+}
+
+.collection-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.collection-desc {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+/* On a recipe page: the menus the recipe belongs to, and what else is in them. */
+.goes-with {
+    margin: -0.75rem 0 2rem;
+}
+
+.goes-with-group + .goes-with-group {
+    margin-top: 0.9rem;
+}
+
+.goes-with-label {
+    margin: 0 0 0.45rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.goes-with-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.goes-with-link,
+.goes-with-link:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: var(--tap);
+    padding: 0.25rem 0.95rem 0.25rem 0.3rem;
+    border-radius: 999px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: transform 0.15s var(--ease);
+}
+
+.goes-with-link:active {
+    transform: scale(0.96);
+}
+
+.goes-with-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background-color: var(--brand-tint);
+    object-fit: cover;
+}
+
+.goes-with-thumb .hat-mark {
+    width: 58%;
+    height: auto;
+    opacity: 0.55;
+}
+
 .search-field {
     position: relative;
     margin-bottom: 0.65rem;

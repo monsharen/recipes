@@ -42,18 +42,24 @@
     <div class="content front-page">
 
         <div class="filter-bar">
+            <!-- Recipes one by one, or menus: recipes that are served together. -->
+            <div class="section-switch" role="group" :aria-label="t.show" v-if="menus.length">
+                <button type="button" :class="{ active: section === 'recipes' }" @click="setSection('recipes')" :aria-pressed="section === 'recipes' ? 'true' : 'false'">{{ t.title }}</button>
+                <button type="button" :class="{ active: section === 'menus' }" @click="setSection('menus')" :aria-pressed="section === 'menus' ? 'true' : 'false'">{{ t.menus }}</button>
+            </div>
+
             <div class="search-field">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <circle cx="11" cy="11" r="6.5"/>
                     <path d="m16 16 4.5 4.5"/>
                 </svg>
-                <input type="search" :placeholder="t.search" :aria-label="t.search"
+                <input type="search" :placeholder="section === 'menus' ? t.searchMenus : t.search" :aria-label="section === 'menus' ? t.searchMenus : t.search"
                        autocomplete="off" v-model="search">
             </div>
 
             <!-- Filters: favorites first, then the categories. One scrolling row on a phone,
                  wrapping on wider screens. -->
-            <div class="chip-row" role="group" :aria-label="t.filters">
+            <div class="chip-row" role="group" :aria-label="t.filters" v-if="section === 'recipes'">
                 <button type="button" id="favoritesOnlyToggle" class="chip chip-button" :class="{ active: favoritesOnly }" @click="toggleFavoritesOnly()" :aria-pressed="favoritesOnly ? 'true' : 'false'">
                     <span aria-hidden="true">{{ favoritesOnly ? '★' : '☆' }}</span> {{ t.favorites }}<span v-if="favorites.length"> ({{ favorites.length }})</span>
                 </button>
@@ -68,7 +74,7 @@
         <div class="toolbar">
             <p class="site-count" aria-live="polite">{{ countLabel }}</p>
 
-            <div class="toolbar-end">
+            <div class="toolbar-end" v-if="section === 'recipes'">
                 <label class="visually-hidden" for="sortSelect">{{ t.sorting }}</label>
                 <span class="sort-menu">
                     <select id="sortSelect" class="sort-select" :value="sortBy" @change="setSort($event.target.value)">
@@ -96,13 +102,13 @@
         </div>
 
         <!-- Nothing matches the search, the categories or the favorites filter. -->
-        <div class="empty-state" v-if="filteredRecipes.length === 0">
+        <div class="empty-state" v-if="section === 'recipes' && filteredRecipes.length === 0">
             <p>{{ emptyMessage }}</p>
             <button type="button" class="text-btn" v-if="hasFilters" @click="clearFilters()">{{ t.clearFilters }}</button>
         </div>
 
         <!-- Card view -->
-        <div class="recipe-grid" v-if="viewMode === 'card' && filteredRecipes.length">
+        <div class="recipe-grid" v-if="section === 'recipes' && viewMode === 'card' && filteredRecipes.length">
             <article class="recipe-card" v-for="recipe in filteredRecipes" :key="recipe.url">
                 <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-card-img" alt="" loading="lazy">
                 <!-- No photo: a placeholder of the same size, so the cards stay aligned. -->
@@ -119,7 +125,7 @@
         </div>
 
         <!-- Compact list view -->
-        <ul class="recipe-list" v-if="viewMode === 'list' && filteredRecipes.length">
+        <ul class="recipe-list" v-if="section === 'recipes' && viewMode === 'list' && filteredRecipes.length">
             <li v-for="recipe in filteredRecipes" :key="recipe.url" class="recipe-list-item">
                 <a :href="recipe.url" class="recipe-list-link">
                     <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-list-thumb" alt="" loading="lazy">
@@ -130,6 +136,32 @@
                 <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="favoriteLabel(recipe)" :title="isFavorite(recipe) ? t.favoriteRemove : t.favoriteAdd">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
             </li>
         </ul>
+
+        <!-- Menus: each names the recipes that are served together -->
+        <div class="empty-state" v-if="section === 'menus' && filteredMenus.length === 0">
+            <p>{{ t.noMenus(search.trim()) }}</p>
+            <button type="button" class="text-btn" v-if="search.trim() !== ''" @click="search = ''">{{ t.clearFilters }}</button>
+        </div>
+
+        <div class="collection-grid" v-if="section === 'menus' && filteredMenus.length">
+            <article class="collection-card" v-for="menu in filteredMenus" :key="menu.id">
+                <div class="collection-head">
+                    <h2 class="collection-title">{{ menuText(menu, 'name') }}</h2>
+                    <p class="collection-desc" v-if="menuText(menu, 'description')">{{ menuText(menu, 'description') }}</p>
+                </div>
+                <ul class="recipe-list">
+                    <li v-for="recipe in menuRecipes(menu)" :key="recipe.url" class="recipe-list-item">
+                        <a :href="recipe.url" class="recipe-list-link">
+                            <img v-if="hasImage(recipe)" :src="recipe.image" class="recipe-list-thumb" alt="" loading="lazy">
+                            <span v-else class="recipe-list-thumb recipe-placeholder"><svg class="hat-mark" viewBox="244 230 536 558" aria-hidden="true" focusable="false"><g class="hat-crown"><circle cx="512" cy="392" r="146"/><circle cx="372" cy="474" r="112"/><circle cx="652" cy="474" r="112"/><path d="M356 474h312v160a10 10 0 0 1-10 10H366a10 10 0 0 1-10-10z"/></g><path class="hat-band" d="M366 672h292a10 10 0 0 1 10 10v50a40 40 0 0 1-40 40H396a40 40 0 0 1-40-40v-50a10 10 0 0 1 10-10z"/></svg></span>
+                            <span class="recipe-list-name" :lang="textLang(recipe)">{{ text(recipe, 'name') }}</span>
+                        </a>
+                        <span class="recipe-list-meta" v-if="text(recipe, 'estimatedPrepTime')">{{ text(recipe, 'estimatedPrepTime') }}</span>
+                        <button type="button" class="favorite-btn" :class="{ active: isFavorite(recipe) }" @click="toggleFavorite(recipe)" :aria-pressed="isFavorite(recipe) ? 'true' : 'false'" :aria-label="favoriteLabel(recipe)" :title="isFavorite(recipe) ? t.favoriteRemove : t.favoriteAdd">{{ isFavorite(recipe) ? '★' : '☆' }}</button>
+                    </li>
+                </ul>
+            </article>
+        </div>
 
     </div>
     </div>
